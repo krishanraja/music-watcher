@@ -27,6 +27,11 @@ Its `docs/FALLBACKS.md` lists every route per platform.
 - YouTube refuses cloud machines. On a cloud session, try SoundCloud first (`yt-dlp "scsearch5:<artist> <title>"`, accept
   only a hit within 6 s of the Spotify length), then hand the rest to a home computer, where content-watcher's YouTube route
   (yt-dlp with Deno and the bgutil token helper) works. Say plainly which tracks were left for home.
+- The one deliberate exception is that SoundCloud search. content-watcher has no SoundCloud route and no search (a
+  SoundCloud link is only a generic web page to it), so the production engine (`src/trackcard/engine/measure.py`) and the
+  Music Inspo watcher (`taste/inspo/watch.py`) call yt-dlp directly for `scsearch5` and the length-matched download,
+  through the configured `ytdlp` tool path. Every other platform, YouTube above all, goes through content-watcher; if it
+  gains a SoundCloud route, switch both callers to it.
 - Measure the full track, never a 30 s preview, when the question is about arrangement: progressive house progresses.
   A preview is a labelled fallback only.
 - Never commit audio. Keep it outside the repo and delete it once its `.trackcard.json` exists if disk is tight.

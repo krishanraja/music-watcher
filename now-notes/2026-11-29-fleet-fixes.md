@@ -1,0 +1,3 @@
+Status: The README install lines name krishanraja/music-watcher; the Music Inspo watcher keys its ledgers by a hash of the Drive id, never the id (`tests/test_inspo_watch.py`); AGENTS.md records the direct yt-dlp SoundCloud search as the one deliberate exception to fetching through content-watcher, which has no SoundCloud route; and `trackcard mcp` gains two read-only tools, `read_brief` and `read_approved`, which keep each brain's rules labelled and refuse paths outside the checkout.
+Next: propose through ai-harness that the fleet registry's music-watcher row names the MCP server's `read_brief` and `read_approved` as routes and drops "with the Music Inspo watcher" once the engine timer replaces it.
+North Star check (2026-11-29): holds.

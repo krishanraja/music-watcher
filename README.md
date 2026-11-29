@@ -86,13 +86,13 @@ Everything runs locally. No uploads, no API keys. The only network access is the
 Python 3.11 or newer. A CPU is enough; a CUDA or Apple Silicon GPU makes stem separation faster.
 
 ```bash
-pip install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-analyzer"
+pip install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-watcher"
 ```
 
 Or with uv:
 
 ```bash
-uv tool install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-analyzer"
+uv tool install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-watcher"
 ```
 
 Extras:
@@ -152,7 +152,7 @@ Layer types are drawn from: drums, percussion, bass, guitar, keys, strings, voca
 
 ### Use it with Claude Desktop (MCP)
 
-`trackcard mcp` runs a small MCP server on stdio with one tool, `analyze_track`. Its arguments: `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV). It returns the card as text.
+`trackcard mcp` runs a small MCP server on stdio with three tools. `analyze_track` takes `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV), and returns the card as text. Two more only read: `read_brief` takes a `project` slug and returns `engine/productions/<project>/BRIEF.md` (with `brief.json` when `include_json` is true), and `read_approved` takes `brain` (`krish` or `calvin`) and returns that brain's `APPROVED.md`, labelled with whose it is. Both read the checkout trackcard runs from, or the one `TRACKCARD_REPO` names, and refuse any path outside it.
 
 Add it to `claude_desktop_config.json`, using the full path to the `trackcard` executable (`which trackcard` shows it):
 

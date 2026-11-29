@@ -29,7 +29,7 @@ def test_cli_clear_error_on_missing_file(tmp_path):
     assert "trackcard: error: File not found" in r.output
 
 
-def test_mcp_lists_one_tool_and_returns_card(tmp_path):
+def test_mcp_lists_tools_and_returns_card(tmp_path):
     from mcp.types import CallToolRequest, CallToolRequestParams, ListToolsRequest
 
     from trackcard.mcp_server import server
@@ -46,7 +46,7 @@ def test_mcp_lists_one_tool_and_returns_card(tmp_path):
         return tools, ct.root.content[0].text
 
     tools, text = asyncio.run(go())
-    assert [t.name for t in tools] == ["analyze_track"]
+    assert [t.name for t in tools] == ["analyze_track", "read_brief", "read_approved"]
     assert text.startswith("# Track card: aba.wav") and "## 6. Splice brief" in text
 
 
@@ -84,3 +84,67 @@ def test_mcp_accepts_overrides(tmp_path):
     p = _wav(tmp_path)
     out = asyncio.run(call_tool("analyze_track", {"path": str(p), "stems": False, "save": False, "bpm": 124, "key": "7A"}))
     assert "set by the producer" in out[0].text and "D minor" in out[0].text
+
+
+def _repo(tmp_path, monkeypatch):
+    root = tmp_path / "mw"
+    (root / "taste" / "calvin").mkdir(parents=True)
+    (root / "taste" / "APPROVED.md").write_text("# Krish rules\n")
+    (root / "taste" / "calvin" / "APPROVED.md").write_text("# Calvin rules\n")
+    brief = root / "engine" / "productions" / "closure"
+    brief.mkdir(parents=True)
+    (brief / "BRIEF.md").write_text("# Closure brief\n")
+    (brief / "brief.json").write_text('{"project": "closure"}')
+    (tmp_path / "secret.md").write_text("outside")
+    monkeypatch.setenv("TRACKCARD_REPO", str(root))
+    return root
+
+
+def test_mcp_read_brief(tmp_path, monkeypatch):
+    from trackcard.mcp_server import call_tool
+
+    _repo(tmp_path, monkeypatch)
+    text = asyncio.run(call_tool("read_brief", {"project": "closure"}))[0].text
+    assert text.startswith("# Closure brief") and "brief.json" not in text and "```json" not in text
+    text = asyncio.run(call_tool("read_brief", {"project": "closure", "include_json": True}))[0].text
+    assert '{"project": "closure"}' in text
+    assert asyncio.run(call_tool("read_brief", {"project": "nope"}))[0].text.startswith("Error: No brief for 'nope'")
+
+
+def test_mcp_read_approved_keeps_each_brain_labelled(tmp_path, monkeypatch):
+    from trackcard.mcp_server import call_tool
+
+    _repo(tmp_path, monkeypatch)
+    krish = asyncio.run(call_tool("read_approved", {"brain": "krish"}))[0].text
+    calvin = asyncio.run(call_tool("read_approved", {"brain": "calvin"}))[0].text
+    assert krish.startswith("Brain: krish (taste/APPROVED.md)") and "Krish rules" in krish and "Calvin" not in krish
+    assert calvin.startswith("Brain: calvin (taste/calvin/APPROVED.md)") and "Calvin rules" in calvin
+    assert asyncio.run(call_tool("read_approved", {"brain": "both"}))[0].text.startswith("Error:")
+
+
+def test_mcp_read_tools_refuse_paths_outside_the_repo(tmp_path, monkeypatch):
+    from trackcard.mcp_server import call_tool
+
+    root = _repo(tmp_path, monkeypatch)
+    for project in ("../../../secret", "../..", "/etc/passwd", "closure/../../x", ""):
+        out = asyncio.run(call_tool("read_brief", {"project": project}))[0].text
+        assert out.startswith("Error: read_brief needs a project slug"), project
+    assert "outside" not in asyncio.run(call_tool("read_brief", {"project": "secret"}))[0].text
+    (root / "engine" / "productions" / "linked").symlink_to(tmp_path, target_is_directory=True)
+    out = asyncio.run(call_tool("read_brief", {"project": "linked"}))[0].text
+    assert out == "Error: That path is outside the repository."
+
+
+def test_mcp_unknown_tool_names_every_tool():
+    from trackcard.mcp_server import call_tool
+
+    out = asyncio.run(call_tool("write_brief", {}))[0].text
+    assert out == "Error: unknown tool 'write_brief'. The tools are analyze_track, read_brief, read_approved."
+
+
+def test_mcp_read_approved_from_this_checkout(monkeypatch):
+    from trackcard.mcp_server import call_tool
+
+    monkeypatch.delenv("TRACKCARD_REPO", raising=False)
+    out = asyncio.run(call_tool("read_approved", {"brain": "krish"}))[0].text
+    assert out.startswith("Brain: krish (taste/APPROVED.md)")
