@@ -22,6 +22,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured yet; ladder pending its first reading"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured yet, on the way to 90% by 22 February 2027. Measuring it comes first.
 
+- the North Star is set, with its number and a ladder pending its first reading (Krish asked Claude to set it on 2026-11-29). (2026-11-29)
 - the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - The README install lines name krishanraja/music-watcher; the Music Inspo watcher keys its ledgers by a hash of the Drive id, never the id (`tests/test_inspo_watch.py`); AGENTS.md records the direct yt-dlp SoundCloud search as the one deliberate exception to fetching through content-watcher, which has no SoundCloud route; and `trackcard mcp` gains two read-only tools, `read_brief` and `read_approved`, which keep each brain's rules labelled and refuse paths outside the checkout. (2026-11-29)
 - Documentation checked against the code (commands, flags, MCP tools, paths and env vars in README, AGENTS.md, engine/README.md, docs/ROADMAP.md and the taste READMEs); every relative link resolves. Added docs/DECISIONS.md, seeded only from commits and docs already here; the README says its place in the second brain and links the register. The weekly branch sweep is copied byte for byte from ai-harness (.github/workflows/branch-sweep.yml, .github/scripts/branch_sweep.py). (2026-11-29)
@@ -40,7 +41,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): none from this change.
+- Next (2026-11-29): take the first reading so the ladder can be drawn.
 - **Next:** decide how the content engine calls `trackcard` for audio treatment (an OS session proposes it; nothing calls it yet).
 - **Waiting on Krish:** his North Star for this repository.
 - North Star check (2026-11-29): holds.
