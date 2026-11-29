@@ -22,6 +22,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 <!-- north-star-state {"week_of":"2026-11-09","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"North Star not set; Krish sets it"} --> **North Star number: U4, not measured.** The North Star is not set (`docs/NORTH_STAR.md`), so there is no number yet.
 
+- the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - The README install lines name krishanraja/music-watcher; the Music Inspo watcher keys its ledgers by a hash of the Drive id, never the id (`tests/test_inspo_watch.py`); AGENTS.md records the direct yt-dlp SoundCloud search as the one deliberate exception to fetching through content-watcher, which has no SoundCloud route; and `trackcard mcp` gains two read-only tools, `read_brief` and `read_approved`, which keep each brain's rules labelled and refuse paths outside the checkout. (2026-11-29)
 - Documentation checked against the code (commands, flags, MCP tools, paths and env vars in README, AGENTS.md, engine/README.md, docs/ROADMAP.md and the taste READMEs); every relative link resolves. Added docs/DECISIONS.md, seeded only from commits and docs already here; the README says its place in the second brain and links the register. The weekly branch sweep is copied byte for byte from ai-harness (.github/workflows/branch-sweep.yml, .github/scripts/branch_sweep.py). (2026-11-29)
 - A production engine, separate from the brains, is built and tested but not yet running: `trackcard engine plan|run|resume` (`engine/README.md`) reads Drive's Music Production folder, its Inspiration folder and the reasons sheet, decides from each bounce's name and upload date whether it is a new track or a new version (the real folder reads as Closure, 3 versions, plus two archived beats), measures it with trackcard, writes one brief per project for people, Claude and the coming Splice, Ableton and Suno MCPs, puts new sheet and drop words under the right voice in the shared evidence log, feeds each person's drops into their own brain's measured layer, and publishes one rolling PR behind a privacy gate that keeps Drive ids and emails out of this public repository; the README now lays out the whole project's parts, use cases and limits, and `docs/ROADMAP.md` proposes the next phases (my read, not yet set by Krish). (2026-11-16)
@@ -39,7 +40,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): propose through ai-harness that the fleet registry's music-watcher row names the MCP server's `read_brief` and `read_approved` as routes and drops "with the Music Inspo watcher" once the engine timer replaces it.
+- Next (2026-11-29): none from this change.
 - **Next:** decide how the content engine calls `trackcard` for audio treatment (an OS session proposes it; nothing calls it yet).
 - **Waiting on Krish:** his North Star for this repository.
 - North Star check (2026-11-29): holds.
