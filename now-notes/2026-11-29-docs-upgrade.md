@@ -1,0 +1,3 @@
+Status: Documentation checked against the code (commands, flags, MCP tools, paths and env vars in README, AGENTS.md, engine/README.md, docs/ROADMAP.md and the taste READMEs); every relative link resolves. Added docs/DECISIONS.md, seeded only from commits and docs already here; the README says its place in the second brain and links the register. The weekly branch sweep is copied byte for byte from ai-harness (.github/workflows/branch-sweep.yml, .github/scripts/branch_sweep.py).
+Next: Krish adds the one "Serves:" line to docs/NORTH_STAR.md and sets its number; until then the auditor's vision check stays open.
+North Star check (2026-11-29): holds.

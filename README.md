@@ -5,7 +5,13 @@ Krish and Calvin make electronic music together. This repository gives Claude wh
 **production engine** (it collects what they make and what inspires them, and keeps one working brief per track). Claude
 can't hear; this is how it listens, remembers what they like, and keeps track of where each production stands.
 
-Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md). How to
+In Krish's AI second brain this is an engine, and the one part built for his own making, outside the businesses: it
+measures a bounce into a bar-numbered card, learns his ear (and Calvin's) only from words they approve, and turns each new
+version into a working brief. Of his three jobs for the brain, it serves sparking him into life: music is one of the joys
+his Ikigai protects.
+
+Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md); what was
+decided and why is in [`docs/DECISIONS.md`](docs/DECISIONS.md). How to
 work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star is not set yet
 ([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md)); only Krish sets it.
 
