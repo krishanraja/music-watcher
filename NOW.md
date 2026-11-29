@@ -20,7 +20,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## Where it is right now (as of 2026-11-29)
 
-<!-- north-star-state {"week_of":"2026-11-09","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"North Star not set; Krish sets it"} --> **North Star number: U4, not measured.** The North Star is not set (`docs/NORTH_STAR.md`), so there is no number yet.
+<!-- north-star-state {"week_of":"2026-11-30","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured yet; ladder pending its first reading"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured yet, on the way to 90% by 22 February 2027. Measuring it comes first.
 
 - the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - The README install lines name krishanraja/music-watcher; the Music Inspo watcher keys its ledgers by a hash of the Drive id, never the id (`tests/test_inspo_watch.py`); AGENTS.md records the direct yt-dlp SoundCloud search as the one deliberate exception to fetching through content-watcher, which has no SoundCloud route; and `trackcard mcp` gains two read-only tools, `read_brief` and `read_approved`, which keep each brain's rules labelled and refuse paths outside the checkout. (2026-11-29)
