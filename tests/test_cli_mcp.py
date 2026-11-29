@@ -133,6 +133,20 @@ def test_mcp_read_tools_refuse_paths_outside_the_repo(tmp_path, monkeypatch):
     (root / "engine" / "productions" / "linked").symlink_to(tmp_path, target_is_directory=True)
     out = asyncio.run(call_tool("read_brief", {"project": "linked"}))[0].text
     assert out == "Error: That path is outside the repository."
+    (tmp_path / "secret.md").write_text("outside the checkout", encoding="utf-8")
+    md = root / "engine" / "productions" / "closure" / "BRIEF.md"
+    md.unlink()
+    md.symlink_to(tmp_path / "secret.md")
+    out = asyncio.run(call_tool("read_brief", {"project": "closure"}))[0].text
+    assert out == "Error: That path is outside the repository."
+    md.unlink()
+    md.write_text("# Closure brief\n", encoding="utf-8")
+    js = root / "engine" / "productions" / "closure" / "brief.json"
+    if js.exists() or js.is_symlink():
+        js.unlink()
+    js.symlink_to(tmp_path / "secret.md")
+    out = asyncio.run(call_tool("read_brief", {"project": "closure", "include_json": True}))[0].text
+    assert out == "Error: That path is outside the repository."
 
 
 def test_mcp_unknown_tool_names_every_tool():

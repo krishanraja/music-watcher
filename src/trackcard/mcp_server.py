@@ -106,13 +106,14 @@ def read_brief(args: dict[str, Any]) -> str:
     if not SLUG.match(project):
         raise TrackcardError("read_brief needs a project slug: lowercase letters, digits and hyphens.")
     root = repo_root()
-    folder = _inside(root, Path("engine/productions") / project)
-    md = folder / "BRIEF.md"
+    folder = Path("engine/productions") / project
+    _inside(root, folder)
+    md = _inside(root, folder / "BRIEF.md")
     if not md.is_file():
         raise TrackcardError(f"No brief for '{project}' yet (engine/productions/{project}/BRIEF.md).")
     text = md.read_text(encoding="utf-8")
     if args.get("include_json"):
-        js = folder / "brief.json"
+        js = _inside(root, folder / "brief.json")
         text += "\n\n```json\n" + (js.read_text(encoding="utf-8") if js.is_file() else "{}") + "\n```\n"
     return text
 

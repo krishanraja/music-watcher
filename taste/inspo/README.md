@@ -14,8 +14,11 @@ else. Same measurement, same evidence rules, so a drop can join the graph later 
 | `index.csv` | one row per measured drop: title, artists, BPM, key, Camelot, loudness, drops, and where the audio came from |
 | `fetch_log.jsonl` | every drop handled, including those **left for a home computer** or skipped, and why |
 
-`key` is the Spotify track id when the drop was a Spotify link (the same id `taste/graph` uses), otherwise
-`drive-<file id>` or `sc-<slug>`.
+`key` is the Spotify track id when the drop was a Spotify link (the same id `taste/graph` uses), or `sc-<slug>`
+for a SoundCloud link. Any other drop is keyed `drive-<hash>`, or `yt-<hash>` for a YouTube link left for a home
+computer, where the hash is the first 12 hex characters of the sha256 of the Drive file id (`drive_key` in `watch.py`,
+the same as the engine's `key_of`). It is never the raw Drive id: this repository is public and an id is a working
+download link.
 
 ## How a drop is handled (`watch.py`)
 
