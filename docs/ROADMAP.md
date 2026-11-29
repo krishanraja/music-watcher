@@ -24,7 +24,8 @@ changes access needs Krish's yes at that moment; nothing here grants it.
   `music-inspo.timer` in the same step ([`engine/README.md`](../engine/README.md), Worker setup).
 - **Done when:** the engine's first PR holds Closure's three measured versions and their brief, the two archived beats,
   and a STATUS with no surprises; Krish merges it.
-- Then: remove `taste/inspo/watch.py` once Krish approves (it can still commit a Drive id while its timer runs).
+- Then: remove `taste/inspo/watch.py` once Krish approves. Since 2026-11-29 it keys its ledgers by a hash of the
+  Drive id, never the id itself (`tests/test_inspo_watch.py`).
 
 ## Phase 1: trust the measurements (one or two weeks)
 

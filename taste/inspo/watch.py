@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -70,6 +71,12 @@ def rclone(*args: str, timeout: int = 600) -> subprocess.CompletedProcess:
 
 
 # ---------- Drive ----------
+
+def drive_key(prefix: str, drive_id: str) -> str:
+    """A ledger key for a drop. Never the raw Drive id: this repository is public and the files are link-shared, so an
+    id is a working download link. Same hash as the engine's key_of (src/trackcard/engine/sources.py)."""
+    return f"{prefix}-" + hashlib.sha256(drive_id.encode()).hexdigest()[:12]
+
 
 def list_drops() -> list[dict]:
     # Export formats here too, so a Google Doc is listed (and later read) as "<name>.txt", not "<name>.docx".
@@ -154,7 +161,7 @@ def process(item: dict) -> dict:
     ext = Path(name).suffix.lower()
 
     if ext in AUDIO_EXT or mime.startswith("audio/"):
-        key = "drive-" + item["ID"]
+        key = drive_key("drive", item["ID"])
         src = WORK / f"{key}{ext or '.audio'}"
         if not download(item, src):
             return {**base, "status": "failed", "why": "download failed", "key": key}
@@ -189,11 +196,11 @@ def process(item: dict) -> dict:
             return measure({**base, "key": key, "title": "", "artists": "", "source": "soundcloud", "link": sc,
                             "audio_source": f"soundcloud: {sc}", "measured_from": "full (SoundCloud link)"}, wav, [])
         if yt:
-            return {**base, "key": "yt-" + item["ID"], "status": "left_for_home", "source": "youtube", "link": yt,
+            return {**base, "key": drive_key("yt", item["ID"]), "status": "left_for_home", "source": "youtube", "link": yt,
                     "why": "YouTube refuses datacenter machines; a home computer must fetch it"}
-        return {**base, "key": "drive-" + item["ID"], "status": "skipped", "why": "no Spotify, SoundCloud or YouTube link"}
+        return {**base, "key": drive_key("drive", item["ID"]), "status": "skipped", "why": "no Spotify, SoundCloud or YouTube link"}
 
-    return {**base, "key": "drive-" + item["ID"], "status": "skipped", "why": f"not audio or a link ({mime or ext})"}
+    return {**base, "key": drive_key("drive", item["ID"]), "status": "skipped", "why": f"not audio or a link ({mime or ext})"}
 
 
 def measure(rec: dict, wav: Path | None, extra_files: list[Path]) -> dict:
@@ -315,7 +322,7 @@ def main() -> int:
         try:
             res = process(it)
         except Exception as exc:  # noqa: BLE001 - one bad drop must not stop the pass
-            res = {"key": "drive-" + it["ID"], "drive_name": it["Name"], "status": "failed", "why": repr(exc)[:200]}
+            res = {"key": drive_key("drive", it["ID"]), "drive_name": it["Name"], "status": "failed", "why": repr(exc)[:200]}
         log(f"  -> {res['status']}" + (f": {res.get('why')}" if res.get("why") else ""))
         results.append(res)
     record(results)
