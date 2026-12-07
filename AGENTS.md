@@ -95,6 +95,30 @@ helps produce it. Start with [`engine/README.md`](engine/README.md); code in `sr
   without that session's explicit yes.
 - `taste/references.json` is the frozen 2026-11-06 hand read of the sheet; new references live in `engine/references/`.
 
+## The producer (src/trackcard/producer/): battle test it
+
+A private record producer sits beside the engine: it freezes a brief and ONE person's accepted rules, prepares a
+bounded plan of provider operations, imports candidates by hand with their lineage, and records keep, reject or
+refine. It calls no provider itself. Start with [`docs/producer/ARCHITECTURE.md`](docs/producer/ARCHITECTURE.md)
+(v1.1), [`docs/producer/PROVIDERS.md`](docs/producer/PROVIDERS.md) and
+[`docs/producer/BATTLE_TEST.md`](docs/producer/BATTLE_TEST.md).
+
+- **It is not proven yet.** It was built from the providers' schemas, not their behaviour. Before any production work,
+  run `trackcard produce trials` (or read `battle_test` from the MCP tool `read_production_context`), say which trial
+  the work advances, and run the next ready trial when the session can. Record every run, pass or fail, with
+  `trackcard produce record`; never call a trial passed without its measured numbers. Measure with
+  `trackcard produce compare`.
+- **Order (Ruling, Krish, 2026-12-07):** Suno leads generation, Splice leads layers, Soundverse only for precise edits
+  and only when Krish asks for that lane, Ableton last.
+- **Nothing spends without that run's yes:** a Suno generation, an upload of his audio, a Splice or Suno download, a
+  Soundverse edit. Ask in one line naming the trial, the account, the source file's sha256 and the maximum credits.
+  Free reads (Splice search, Suno `audio-analysis`, `audio-listen`, `account-usage`) need none. Public links never.
+- **Private by default:** producer state and media live in `MUSIC_PRODUCER_STATE_DIR` and `MUSIC_PRODUCER_MEDIA_DIR`
+  (default `~/.music-watcher/producer/`), never in the repository or the engine's folders. The trial ledger
+  (`docs/producer/trials.jsonl`) is public: no clip ids, balances, Drive ids or links.
+- **Decisions are not taste.** `trackcard produce decide` records a keep or reject for that project only; a rule still
+  reaches `APPROVED.md` only through the Music Brain.
+
 ## The worker: use it by default
 
 Krish has an always-on Linux server, **the worker** (`ssh worker`; x86 Ubuntu, 4 vCPU / 8 GB). `trackcard` is

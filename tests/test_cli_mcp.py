@@ -46,7 +46,8 @@ def test_mcp_lists_tools_and_returns_card(tmp_path):
         return tools, ct.root.content[0].text
 
     tools, text = asyncio.run(go())
-    assert [t.name for t in tools] == ["analyze_track", "read_brief", "read_approved"]
+    assert [t.name for t in tools] == ["analyze_track", "read_brief", "read_approved",
+                                       "read_production_context", "prepare_production_plan"]
     assert text.startswith("# Track card: aba.wav") and "## 6. Splice brief" in text
 
 
@@ -153,7 +154,8 @@ def test_mcp_unknown_tool_names_every_tool():
     from trackcard.mcp_server import call_tool
 
     out = asyncio.run(call_tool("write_brief", {}))[0].text
-    assert out == "Error: unknown tool 'write_brief'. The tools are analyze_track, read_brief, read_approved."
+    assert out == ("Error: unknown tool 'write_brief'. The tools are analyze_track, read_brief, read_approved, "
+                   "read_production_context, prepare_production_plan.")
 
 
 def test_mcp_read_approved_from_this_checkout(monkeypatch):

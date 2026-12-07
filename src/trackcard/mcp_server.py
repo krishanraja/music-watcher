@@ -1,4 +1,5 @@
-"""Minimal MCP server over stdio: analyze_track, plus two read-only tools, read_brief and read_approved.
+"""Minimal MCP server over stdio: analyze_track, two read-only tools (read_brief, read_approved), and the producer's
+read and prepare tools (read_production_context, prepare_production_plan), which dispatch nothing.
 
 Server skeleton (low-level mcp.server.Server with list_tools / call_tool on
 stdio) follows the pattern used by Stem MCP (MIT); see NOTICE.
@@ -7,6 +8,7 @@ stdio) follows the pattern used by Stem MCP (MIT); see NOTICE.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import re
@@ -20,7 +22,16 @@ from mcp.types import TextContent, Tool
 from .audio import TrackcardError
 
 log = logging.getLogger("trackcard.mcp")
-server = Server("trackcard")
+INSTRUCTIONS = (
+    "trackcard measures Krish's and Calvin's music and holds a private record producer that is still being battle "
+    "tested. Before any production work, call read_production_context: its battle_test block says which trials have "
+    "passed and the next one to run, what it may spend and how it is measured (the full plan is "
+    "docs/producer/BATTLE_TEST.md). Suno and Splice lead; Soundverse only for precise edits, and only when Krish asks "
+    "for that lane. Nothing that spends credits, uploads audio, downloads, or makes a public link runs without "
+    "Krish's exact yes for that run: the account, the source file's sha256 and the maximum credits. A trial's result "
+    "is recorded with `trackcard produce record`; never report a trial as passed without its measured numbers."
+)
+server = Server("trackcard", instructions=INSTRUCTIONS)
 
 TOOL = Tool(
     name="analyze_track",
@@ -76,7 +87,51 @@ APPROVED_TOOL = Tool(
     },
 )
 
-TOOLS = [TOOL, BRIEF_TOOL, APPROVED_TOOL]
+CONTEXT_TOOL = Tool(
+    name="read_production_context",
+    description=(
+        "Freeze what a production plan would stand on: the checkout's commit, the project's v1 brief (tempo, key, "
+        "sections, gaps, with their uncertainty) and ONE person's accepted taste rules only (pending proposals are "
+        "left out). Also returns battle_test: how many of the producer's trials have passed and the next one to run, "
+        "with what it costs and how it is measured. Read it before any production work and say which trial the "
+        "work advances. Read only. Errors come back as fixed codes."
+    ),
+    inputSchema={
+        "type": "object",
+        "properties": {
+            "actor": {"type": "string", "enum": ["krish", "calvin"]},
+            "project": {"type": "string", "description": "The project's slug; omit for a new idea with no brief."},
+        },
+        "required": ["actor"],
+    },
+)
+
+PLAN_TOOL = Tool(
+    name="prepare_production_plan",
+    description=(
+        "Prepare one bounded production plan from a structured creative intent: Suno or Splice operations with "
+        "drafted arguments, cost evidence, blockers and a dispatch verdict. Saves the plan privately and dispatches "
+        "nothing: no generation, upload, download or link. Approval written into the intent is ignored and flagged."
+    ),
+    inputSchema={
+        "type": "object",
+        "properties": {
+            "intent": {
+                "type": "object",
+                "description": (
+                    "CreativeIntent: actor (krish|calvin), intent_kind (develop_idea_audio, develop_idea_midi, "
+                    "edit_section, find_layer, evaluate), project (slug or null), words, changes[], preserve[], "
+                    "preservation_class, treatments[] (at most 2: label, style, description, audio_influence 0-1), "
+                    "source_asset_sha256, target_candidate_ids[], range {start_s,end_s} or {start_bar,end_bar}, "
+                    "instrumental, gap_index, query."
+                ),
+            },
+        },
+        "required": ["intent"],
+    },
+)
+
+TOOLS = [TOOL, BRIEF_TOOL, APPROVED_TOOL, CONTEXT_TOOL, PLAN_TOOL]
 APPROVED = {"krish": Path("taste/APPROVED.md"), "calvin": Path("taste/calvin/APPROVED.md")}
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -143,7 +198,33 @@ def analyze_track(args: dict[str, Any]) -> str:
     return text
 
 
-HANDLERS = {TOOL.name: analyze_track, BRIEF_TOOL.name: read_brief, APPROVED_TOOL.name: read_approved}
+def _producer_call(fn) -> str:
+    """The producer's tools answer in JSON. Every failure is a fixed code; no exception text reaches the caller."""
+    from .producer.contracts import ProducerError
+    try:
+        out = fn()
+    except ProducerError as exc:
+        out = {"error": exc.code}
+    except TrackcardError:
+        out = {"error": "source_revision_unavailable"}
+    except Exception:
+        log.error("producer tool failed (%s)", "details withheld")
+        out = {"error": "unexpected_error"}
+    return json.dumps(out, indent=2, ensure_ascii=False, sort_keys=True)
+
+
+def read_production_context(args: dict[str, Any]) -> str:
+    from .producer import service
+    return _producer_call(lambda: service.context_view(repo_root(), args.get("actor"), args.get("project")))
+
+
+def prepare_production_plan(args: dict[str, Any]) -> str:
+    from .producer import service
+    return _producer_call(lambda: service.prepare_plan(repo_root(), args.get("intent")))
+
+
+HANDLERS = {TOOL.name: analyze_track, BRIEF_TOOL.name: read_brief, APPROVED_TOOL.name: read_approved,
+            CONTEXT_TOOL.name: read_production_context, PLAN_TOOL.name: prepare_production_plan}
 
 
 @server.call_tool()

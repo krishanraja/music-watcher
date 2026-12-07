@@ -12,8 +12,9 @@ his Ikigai protects.
 
 Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md); what was
 decided and why is in [`docs/DECISIONS.md`](docs/DECISIONS.md). How to
-work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star is not set yet
-([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md)); only Krish sets it.
+work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star, set by Krish on
+2026-11-29, is 90% of new bounces briefed within a day of the drop by 2027-02-22 ([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md));
+only Krish changes it.
 
 ## What's here
 
@@ -24,6 +25,7 @@ work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.
 | **Calvin's Music Brain** (`taste/calvin/`) | The same machinery for Calvin: his 30-track playlist "Fall Bangers", his words only, his decisions only. | [`taste/calvin/README.md`](taste/calvin/README.md) |
 | **The production engine** (`engine/`, `src/trackcard/engine/`) | Reads Drive's Music Production folder: decides whether each bounce is a new track or a new version, measures it, says what changed, and writes one brief per project; turns Inspiration drops and the reasons sheet into references and evidence for the right brain. Publishes through one rolling PR. | [`engine/README.md`](engine/README.md) |
 | **Shared taste notes** (`taste/PREFERENCES.md`) | A written synthesis of what both of them reach for, for an AI to read next to a card. Evidence, not rules. | [`taste/PREFERENCES.md`](taste/PREFERENCES.md) |
+| **The producer** (`src/trackcard/producer/`) | Phase 1 of a personal record producer: freezes a brief and one person's accepted rules into a context snapshot, turns a creative intent into a bounded plan of Suno, Splice or Soundverse operations that nothing can dispatch without a person's grant, imports candidates by hand with their lineage, and records keep, reject or refine. Calls no provider yet, and is being battle tested: `trackcard produce trials` shows what is proven and what to run next. `trackcard produce ...` and two MCP tools. | [`docs/producer/ARCHITECTURE.md`](docs/producer/ARCHITECTURE.md), [`docs/producer/PROVIDERS.md`](docs/producer/PROVIDERS.md), [`docs/producer/BATTLE_TEST.md`](docs/producer/BATTLE_TEST.md) |
 | **Music Inspo** (`taste/inspo/`) | The first drop watcher. Replaced by the engine (Krish's ruling, 2026-11-16); its cards stay. | [`taste/inspo/README.md`](taste/inspo/README.md) |
 
 ## How it fits together

@@ -221,5 +221,168 @@ def engine_resume(config_path) -> None:
     click.echo(resume(ec.load(config_path, require_drive=False)))
 
 
+@main.group()
+def produce() -> None:
+    """The private producer: context, bounded plans, manual candidate import, decisions (docs/producer/)."""
+
+
+_REPO = click.option("--repo", type=click.Path(path_type=Path, file_okay=False), default=None,
+                     help="The music-watcher checkout (default: $TRACKCARD_REPO, else this package's checkout).")
+
+
+def _produce(fn):
+    """Run a producer step; print its JSON, or `error: <code>` and exit 2. Never prints an exception's text."""
+    import json as _json
+
+    from .producer.contracts import ProducerError
+    try:
+        out = fn()
+    except ProducerError as e:
+        click.echo(f"error: {e.code}", err=True)
+        sys.exit(2)
+    except TrackcardError:
+        click.echo("error: source_revision_unavailable", err=True)
+        sys.exit(2)
+    click.echo(_json.dumps(out, indent=2, ensure_ascii=False, sort_keys=True))
+
+
+def _repo(repo: Path | None) -> Path:
+    from .mcp_server import repo_root
+    return repo.resolve() if repo else repo_root()
+
+
+@produce.command("context")
+@click.option("--actor", type=click.Choice(["krish", "calvin"]), required=True)
+@click.option("--project", default=None, help="The project's slug; omit for a new idea with no brief.")
+@_REPO
+def produce_context(actor: str, project: str | None, repo: Path | None) -> None:
+    """Freeze the source revision, the brief and this person's accepted rules (read only)."""
+    from .producer import service
+    _produce(lambda: service.context_view(_repo(repo), actor, project))
+
+
+@produce.command("trials")
+@_REPO
+def produce_trials(repo: Path | None) -> None:
+    """The battle test: every trial's latest result and the next one to run (docs/producer/BATTLE_TEST.md)."""
+    from .producer import trials
+    _produce(lambda: trials.board(_repo(repo)))
+
+
+@produce.command("record")
+@click.argument("trial")
+@click.option("--verdict", type=click.Choice(["pass", "fail", "inconclusive"]), required=True)
+@click.option("--measure", "measures", multiple=True, required=True, metavar="NAME=VALUE",
+              help="One of the trial's measures; repeat for each.")
+@click.option("--note", default="", help="What happened, in plain words. No ids, links or balances.")
+@click.option("--spent", default="", help="What the run spent, e.g. '10 Suno credits'.")
+@click.option("--by", type=click.Choice(["krish", "calvin", "claude"]), required=True)
+@_REPO
+def produce_record(trial, verdict, measures, note, spent, by, repo):
+    """Append one trial run to docs/producer/trials.jsonl (public: refuses ids, links and contact details)."""
+    from .producer import trials
+    from .producer.contracts import ProducerError
+
+    def go():
+        pairs = {}
+        for m in measures:
+            name, eq, value = m.partition("=")
+            if not eq or not name.strip():
+                raise ProducerError("measure_unknown")
+            pairs[name.strip()] = value.strip()
+        return trials.record(_repo(repo), trial, verdict, pairs, note, by, spent)
+    _produce(go)
+
+
+@produce.command("compare")
+@click.argument("source", type=click.Path(path_type=Path, dir_okay=False))
+@click.argument("candidate", type=click.Path(path_type=Path, dir_okay=False))
+@click.option("--region", nargs=2, type=float, default=None, metavar="START_S END_S",
+              help="The edited range in seconds: measures change inside it and outside it.")
+@click.option("--no-cards", is_flag=True, help="Skip the tempo and key read (faster).")
+def produce_compare(source: Path, candidate: Path, region, no_cards: bool) -> None:
+    """Measure a candidate against its source: chroma similarity, tempo and key relation, region change in dB."""
+    from .producer import measure
+    _produce(lambda: measure.compare(source, candidate, tuple(region) if region else None, cards=not no_cards))
+
+
+@produce.command("plan")
+@click.argument("intent_file", type=click.Path(path_type=Path, dir_okay=False, exists=True))
+@click.option("--source", "source_file", type=click.Path(path_type=Path, dir_okay=False, exists=True), default=None,
+              help="The owned original idea; only its sha256 enters the plan.")
+@_REPO
+def produce_plan(intent_file: Path, source_file: Path | None, repo: Path | None) -> None:
+    """Prepare one bounded plan from a structured intent (JSON). Saves it privately; dispatches nothing."""
+    import json as _json
+
+    from .producer import service
+    from .producer.contracts import ProducerError, sha256_file
+
+    def go():
+        try:
+            intent = _json.loads(intent_file.read_text(encoding="utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            raise ProducerError("intent_invalid") from None
+        if source_file is not None and isinstance(intent, dict):
+            intent["source_asset_sha256"] = sha256_file(source_file)
+        return service.prepare_plan(_repo(repo), intent)
+    _produce(go)
+
+
+@produce.command("check")
+@click.argument("plan_id")
+@_REPO
+def produce_check(plan_id: str, repo: Path | None) -> None:
+    """Re-check a saved plan against today's sources and say whether it could be dispatched."""
+    from .producer import service
+    _produce(lambda: service.check_plan(_repo(repo), plan_id))
+
+
+@produce.command("import")
+@click.argument("file", type=click.Path(path_type=Path, dir_okay=False))
+@click.option("--plan", "plan_id", required=True)
+@click.option("--op", "op_id", required=True, help="The plan operation this file answers, e.g. op-3.")
+@click.option("--source", type=click.Choice(["manual", "suno", "splice", "soundverse"]), required=True,
+              help="Where the file came from, as declared. A declaration verifies nothing.")
+@click.option("--provenance", required=True, help="How it was obtained, in plain words.")
+@click.option("--status", "declared_status", type=click.Choice(["preview", "full", "stem", "unknown"]),
+              default="unknown", show_default=True)
+@click.option("--import-root", type=click.Path(path_type=Path, file_okay=False), default=None,
+              help="The folder imports may come from (default: $MUSIC_PRODUCER_IMPORT_ROOT).")
+@click.option("--provider-handle", default=None, help="The provider's id for it, kept privately.")
+@_REPO
+def produce_import(file, plan_id, op_id, source, provenance, declared_status, import_root, provider_handle, repo):
+    """Copy one candidate file into the private media store, hashed and linked to its plan. The original stays."""
+    import os
+
+    from .producer import assets
+    from .producer.contracts import ProducerError, project
+
+    def go():
+        root = import_root or os.environ.get("MUSIC_PRODUCER_IMPORT_ROOT")
+        if not root:
+            raise ProducerError("root_invalid")
+        r = _repo(repo)
+        roots = assets.ProducerRoots.from_env(r)
+        plan = assets.load(roots, "plans", plan_id, "ProductionPlan", "plan_not_found")
+        return project(assets.import_candidate(roots, Path(file), Path(root), plan, op_id, source, provenance,
+                                               declared_status, provider_handle))
+    _produce(go)
+
+
+@produce.command("decide")
+@click.argument("candidate_id")
+@click.argument("decision", type=click.Choice(["keep", "reject", "refine"]))
+@click.option("--actor", type=click.Choice(["krish", "calvin"]), required=True)
+@click.option("--why", default="", help="Why, or for refine: the change wanted.")
+@_REPO
+def produce_decide(candidate_id, decision, actor, why, repo):
+    """Record a person's keep, reject or refine for this project. Changes no taste rule."""
+    from .producer import assets
+    from .producer.contracts import project
+    _produce(lambda: project(assets.record_decision(assets.ProducerRoots.from_env(_repo(repo)), candidate_id,
+                                                    decision, actor, why)))
+
+
 if __name__ == "__main__":
     main()
