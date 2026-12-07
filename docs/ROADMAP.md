@@ -2,8 +2,10 @@
 
 **Status: proposed, my read (Claude's), 2026-11-16. Krish has not set or ordered it.** It follows from what he asked for on
 2026-11-16 ("the brain will eventually inform the production engine. I will use Splice MCP, Ableton MCP, and Suno MCP
-eventually ... in the future we can have a UI"), and from what the code can and cannot do today. The North Star is not set
-([`NORTH_STAR.md`](NORTH_STAR.md)), so nothing here is ranked by a number yet; the first item that needs Krish is choosing one.
+eventually ... in the future we can have a UI"), and from what the code can and cannot do today. The North Star has been
+set since 2026-11-29 ([`NORTH_STAR.md`](NORTH_STAR.md)): 90% of new bounces briefed within a day by 2027-02-22. The
+producer direction (Suno and Splice first, Soundverse for precise edits) is in
+[`producer/ARCHITECTURE.md`](producer/ARCHITECTURE.md) (Krish's brief, 2026-12-07).
 
 Each phase ends in something observable. A phase that sends, publishes, spends (Splice credits, Suno generations) or
 changes access needs Krish's yes at that moment; nothing here grants it.
@@ -50,7 +52,7 @@ changes access needs Krish's yes at that moment; nothing here grants it.
 |---|---|---|---|
 | **Splice** | `gaps[].splice` (describe_a_sound args), `stack_layer` | Searches loops per gap, builds a stack around a chosen loop | Searching is free; `download_asset` spends a credit: explicit yes per asset; no public links |
 | **Ableton** | `context.tempo`, `bar1_s`, `sections`, `drops` | Sets tempo, drops locators at section and drop bars, names them | Runs on Krish's computer (Ableton is local); a session there, never from the worker |
-| **Suno** | `context`, approved `rules` | Sketches a reference idea from the brief's tempo, key and approved style | Each generation spends credits: explicit yes; outputs are references, never their track |
+| **Suno** | `context`, approved `rules` | Sketches a reference idea from the brief's tempo, key and approved style | Each generation spends credits: explicit yes. Outputs may become their track (Krish's 2026-12-07 brief: finished music); release stays their decision |
 
 - **Done when:** for one gap in one real brief, Claude runs the Splice search and Krish picks a sound that ends up in the next
   bounce, and the engine's next diff shows that gap closed.
