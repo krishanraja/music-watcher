@@ -47,6 +47,7 @@ ERROR_CODES = frozenset({
     "root_overlap", "root_invalid", "path_outside_allowed_root", "file_not_found", "media_unreadable",
     "source_invalid", "status_invalid", "decision_invalid",
     "owner_not_configured", "actor_not_authorized",
+    "trial_unknown", "verdict_invalid", "measure_unknown", "private_value_in_record", "region_invalid",
     "source_revision_unavailable", "unexpected_error",
 })
 

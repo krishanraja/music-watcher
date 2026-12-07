@@ -35,3 +35,12 @@ def check_plan(repo: Path, plan_id: str, *, resolver=None, roots: assets.Produce
     if not fresh["valid"]:
         v = dict(v, dispatchable=False, reasons=sorted(set(v["reasons"]) | {"plan_invalidated"}))
     return {"plan_id": plan_id, "revalidation": fresh, "verdict": v}
+
+
+def context_view(repo: Path, actor: str, project_slug: str | None, *, resolver=None) -> dict:
+    """What a person or a tool is shown: the safe snapshot, plus where the battle test stands and what to run next.
+    The battle test is shown beside the snapshot, never inside it, so it never changes a plan's hashes."""
+    from . import trials
+
+    return {**project(read_context(repo, actor, project_slug, resolver=resolver)),
+            "battle_test": trials.guide(repo)}

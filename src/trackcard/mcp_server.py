@@ -22,7 +22,16 @@ from mcp.types import TextContent, Tool
 from .audio import TrackcardError
 
 log = logging.getLogger("trackcard.mcp")
-server = Server("trackcard")
+INSTRUCTIONS = (
+    "trackcard measures Krish's and Calvin's music and holds a private record producer that is still being battle "
+    "tested. Before any production work, call read_production_context: its battle_test block says which trials have "
+    "passed and the next one to run, what it may spend and how it is measured (the full plan is "
+    "docs/producer/BATTLE_TEST.md). Suno and Splice lead; Soundverse only for precise edits, and only when Krish asks "
+    "for that lane. Nothing that spends credits, uploads audio, downloads, or makes a public link runs without "
+    "Krish's exact yes for that run: the account, the source file's sha256 and the maximum credits. A trial's result "
+    "is recorded with `trackcard produce record`; never report a trial as passed without its measured numbers."
+)
+server = Server("trackcard", instructions=INSTRUCTIONS)
 
 TOOL = Tool(
     name="analyze_track",
@@ -83,7 +92,9 @@ CONTEXT_TOOL = Tool(
     description=(
         "Freeze what a production plan would stand on: the checkout's commit, the project's v1 brief (tempo, key, "
         "sections, gaps, with their uncertainty) and ONE person's accepted taste rules only (pending proposals are "
-        "left out). Read only. Errors come back as fixed codes."
+        "left out). Also returns battle_test: how many of the producer's trials have passed and the next one to run, "
+        "with what it costs and how it is measured. Read it before any production work and say which trial the "
+        "work advances. Read only. Errors come back as fixed codes."
     ),
     inputSchema={
         "type": "object",
@@ -203,9 +214,8 @@ def _producer_call(fn) -> str:
 
 
 def read_production_context(args: dict[str, Any]) -> str:
-    from .producer import contracts, service
-    return _producer_call(lambda: contracts.project(
-        service.read_context(repo_root(), args.get("actor"), args.get("project"))))
+    from .producer import service
+    return _producer_call(lambda: service.context_view(repo_root(), args.get("actor"), args.get("project")))
 
 
 def prepare_production_plan(args: dict[str, Any]) -> str:

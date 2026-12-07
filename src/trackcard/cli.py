@@ -257,8 +257,53 @@ def _repo(repo: Path | None) -> Path:
 @_REPO
 def produce_context(actor: str, project: str | None, repo: Path | None) -> None:
     """Freeze the source revision, the brief and this person's accepted rules (read only)."""
-    from .producer import contracts, service
-    _produce(lambda: contracts.project(service.read_context(_repo(repo), actor, project)))
+    from .producer import service
+    _produce(lambda: service.context_view(_repo(repo), actor, project))
+
+
+@produce.command("trials")
+@_REPO
+def produce_trials(repo: Path | None) -> None:
+    """The battle test: every trial's latest result and the next one to run (docs/producer/BATTLE_TEST.md)."""
+    from .producer import trials
+    _produce(lambda: trials.board(_repo(repo)))
+
+
+@produce.command("record")
+@click.argument("trial")
+@click.option("--verdict", type=click.Choice(["pass", "fail", "inconclusive"]), required=True)
+@click.option("--measure", "measures", multiple=True, required=True, metavar="NAME=VALUE",
+              help="One of the trial's measures; repeat for each.")
+@click.option("--note", default="", help="What happened, in plain words. No ids, links or balances.")
+@click.option("--spent", default="", help="What the run spent, e.g. '10 Suno credits'.")
+@click.option("--by", type=click.Choice(["krish", "calvin", "claude"]), required=True)
+@_REPO
+def produce_record(trial, verdict, measures, note, spent, by, repo):
+    """Append one trial run to docs/producer/trials.jsonl (public: refuses ids, links and contact details)."""
+    from .producer import trials
+    from .producer.contracts import ProducerError
+
+    def go():
+        pairs = {}
+        for m in measures:
+            name, eq, value = m.partition("=")
+            if not eq or not name.strip():
+                raise ProducerError("measure_unknown")
+            pairs[name.strip()] = value.strip()
+        return trials.record(_repo(repo), trial, verdict, pairs, note, by, spent)
+    _produce(go)
+
+
+@produce.command("compare")
+@click.argument("source", type=click.Path(path_type=Path, dir_okay=False))
+@click.argument("candidate", type=click.Path(path_type=Path, dir_okay=False))
+@click.option("--region", nargs=2, type=float, default=None, metavar="START_S END_S",
+              help="The edited range in seconds: measures change inside it and outside it.")
+@click.option("--no-cards", is_flag=True, help="Skip the tempo and key read (faster).")
+def produce_compare(source: Path, candidate: Path, region, no_cards: bool) -> None:
+    """Measure a candidate against its source: chroma similarity, tempo and key relation, region change in dB."""
+    from .producer import measure
+    _produce(lambda: measure.compare(source, candidate, tuple(region) if region else None, cards=not no_cards))
 
 
 @produce.command("plan")
