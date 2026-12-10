@@ -1,5 +1,3 @@
-# 2026-12-07: producer foundation (phase 1, offline)
-
 Status: `src/trackcard/producer/` prepares bounded production plans from a v1 brief and one person's accepted rules,
 imports candidates by hand with lineage, and records keep, reject or refine without touching taste. Suno and Splice lead,
 Soundverse is catalogued as a deferred precise-edit lane (Ruling, Krish, 2026-12-07). No provider is called; nothing but a
