@@ -32,7 +32,8 @@ PRESERVATION = ("original_file_retained", "reinterpretation_allowed", "exact_sou
 # What an operation does outside this machine.
 SIDE_EFFECTS = ("read_free", "upload_private_audio", "account_write", "spend", "public")
 
-INTENT_KINDS = ("develop_idea_audio", "develop_idea_midi", "edit_section", "find_layer", "evaluate")
+INTENT_KINDS = ("develop_idea_audio", "develop_idea_midi", "edit_section", "find_layer", "evaluate", "create_song",
+                "create_sound")
 
 CANDIDATE_SOURCES = ("manual", "suno", "splice", "soundverse")
 DECLARED_STATUS = ("preview", "full", "stem", "unknown")
@@ -48,6 +49,7 @@ ERROR_CODES = frozenset({
     "source_invalid", "status_invalid", "decision_invalid",
     "owner_not_configured", "actor_not_authorized",
     "trial_unknown", "verdict_invalid", "measure_unknown", "private_value_in_record", "region_invalid",
+    "request_conflict", "value_out_of_range", "rule_not_accepted",
     "source_revision_unavailable", "unexpected_error",
 })
 

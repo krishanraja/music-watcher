@@ -116,6 +116,9 @@ refine. It calls no provider itself. Start with [`docs/producer/ARCHITECTURE.md`
 - **Private by default:** producer state and media live in `MUSIC_PRODUCER_STATE_DIR` and `MUSIC_PRODUCER_MEDIA_DIR`
   (default `~/.music-watcher/producer/`), never in the repository or the engine's folders. The trial ledger
   (`docs/producer/trials.jsonl`) is public: no clip ids, balances, Drive ids or links.
+- **To make a song, loop, one-shot, sound effect or find a sample, use the `studio-brief` skill**
+  (`.claude/skills/studio-brief/`): one open question, then one-tap choices from the person's own taste
+  (`trackcard produce menu`), ending in a planned request and one line to approve.
 - **Decisions are not taste.** `trackcard produce decide` records a keep or reject for that project only; a rule still
   reaches `APPROVED.md` only through the Music Brain.
 

@@ -50,6 +50,8 @@ disagreement is recorded (T4 measures exactly that).
 | T6 passes | Suno's section edit is precise enough; the Soundverse lane stays parked. |
 | T6 fails | Ask Krish whether to open the Soundverse lane (T7). Do not open it unasked. |
 | T7 passes | The Soundverse lane comes out of `deferred_edit_lane` for section edits, by a change Krish merges. |
+| T10 passes | The studio brief makes requests that fit his track; sounds become the cheap way to try an idea before a song. |
+| T10 `fits_track` fails | The brief's tempo and key are not reaching the request, or Suno ignores them: check the plan's args before blaming the provider. |
 
 ## The trials
 
@@ -243,4 +245,26 @@ Steps:
 | `krish_calls_it_finished` | his words | true |
 | `lineage_to_source` | the final's candidate record leads back to the source idea's sha256 | true |
 | `integrated_lufs` | trackcard loudness | recorded |
+
+### T10. A sound from a studio brief fits the track
+
+**Claim.** The studio-brief skill turns a few words into a Suno sounds-create request whose two takes sit in the track's key (and, for a loop, its tempo), at a fixed 2 credits. The cheapest real test of the whole loop: brief, plan, approval, generation, measurement, decision.
+
+**Depends on:** T0  
+**Spends:** 2 Suno credits, fixed (one sounds-create call, two takes)  
+**Needs:** a WAV of the track the sound is for (or of a reference in the wanted key and tempo)
+
+Steps:
+
+1. run the studio-brief skill for a loop or one-shot 'for this track'; it ends in a create_sound plan
+2. Krish approves: account, 2 credits; account-usage before and after
+3. run the plan's sounds-create; download both takes (approve a download credit if asked)
+4. trackcard produce compare <track.wav> <take.wav> for each take (tempo and key relation)
+5. Krish says for each take whether he would use it; trackcard produce decide
+
+| Measure | How | Passes when |
+|---|---|---|
+| `credits_per_call` | account-usage before minus after | == 2 |
+| `fits_track` | takes whose key_relation is same or compatible and, for a loop, bpm_agree is true | >= 1 of 2 |
+| `krish_would_use` | takes Krish says he would use | >= 1 of 2 |
 

@@ -261,6 +261,21 @@ def produce_context(actor: str, project: str | None, repo: Path | None) -> None:
     _produce(lambda: service.context_view(_repo(repo), actor, project))
 
 
+@produce.command("menu")
+@click.option("--actor", type=click.Choice(["krish", "calvin"]), required=True)
+@click.option("--project", default=None, help="A project's slug: adds its tempo, key and gaps.")
+@click.option("--find", "find_text", default=None, metavar="ARTIST OR TITLE",
+              help="Look a playlist track up and return its measured traits instead of the menu.")
+@_REPO
+def produce_menu(actor: str, project: str | None, find_text: str | None, repo: Path | None) -> None:
+    """The studio brief's one-tap options, from this person's own taste files (read only)."""
+    from .producer import menu
+    if find_text is not None:
+        _produce(lambda: {"query": find_text, "matches": menu.find(_repo(repo), actor, find_text)})
+    else:
+        _produce(lambda: menu.menu(_repo(repo), actor, project))
+
+
 @produce.command("trials")
 @_REPO
 def produce_trials(repo: Path | None) -> None:

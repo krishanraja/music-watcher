@@ -205,6 +205,30 @@ TRIALS: list[dict] = [
     },
 ]
 
+TRIALS.append({
+    "id": "T10",
+    "title": "A sound from a studio brief fits the track",
+    "claim": "The studio-brief skill turns a few words into a Suno sounds-create request whose two takes sit in the "
+             "track's key (and, for a loop, its tempo), at a fixed 2 credits. The cheapest real test of the whole "
+             "loop: brief, plan, approval, generation, measurement, decision.",
+    "depends_on": ["T0"],
+    "needs": "a WAV of the track the sound is for (or of a reference in the wanted key and tempo)",
+    "spend": "2 Suno credits, fixed (one sounds-create call, two takes)",
+    "steps": [
+        "run the studio-brief skill for a loop or one-shot 'for this track'; it ends in a create_sound plan",
+        "Krish approves: account, 2 credits; account-usage before and after",
+        "run the plan's sounds-create; download both takes (approve a download credit if asked)",
+        "trackcard produce compare <track.wav> <take.wav> for each take (tempo and key relation)",
+        "Krish says for each take whether he would use it; trackcard produce decide",
+    ],
+    "measures": [
+        {"name": "credits_per_call", "how": "account-usage before minus after", "pass": "== 2"},
+        {"name": "fits_track", "how": "takes whose key_relation is same or compatible and, for a loop, bpm_agree "
+         "is true", "pass": ">= 1 of 2"},
+        {"name": "krish_would_use", "how": "takes Krish says he would use", "pass": ">= 1 of 2"},
+    ],
+})
+
 BY_ID = {t["id"]: t for t in TRIALS}
 
 

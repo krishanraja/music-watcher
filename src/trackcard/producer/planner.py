@@ -8,6 +8,7 @@ two treatments, one attempt per call. A plan is preparation: nothing here dispat
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 
 from . import capabilities as caps
@@ -20,11 +21,72 @@ CAND = re.compile(r"^cand-[0-9a-f]{16}$")
 
 INTENT_KEYS = {"kind", "schema_version", "actor", "project", "intent_kind", "words", "changes", "preserve",
                "preservation_class", "purpose", "success_criteria", "collaborators", "provider", "treatments",
-               "source_asset_sha256", "target_candidate_ids", "range", "instrumental", "gap_index", "query"}
+               "source_asset_sha256", "target_candidate_ids", "range", "instrumental", "gap_index", "query", "brief"}
 # Words that look like authority. A model can write them; none of them grants anything.
 APPROVAL_KEYS = {"approved", "approval", "approval_grant", "approval_grant_id", "grant", "authorized", "authorised",
                  "confirm", "confirmed", "budget_approved"}
-TREATMENT_KEYS = {"label", "style", "description", "audio_influence"}
+TREATMENT_KEYS = {"label", "style", "description", "audio_influence", "negative_style", "lyrics", "title", "duration",
+                  "weirdness", "style_influence", "variety", "loop", "tempo", "key"}
+# The live limits of each field (Suno audio-create, audio-covers-create and sounds-create, read 2026-12-07).
+TEXT_LIMITS = {"style": 1000, "negative_style": 1000, "lyrics": 5000, "title": 256, "description": 3000}
+SOUND_DESCRIPTION_MAX = 500
+UNIT = {"audio_influence", "weirdness", "style_influence"}  # 0 to 1
+SUNO_KEYS = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B", "Cm", "C#m", "Dm", "D#m", "Em", "Fm",
+             "F#m", "Gm", "G#m", "Am", "A#m", "Bm")
+# Which treatment fields each kind may carry. Anything else is refused, never silently dropped.
+KIND_FIELDS = {
+    "create_song": {"label", "style", "description", "negative_style", "lyrics", "title", "duration", "weirdness",
+                    "style_influence", "variety"},
+    "create_sound": {"label", "description", "title", "loop", "tempo", "key"},
+}
+BRIEF_KEYS = {"kind", "what", "purpose", "outcome", "style", "inspiration", "words", "rules_on", "surprise_me"}
+
+
+def _number(v, lo, hi, whole=False):
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or (whole and int(v) != v) or not lo <= v <= hi:
+        raise ProducerError("value_out_of_range")
+    return int(v) if whole else v
+
+
+def _treatment(t: dict, i: int) -> dict:
+    out = {"label": str(t.get("label") or "AB"[i])}
+    for k, lim in TEXT_LIMITS.items():
+        v = t.get(k)
+        if v is not None and (not isinstance(v, str) or len(v) > lim):
+            raise ProducerError("value_out_of_range")
+        out[k] = v or None
+    for k in UNIT:
+        out[k] = _number(t.get(k), 0, 1)
+    out["variety"] = _number(t.get("variety"), 0, 4, whole=True)
+    out["duration"] = _number(t.get("duration"), 15, 360, whole=True)
+    out["tempo"] = _number(t.get("tempo"), 1, 300, whole=True)
+    if t.get("key") is not None and t.get("key") not in SUNO_KEYS:
+        raise ProducerError("value_out_of_range")
+    out["key"] = t.get("key")
+    if t.get("loop") is not None and not isinstance(t.get("loop"), bool):
+        raise ProducerError("value_out_of_range")
+    out["loop"] = t.get("loop")
+    out["given"] = sorted(k for k in t if t.get(k) is not None)
+    return out
+
+
+def _brief(raw: object) -> dict | None:
+    """The studio brief's six slots in his words. Text only: no links, ids or contact details."""
+    if raw is None:
+        return None
+    from ..engine import privacy
+
+    if not isinstance(raw, dict) or set(raw) - BRIEF_KEYS:
+        raise ProducerError("intent_invalid")
+    flat = json.dumps(raw, ensure_ascii=False)
+    if "://" in flat or privacy.scan(flat):
+        raise ProducerError("private_value_in_record")
+    rules = raw.get("rules_on") or []
+    if not isinstance(rules, list) or not all(isinstance(r, str) for r in rules):
+        raise ProducerError("intent_invalid")
+    return {k: raw.get(k) for k in sorted(BRIEF_KEYS) if raw.get(k) not in (None, "", [])}
 
 
 def normalise_intent(raw: object) -> tuple[dict, list[str]]:
@@ -56,11 +118,7 @@ def normalise_intent(raw: object) -> tuple[dict, list[str]]:
     for i, t in enumerate(treatments):
         if not isinstance(t, dict) or set(t) - TREATMENT_KEYS:
             raise ProducerError("intent_invalid")
-        ai = t.get("audio_influence")
-        if ai is not None and (not isinstance(ai, (int, float)) or isinstance(ai, bool) or not 0 <= ai <= 1):
-            raise ProducerError("intent_invalid")
-        norm_t.append({"label": str(t.get("label") or "AB"[i]), "style": t.get("style"),
-                       "description": t.get("description"), "audio_influence": ai})
+        norm_t.append(_treatment(t, i))
     lists = {k: [str(x) for x in (raw.get(k) or [])] for k in ("changes", "preserve", "success_criteria",
                                                                 "collaborators")}
     sha = raw.get("source_asset_sha256")
@@ -76,7 +134,7 @@ def normalise_intent(raw: object) -> tuple[dict, list[str]]:
                     purpose=str(raw.get("purpose") or "private_audition"), provider=raw.get("provider"),
                     treatments=norm_t, source_asset_sha256=sha, target_candidate_ids=targets,
                     range=raw.get("range"), instrumental=bool(raw.get("instrumental", False)),
-                    gap_index=raw.get("gap_index"), query=raw.get("query"))
+                    gap_index=raw.get("gap_index"), query=raw.get("query"), brief=_brief(raw.get("brief")))
     return intent, blockers
 
 
@@ -235,6 +293,21 @@ def _route(intent: dict, snap: dict) -> tuple[list[dict], list[dict], str]:
             raise ProducerError("intent_invalid")
         return ops, alts, "search_results_to_audition"
 
+    if kind in KIND_FIELDS:
+        for tr in t:
+            extra = set(tr["given"]) - KIND_FIELDS[kind]
+            if extra:
+                raise ProducerError("request_conflict")
+    if kind == "create_song":
+        for i, tr in enumerate(t):
+            ops.append(_song_op(1 + i, tr, intent["instrumental"]))
+        return ops, alts, "validated_playable_candidates"
+
+    if kind == "create_sound":
+        for i, tr in enumerate(t):
+            ops.append(_sound_op(1 + i, tr, snap))
+        return ops, alts, "validated_playable_candidates"
+
     if kind == "evaluate":
         cands = intent["target_candidate_ids"]
         if not cands:
@@ -248,6 +321,67 @@ def _route(intent: dict, snap: dict) -> tuple[list[dict], list[dict], str]:
     raise ProducerError("intent_kind_unknown")
 
 
+def _song_op(n: int, tr: dict, instrumental: bool) -> dict:
+    """Suno audio-create. Custom mode (style, lyrics or instrumental) or simple mode (description alone); mixing them
+    is refused here, as Suno would refuse it with a 400."""
+    if tr["description"] and (tr["style"] or tr["negative_style"] or (tr["lyrics"] and not instrumental)):
+        raise ProducerError("request_conflict")
+    if tr["negative_style"] and not tr["style"]:
+        raise ProducerError("request_conflict")
+    if tr["lyrics"] and instrumental:
+        raise ProducerError("request_conflict")
+    args: dict = {"instrumental": instrumental}
+    for k in ("style", "negative_style", "lyrics", "title", "description", "duration"):
+        if tr[k] is not None:
+            args[k] = tr[k]
+    controls = {k: tr[k] for k in ("style_influence", "weirdness", "variety") if tr[k] is not None}
+    if controls:
+        args["controls"] = controls
+    notes = ["2 songs per call; per-song credit cost unknown until trial T2"]
+    if controls or tr["negative_style"]:
+        notes.append("controls and negative_style need the plan's advanced-controls grant")
+    unresolved = []
+    if not (tr["style"] or tr["description"] or tr["lyrics"]):
+        unresolved.append("style")
+    elif tr["style"] and not instrumental and not tr["lyrics"]:
+        unresolved.append("lyrics")
+        notes.append("a sung song in custom mode needs its lyrics; or set instrumental, or describe it in words")
+    return _op(n, "suno", "audio-create", f"direction {tr['label']}: a new song sketch from the brief", args,
+               unresolved=unresolved, notes=notes)
+
+
+def _sound_op(n: int, tr: dict, snap: dict) -> dict:
+    """Suno sounds-create: two takes of a one-shot, loop or effect, fitted to the track's tempo and key when known."""
+    from .menu import SUNO_KEY
+
+    desc = tr["description"]
+    if desc is not None and len(desc) > SOUND_DESCRIPTION_MAX:
+        raise ProducerError("value_out_of_range")
+    args: dict = {"description": desc} if desc else {}
+    args["loop"] = bool(tr["loop"])
+    notes = []
+    musical = snap.get("musical") or {}
+    tempo, key = tr["tempo"], tr["key"]
+    if tempo is None and (musical.get("tempo") or {}).get("bpm") and args["loop"]:
+        tempo = int(round(float(musical["tempo"]["bpm"])))
+        notes.append("tempo from the brief")
+    if key is None and (musical.get("key") or {}).get("camelot"):
+        if (musical.get("key") or {}).get("alternative"):
+            notes.append("key_confirm_needed: the brief's key had a close alternative, so no key was set")
+        else:
+            key = SUNO_KEY.get(musical["key"]["camelot"])
+            if key:
+                notes.append("key from the brief")
+    if tempo is not None:
+        args["tempo"] = tempo
+    if key is not None:
+        args["key"] = key
+    if tr["title"]:
+        args["title"] = tr["title"]
+    return _op(n, "suno", "sounds-create", f"take set {tr['label']}: two takes of the sound from the brief", args,
+               unresolved=[] if desc else ["description"], notes=notes + ["2 takes per call, 1 credit each"])
+
+
 # ---------------------------------------------------------------- the plan
 
 def prepare(raw_intent: object, snap: dict, *, now: dt.datetime | None = None) -> dict:
@@ -258,8 +392,11 @@ def prepare(raw_intent: object, snap: dict, *, now: dt.datetime | None = None) -
         raise ProducerError("project_invalid")
     if intent["source_asset_sha256"] and snap.get("source_audio_sha256") not in (None, intent["source_asset_sha256"]):
         raise ProducerError("intent_invalid")
-    ops, alts, completion = _route(intent, snap)
     taste = snap["taste"]
+    accepted_ids = {c["claim_id"] for c in taste["accepted"]}
+    if intent.get("brief") and set(intent["brief"].get("rules_on") or []) - accepted_ids:
+        raise ProducerError("rule_not_accepted")
+    ops, alts, completion = _route(intent, snap)
     fixed: dict[str, int] = {}
     unknown = []
     for o in ops:
