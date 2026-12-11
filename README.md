@@ -5,9 +5,16 @@ Krish and Calvin make electronic music together. This repository gives Claude wh
 **production engine** (it collects what they make and what inspires them, and keeps one working brief per track). Claude
 can't hear; this is how it listens, remembers what they like, and keeps track of where each production stands.
 
-Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md). How to
-work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star is not set yet
-([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md)); only Krish sets it.
+In Krish's AI second brain this is an engine, and the one part built for his own making, outside the businesses: it
+measures a bounce into a bar-numbered card, learns his ear (and Calvin's) only from words they approve, and turns each new
+version into a working brief. Of his three jobs for the brain, it serves sparking him into life: music is one of the joys
+his Ikigai protects.
+
+Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md); what was
+decided and why is in [`docs/DECISIONS.md`](docs/DECISIONS.md). How to
+work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star, set by Krish on
+2026-11-29, is 90% of new bounces briefed within a day of the drop by 2027-02-22 ([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md));
+only Krish changes it.
 
 ## What's here
 
@@ -18,6 +25,7 @@ work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.
 | **Calvin's Music Brain** (`taste/calvin/`) | The same machinery for Calvin: his 30-track playlist "Fall Bangers", his words only, his decisions only. | [`taste/calvin/README.md`](taste/calvin/README.md) |
 | **The production engine** (`engine/`, `src/trackcard/engine/`) | Reads Drive's Music Production folder: decides whether each bounce is a new track or a new version, measures it, says what changed, and writes one brief per project; turns Inspiration drops and the reasons sheet into references and evidence for the right brain. Publishes through one rolling PR. | [`engine/README.md`](engine/README.md) |
 | **Shared taste notes** (`taste/PREFERENCES.md`) | A written synthesis of what both of them reach for, for an AI to read next to a card. Evidence, not rules. | [`taste/PREFERENCES.md`](taste/PREFERENCES.md) |
+| **The producer** (`src/trackcard/producer/`) | Phase 1 of a personal record producer: freezes a brief and one person's accepted rules into a context snapshot, turns a creative intent into a bounded plan of Suno, Splice or Soundverse operations that nothing can dispatch without a person's grant, imports candidates by hand with their lineage, and records keep, reject or refine. Calls no provider yet, and is being battle tested: `trackcard produce trials` shows what is proven and what to run next. `trackcard produce ...` and two MCP tools. | [`docs/producer/ARCHITECTURE.md`](docs/producer/ARCHITECTURE.md), [`docs/producer/PROVIDERS.md`](docs/producer/PROVIDERS.md), [`docs/producer/BATTLE_TEST.md`](docs/producer/BATTLE_TEST.md) |
 | **Music Inspo** (`taste/inspo/`) | The first drop watcher. Replaced by the engine (Krish's ruling, 2026-11-16); its cards stay. | [`taste/inspo/README.md`](taste/inspo/README.md) |
 
 ## How it fits together
@@ -86,13 +94,13 @@ Everything runs locally. No uploads, no API keys. The only network access is the
 Python 3.11 or newer. A CPU is enough; a CUDA or Apple Silicon GPU makes stem separation faster.
 
 ```bash
-pip install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-analyzer"
+pip install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-watcher"
 ```
 
 Or with uv:
 
 ```bash
-uv tool install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-analyzer"
+uv tool install "trackcard[stems,loudness] @ git+https://github.com/krishanraja/music-watcher"
 ```
 
 Extras:
@@ -152,7 +160,7 @@ Layer types are drawn from: drums, percussion, bass, guitar, keys, strings, voca
 
 ### Use it with Claude Desktop (MCP)
 
-`trackcard mcp` runs a small MCP server on stdio with one tool, `analyze_track`. Its arguments: `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV). It returns the card as text.
+`trackcard mcp` runs a small MCP server on stdio with three tools. `analyze_track` takes `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV), and returns the card as text. Two more only read: `read_brief` takes a `project` slug and returns `engine/productions/<project>/BRIEF.md` (with `brief.json` when `include_json` is true), and `read_approved` takes `brain` (`krish` or `calvin`) and returns that brain's `APPROVED.md`, labelled with whose it is. Both read the checkout trackcard runs from, or the one `TRACKCARD_REPO` names, and refuse any path outside it.
 
 Add it to `claude_desktop_config.json`, using the full path to the `trackcard` executable (`which trackcard` shows it):
 
