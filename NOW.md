@@ -31,7 +31,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What changed recently
 
-- 2026-12-21 Documentation checked against the code. The closeout fold had failed since 12 December because the studio-brief note opened with a heading the fold cannot place; the note is now folded. The README names all five MCP tools, the roadmap no longer asks for a North Star that is set, and older entries moved to `docs/history/LOG.md`.
+- 2026-12-21 Documentation checked against the code. The closeout fold had failed on every push to main since 11 December because the studio-brief note opened with a heading the fold cannot place; the note is now folded. The README names all five MCP tools, the roadmap no longer asks for a North Star that is set, and older entries moved to `docs/history/LOG.md`.
 - 2026-12-11 The studio brief arrived (#26): Krish ruled that it lives here, "talk first, then taps", and that the first spend is a 2-credit sound.
 - 2026-12-07 The producer arrived (#22): Suno and Splice lead, Soundverse only for precise edits (Ruling, Krish).
 - 2026-11-29 The North Star was set (#20), and trackcard's MCP server gained two read-only tools (#18).
