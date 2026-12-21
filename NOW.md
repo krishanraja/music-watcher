@@ -1,12 +1,12 @@
 ---
 repo: krishanraja/music-watcher
 product: music-watcher (trackcard and Krish's Music Brain)
-as_of: 2026-12-07
+as_of: 2026-12-21
 head: 47a5d5d
 lifecycle: building
 production_url: none (runs on the worker server and on Krish's own machines)
 state_doc: README.md
-history_log: docs/history/now-notes/
+history_log: docs/history/LOG.md
 truth_files: [docs/NORTH_STAR.md, taste/APPROVED.md]
 authority_order: [docs/NORTH_STAR.md, AGENTS.md, README.md]
 steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOOK.md
@@ -18,31 +18,44 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 `trackcard` reads a WAV bounce locally and writes a plain-text card: tempo, key, a bar-numbered section map, which stems play in each section, the frequency balance, loudness, and a Splice brief of sounds that would fill measured gaps. `taste/` holds the Music Brain: what Krish likes, with its evidence. See `README.md`.
 
-## Where it is right now (as of 2026-12-07)
+## Where it is right now (as of 2026-12-21)
 
-<!-- north-star-state {"week_of":"2026-11-30","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured yet; ladder pending its first reading"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured yet, on the way to 90% by 22 February 2027. Measuring it comes first.
+<!-- north-star-state {"week_of":"2026-12-21","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured: the production engine has published no STATUS.md and no brief, so there is nothing to time"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured, on the way to 90% by 22 February 2027, nine weeks away. The engine's first published run is what makes the first reading possible.
 
-- `src/trackcard/producer/` prepares bounded production plans from a v1 brief and one person's accepted rules, imports candidates by hand with lineage, and records keep, reject or refine without touching taste. Suno and Splice lead, Soundverse is catalogued as a deferred precise-edit lane (Ruling, Krish, 2026-12-07). No provider is called; nothing but a free read can dispatch. `trackcard produce ...`, MCP `read_production_context` and `prepare_production_plan`; 22 new tests, 181 in the fast suite. Battle test: ten trials in code, a public ledger, `trackcard produce trials|record|compare`, and the next trial returned by every `read_production_context`; 198 tests pass. Architecture v1.1 and the provider catalogue are in `docs/producer/`. The canon-rendered North Star block in AGENTS.md still says "not set"; that text comes from ai-harness and needs a change there. (2026-12-07)
-- the North Star is set, with its number and a ladder pending its first reading (Krish asked Claude to set it on 2026-11-29). (2026-11-29)
-- the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
-- The README install lines name krishanraja/music-watcher; the Music Inspo watcher keys its ledgers by a hash of the Drive id, never the id (`tests/test_inspo_watch.py`); AGENTS.md records the direct yt-dlp SoundCloud search as the one deliberate exception to fetching through content-watcher, which has no SoundCloud route; and `trackcard mcp` gains two read-only tools, `read_brief` and `read_approved`, which keep each brain's rules labelled and refuse paths outside the checkout. (2026-11-29)
-- Documentation checked against the code (commands, flags, MCP tools, paths and env vars in README, AGENTS.md, engine/README.md, docs/ROADMAP.md and the taste READMEs); every relative link resolves. Added docs/DECISIONS.md, seeded only from commits and docs already here; the README says its place in the second brain and links the register. The weekly branch sweep is copied byte for byte from ai-harness (.github/workflows/branch-sweep.yml, .github/scripts/branch_sweep.py). (2026-11-29)
-- A production engine, separate from the brains, is built and tested but not yet running: `trackcard engine plan|run|resume` (`engine/README.md`) reads Drive's Music Production folder, its Inspiration folder and the reasons sheet, decides from each bounce's name and upload date whether it is a new track or a new version (the real folder reads as Closure, 3 versions, plus two archived beats), measures it with trackcard, writes one brief per project for people, Claude and the coming Splice, Ableton and Suno MCPs, puts new sheet and drop words under the right voice in the shared evidence log, feeds each person's drops into their own brain's measured layer, and publishes one rolling PR behind a privacy gate that keeps Drive ids and emails out of this public repository; the README now lays out the whole project's parts, use cases and limits, and `docs/ROADMAP.md` proposes the next phases (my read, not yet set by Krish). (2026-11-16)
-- The shared vocabulary has brass (sound_design) and build_into_drop (arrangement), and Krish's words on "Bird" and "Hey Sunshine" now count under them; "Hey Sunshine (Antonio Giacca Remix)" is measured with stems in `taste/cards/`, which shows its main build as a 28-bar breakdown carried by the vocal, with no low end for the last 16 bars and kick, bass and hats landing together on bar 141. (2026-11-15)
-- Krish's evidence log holds his words on Time "Bird" (bass that punctuates, the brass motif, brass that sounds natural) and on Sugarstarr & Alexander "Hey Sunshine (Antonio Giacca Remix)" (the build before the drop, the vocals); organic sounds and percussive bass are now said across 2 tracks each, and brass and the build are filed as other/ words until the vocabulary grows. (2026-11-15)
-- Calvin has a separate Music Brain in `taste/calvin/`: the graph of the 30-track "Fall Bangers" playlist (18 measured on the full track, each confirmed against Spotify's preview; 12 DRM-locked on SoundCloud), Calvin's own claims (3 proposed, waiting for Calvin) and `APPROVED.md`; every brain command takes `--taste taste/calvin`, and Krish's brain is unchanged. (2026-11-15)
-- **It runs on the worker server** (Hetzner CPX32), installed for the service user on 14 Nov 2026. Its tests pass (85). A card with Demucs stem activity was written on CPU. `trackcard mcp` serves cards over stdio to a Claude session on the worker. (2026-11-14)
-- **The Music Inspo watcher** (#2) runs every 15 minutes on the worker. Each new drop in Drive's Music Inspo becomes a card in `taste/inspo/` on one rolling pull request. The first drop was measured with stems in 5 min 25 s from a SoundCloud recording within 6 s of Spotify's length (#3, merged). (2026-11-14)
-- **Admitted to the fleet** on Krish's ruling of 14 Nov (ai-harness `state/fleet.yaml`), on the same terms as claude-archive: the publisher does not write here. (2026-11-14)
+- **The engine that writes the briefs has not published yet.** `trackcard engine plan|run|resume` is built and tested (`engine/README.md`), but there is no `engine/STATUS.md`, no brief and no `engine/updates` pull request. (checked 2026-12-21)
+- **trackcard works** as a command line and an MCP server (`README.md`): cards with sections, stems, drops, frequency balance, loudness and a Splice brief. It has been installed on the worker server since 14 November; its state there today is not verified, because a cloud session cannot reach the worker.
+- **Two Music Brains, kept apart.** Krish's has 3 approved rules (`taste/APPROVED.md`). Calvin's has 3 proposals from 15 November waiting for Calvin and none approved (`taste/calvin/APPROVED.md`).
+- **The producer plans and never spends.** `trackcard produce ...` turns a brief and one person's approved rules into a bounded plan of Suno, Splice or Soundverse operations and calls no provider. One of its 11 battle-test trials has run: T0 passed on 7 December (`docs/producer/trials.jsonl`).
+- **The studio brief is ready to try.** The `studio-brief` skill (`.claude/skills/studio-brief/`) turns a spark into a planned Suno or Splice request: one open question, then one-tap choices from the person's own taste (`trackcard produce menu`, with `--find` for a playlist track's measured traits). The producer gains `create_song` (Suno audio-create, custom mode, two directions) and `create_sound` (Suno sounds-create, fixed 2 credits, tempo and key from the brief), with the providers' limits and mode conflicts refused before any call. Trial T10 (a sound from a brief fits the track) is ready. No provider called. (2026-12-11)
+- **The Music Inspo watcher** has added one card, on 14 November (#3). It stops in the step that switches the engine on; its cards in `taste/inspo/` stay.
 
 ## What changed recently
 
-- 2026-11-15 2026-11-15: Calvin's Music Brain added (`taste/calvin/`); `build_graph.py` takes `--graph`, and a brain's `policy.json` can name its voices, its decider and a shared vocabulary and evidence log.
-- 2026-11-14: joined the fleet: North Star stub, this file, the closeout fold.
+- 2026-12-21 Documentation checked against the code. The closeout fold had failed since 12 December because the studio-brief note opened with a heading the fold cannot place; the note is now folded. The README names all five MCP tools, the roadmap no longer asks for a North Star that is set, and older entries moved to `docs/history/LOG.md`.
+- 2026-12-11 The studio brief arrived (#26): Krish ruled that it lives here, "talk first, then taps", and that the first spend is a 2-credit sound.
+- 2026-12-07 The producer arrived (#22): Suno and Splice lead, Soundverse only for precise edits (Ruling, Krish).
+- 2026-11-29 The North Star was set (#20), and trackcard's MCP server gained two read-only tools (#18).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-07): run the battle test (`docs/producer/BATTLE_TEST.md`; `trackcard produce trials` shows the board, T0 passed). T2 is the first that needs Krish: his exact yes (Suno account, the idea's sha256, maximum credits) for one upload of an owned 20 to 60 s idea and one `audio-covers-create` call, measured and recorded with `trackcard produce record`. T1 (free Splice search) waits only for the engine's first real brief.
-- **Next:** decide how the content engine calls `trackcard` for audio treatment (an OS session proposes it; nothing calls it yet).
-- **Waiting on Krish:** his North Star for this repository.
-- North Star check (2026-12-07): holds.
+- Next (2026-12-21): in a session Krish starts on the worker, switch the production engine on by following "Worker setup" in `engine/README.md`: config, `trackcard engine plan`, then the engine's timer on and the Music Inspo timer off in one step. Proof: the first `engine/updates` pull request, carrying `engine/STATUS.md` and the brief for Closure. Its times give the North Star its first reading.
+- Waiting on Krish: a yes to trial T10, at most 2 Suno credits, for one loop or one-shot for a track they name. A session runs it through the `studio-brief` skill and records it with `trackcard produce record`.
+- Waiting on Krish: T2 (`docs/producer/BATTLE_TEST.md`) needs an exact yes for one upload of an owned 20 to 60 second idea and one `audio-covers-create` call. T1, a free Splice search, clears itself once the engine writes its first real brief.
+- Waiting on Calvin: accept or reject the three open proposals; the commands are in `taste/calvin/APPROVED.md`.
+- Waiting on Krish: the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. A session can then add the nightly docs steward (audit issue #30).
+- Open: how the content engine calls `trackcard` for audio treatment. Nothing calls it yet; a content-engine session proposes the call.
+- North Star check (2026-12-21): holds.
+
+## Read next
+
+- `docs/NORTH_STAR.md`: the number, what counts, and who changes it.
+- `AGENTS.md`: the rules for sessions, provenance, privacy and spending.
+- `README.md`: every part, how they fit, and the trackcard reference.
+- `engine/README.md`: the production engine and its worker setup.
+- `docs/producer/BATTLE_TEST.md`: what the producer has proven and what to run next.
+- `docs/DECISIONS.md` and `docs/ROADMAP.md`: what was decided, and the proposed order of work.
+
+## Do not trust
+
+- The North Star block in `AGENTS.md`: it says the North Star is not set. Krish had it set on 2026-11-29, and `docs/NORTH_STAR.md` holds it. ai-harness renders that block, so the correction is made there.
+- `PLAN.md`: the original build plan for trackcard, kept as history.
