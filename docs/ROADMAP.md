@@ -3,14 +3,14 @@
 **Status: proposed, my read (Claude's), 2026-11-16. Krish has not set or ordered it.** It follows from what he asked for on
 2026-11-16 ("the brain will eventually inform the production engine. I will use Splice MCP, Ableton MCP, and Suno MCP
 eventually ... in the future we can have a UI"), and from what the code can and cannot do today. The North Star has been
-set since 2026-11-29 ([`NORTH_STAR.md`](NORTH_STAR.md)): 90% of new bounces briefed within a day by 2027-02-22. The
+set since 2026-11-29 ([`NORTH_STAR.md`](NORTH_STAR.md)): new bounces briefed within a day of the drop. Phase 0 is what moves it. The
 producer direction (Suno and Splice first, Soundverse for precise edits) is in
 [`producer/ARCHITECTURE.md`](producer/ARCHITECTURE.md) (Krish's brief, 2026-12-07).
 
 Each phase ends in something observable. A phase that sends, publishes, spends (Splice credits, Suno generations) or
 changes access needs Krish's yes at that moment; nothing here grants it.
 
-## Where it is (2026-11-16)
+## Where it is (2026-11-16, rechecked 2026-12-21)
 
 | Built and tested | Not yet running or proven |
 |---|---|
@@ -19,8 +19,9 @@ changes access needs Krish's yes at that moment; nothing here grants it.
 | The production engine: Drive intake, new track vs new version, version diffs, briefs, privacy gate, rolling PR | Splice, Ableton and Suno acting on a brief |
 | Inspiration drops and the reasons sheet feeding the right brain | a UI |
 | `brief.json` shaped for the adapters (schema_version 1) | any accepted rule in Calvin's brain |
+| The producer: offline plans, a trial ledger, the studio brief (December 2026) | any provider call; T0 is the only trial run |
 
-## Phase 0: switch it on (days)
+## Phase 0: switch it on (days of work; the open next step in [`NOW.md`](../NOW.md))
 
 - On the worker: write the engine config, run `trackcard engine plan`, enable `music-engine.timer` and disable
   `music-inspo.timer` in the same step ([`engine/README.md`](../engine/README.md), Worker setup).
@@ -65,8 +66,6 @@ changes access needs Krish's yes at that moment; nothing here grants it.
 
 ## Open questions (Krish's)
 
-- The North Star: what number says this repository is working? (Candidates, my read: bounces per month that close a measured
-  gap; or time from a new bounce to an answered brief.)
 - Should references also be measured with stems? It costs about 4 minutes per track on the worker and adds drops and stem
   shares to the references that fit.
 - Should the sheet get a `Who` column, so a row needs no `Krish:` or `Calvin:` label?

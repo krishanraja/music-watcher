@@ -12,9 +12,11 @@ his Ikigai protects.
 
 Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md); what was
 decided and why is in [`docs/DECISIONS.md`](docs/DECISIONS.md). How to
-work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Its North Star, set by Krish on
-2026-11-29, is 90% of new bounces briefed within a day of the drop by 2027-02-22 ([`docs/NORTH_STAR.md`](docs/NORTH_STAR.md));
-only Krish changes it.
+work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md).
+
+**The outcome:** every bounce Krish or Calvin drops gets a working brief within a day, while the idea is still warm. The
+target is in [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md), and only Krish changes it. The production engine that writes those
+briefs is built and has not published its first run; switching it on is the next step in `NOW.md`.
 
 ## What's here
 
@@ -56,7 +58,7 @@ reads the brains; the brains read the engine's measurements of each person's own
 
 | You want to | Do this | You get |
 |---|---|---|
-| Know what a new bounce is doing | Put it in Drive › Music Production, e.g. `Closure 11.20.wav` | On the engine's next run: a card, and `engine/productions/closure/BRIEF.md` updated with what changed since the previous version |
+| Know what a new bounce is doing | Put it in Drive › Music Production, e.g. `Closure 11.20.wav` | Once the engine is switched on, on its next run: a card, and `engine/productions/closure/BRIEF.md` updated with what changed since the previous version |
 | Hear Claude talk about a moment | "Bars 33-40 of the latest Closure feel empty" in a session | Claude reads the brief and card for those bars (sections, stems, bands) and answers from the measurement |
 | Find sounds for a gap | Ask Claude to work through the brief's "Gaps to fill" | Splice searches at the right tempo and key, shaped for the Splice MCP; nothing downloaded without your yes |
 | Share a track that inspires you | Drop a `.txt` with its Spotify link in Inspiration (add a sentence if you like) | A measured reference; it counts in *your* brain; your sentence is filed under your name |
@@ -160,7 +162,7 @@ Layer types are drawn from: drums, percussion, bass, guitar, keys, strings, voca
 
 ### Use it with Claude Desktop (MCP)
 
-`trackcard mcp` runs a small MCP server on stdio with three tools. `analyze_track` takes `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV), and returns the card as text. Two more only read: `read_brief` takes a `project` slug and returns `engine/productions/<project>/BRIEF.md` (with `brief.json` when `include_json` is true), and `read_approved` takes `brain` (`krish` or `calvin`) and returns that brain's `APPROVED.md`, labelled with whose it is. Both read the checkout trackcard runs from, or the one `TRACKCARD_REPO` names, and refuse any path outside it.
+`trackcard mcp` runs a small MCP server on stdio with five tools. `analyze_track` takes `path` (required, absolute path to the WAV), `stems` (default true), `sections` (`auto`, `allin1` or `laplacian`), `bpm` and `key` (optional, the producer's own values, same forms as the CLI), `include_json` (default false) and `save` (default true: also writes the `.trackcard.md` next to the WAV), and returns the card as text. Two more only read: `read_brief` takes a `project` slug and returns `engine/productions/<project>/BRIEF.md` (with `brief.json` when `include_json` is true), and `read_approved` takes `brain` (`krish` or `calvin`) and returns that brain's `APPROVED.md`, labelled with whose it is. Both read the checkout trackcard runs from, or the one `TRACKCARD_REPO` names, and refuse any path outside it. The last two belong to the producer: `read_production_context` returns one person's approved rules, the project's brief and the battle-test board, and `prepare_production_plan` turns a creative intent into a saved plan. Neither calls a provider or spends anything.
 
 Add it to `claude_desktop_config.json`, using the full path to the `trackcard` executable (`which trackcard` shows it):
 
