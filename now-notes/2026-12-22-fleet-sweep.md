@@ -1,0 +1,4 @@
+Status: The engine can now measure the North Star number. The registry keeps when each bounce's brief first went out, and `engine/STATUS.md` shows each week's share within a day of the upload. There is still no reading, because the engine has not published.
+Changed: The number was to be read from commit times, but every engine run replaces its one commit, so they were lost. Pull requests now refuse a closeout note the fold cannot place; such notes broke five folds on main in December. `AGENTS.md` names the North Star that was set on 29 November.
+Next: in a session Krish starts on the worker, switch the production engine on by following "Worker setup" in `engine/README.md`: config, `trackcard engine plan`, then the engine's timer on and the Music Inspo timer off in one step. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
+North Star check (2026-12-22): holds.

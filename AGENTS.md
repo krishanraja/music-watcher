@@ -9,12 +9,12 @@ playlist, is `taste/calvin/` (see "Calvin's Music Brain" below).
 <!-- north-star:start -->
 ## North Star: read it first, every session
 
-[`docs/NORTH_STAR.md`](docs/NORTH_STAR.md). It is not set yet: only Krish sets it. Say which part of it a task moves before starting, and close by noting what moved. The state line, the first line under "Where it is right now" in `NOW.md`, says U4 until he sets a number ([the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md)).
+[`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): 90% of new bounces get a production brief within a day of the drop, by 22 February 2027 (Ruling, Krish, 2026-11-29). Only Krish changes it. Say which part of it a task moves before starting, and close by noting what moved. The state line, the first line under "Where it is right now" in `NOW.md`, says U4 until the number is measured ([the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md)).
 <!-- north-star:end -->
 
 ## Close out
 
-Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` (the single next action) and the line `North Star check (YYYY-MM-DD): holds.` with nothing in front of it. It folds into `NOW.md` on the default branch.
+Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` (the single next action) and the line `North Star check (YYYY-MM-DD): holds.` with nothing in front of it. A pull request is refused without one it can place (`closeout-check.yml`), and it folds into `NOW.md` on the default branch.
 
 ## Getting audio and media: use content-watcher
 

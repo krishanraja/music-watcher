@@ -57,5 +57,4 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## Do not trust
 
-- The North Star block in `AGENTS.md`: it says the North Star is not set. Krish had it set on 2026-11-29, and `docs/NORTH_STAR.md` holds it. ai-harness renders that block, so the correction is made there.
 - `PLAN.md`: the original build plan for trackcard, kept as history.
