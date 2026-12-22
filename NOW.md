@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/music-watcher
 product: music-watcher (trackcard and Krish's Music Brain)
-as_of: 2026-12-21
+as_of: 2026-12-22
 head: 47a5d5d
 lifecycle: building
 production_url: none (runs on the worker server and on Krish's own machines)
@@ -18,10 +18,11 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 `trackcard` reads a WAV bounce locally and writes a plain-text card: tempo, key, a bar-numbered section map, which stems play in each section, the frequency balance, loudness, and a Splice brief of sounds that would fill measured gaps. `taste/` holds the Music Brain: what Krish likes, with its evidence. See `README.md`.
 
-## Where it is right now (as of 2026-12-21)
+## Where it is right now (as of 2026-12-22)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured: the production engine has published no STATUS.md and no brief, so there is nothing to time"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured, on the way to 90% by 22 February 2027, nine weeks away. The engine's first published run is what makes the first reading possible.
 
+- The engine can now measure the North Star number. The registry keeps when each bounce's brief first went out, and `engine/STATUS.md` shows each week's share within a day of the upload. There is still no reading, because the engine has not published. (2026-12-22)
 - **The engine that writes the briefs has not published yet.** `trackcard engine plan|run|resume` is built and tested (`engine/README.md`), but there is no `engine/STATUS.md`, no brief and no `engine/updates` pull request. (checked 2026-12-21)
 - **trackcard works** as a command line and an MCP server (`README.md`): cards with sections, stems, drops, frequency balance, loudness and a Splice brief. It has been installed on the worker server since 14 November; its state there today is not verified, because a cloud session cannot reach the worker.
 - **Two Music Brains, kept apart.** Krish's has 3 approved rules (`taste/APPROVED.md`). Calvin's has 3 proposals from 15 November waiting for Calvin and none approved (`taste/calvin/APPROVED.md`).
@@ -31,6 +32,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What changed recently
 
+- 2026-12-22 The number was to be read from commit times, but every engine run replaces its one commit, so they were lost. Pull requests now refuse a closeout note the fold cannot place; such notes broke five folds on main in December. `AGENTS.md` names the North Star that was set on 29 November.
 - 2026-12-21 Documentation checked against the code. The closeout fold had failed on every push to main since 11 December because the studio-brief note opened with a heading the fold cannot place; the note is now folded. The README names all five MCP tools, the roadmap no longer asks for a North Star that is set, and older entries moved to `docs/history/LOG.md`.
 - 2026-12-11 The studio brief arrived (#26): Krish ruled that it lives here, "talk first, then taps", and that the first spend is a 2-credit sound.
 - 2026-12-07 The producer arrived (#22): Suno and Splice lead, Soundverse only for precise edits (Ruling, Krish).
@@ -38,13 +40,13 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): in a session Krish starts on the worker, switch the production engine on by following "Worker setup" in `engine/README.md`: config, `trackcard engine plan`, then the engine's timer on and the Music Inspo timer off in one step. Proof: the first `engine/updates` pull request, carrying `engine/STATUS.md` and the brief for Closure. Its times give the North Star its first reading.
+- Next (2026-12-22): in a session Krish starts on the worker, switch the production engine on by following "Worker setup" in `engine/README.md`: config, `trackcard engine plan`, then the engine's timer on and the Music Inspo timer off in one step. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
 - Waiting on Krish: a yes to trial T10, at most 2 Suno credits, for one loop or one-shot for a track they name. A session runs it through the `studio-brief` skill and records it with `trackcard produce record`.
 - Waiting on Krish: T2 (`docs/producer/BATTLE_TEST.md`) needs an exact yes for one upload of an owned 20 to 60 second idea and one `audio-covers-create` call. T1, a free Splice search, clears itself once the engine writes its first real brief.
 - Waiting on Calvin: accept or reject the three open proposals; the commands are in `taste/calvin/APPROVED.md`.
 - Waiting on Krish: the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. A session can then add the nightly docs steward (audit issue #30).
 - Open: how the content engine calls `trackcard` for audio treatment. Nothing calls it yet; a content-engine session proposes the call.
-- North Star check (2026-12-21): holds.
+- North Star check (2026-12-22): holds.
 
 ## Read next
 
@@ -57,5 +59,4 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## Do not trust
 
-- The North Star block in `AGENTS.md`: it says the North Star is not set. Krish had it set on 2026-11-29, and `docs/NORTH_STAR.md` holds it. ai-harness renders that block, so the correction is made there.
 - `PLAN.md`: the original build plan for trackcard, kept as history.

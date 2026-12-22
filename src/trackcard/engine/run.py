@@ -5,6 +5,9 @@ with --publish the clone is reset to origin/main first, everything the engine ow
 one commit on the rolling branch (engine/updates) with one open PR. Nothing is decided from what an unmerged branch
 says; measured cards survive in the cache (and are recovered from the open branch if the cache is lost).
 
+When a version's brief first went out (`briefed_at`) is written into the registry by --publish and never moved: main's
+registry has it once merged, the open branch's until then. The branch is one commit, made afresh, so no commit time says it.
+
 Worker state (outside the clone): tries per version (written before each attempt, so a crash counts), the last failure
 code, and whether the engine is paused (a PR closed without merging, or someone else's commit on its branch).
 """
@@ -29,6 +32,7 @@ MAX_TRIES = 3
 AUDIO_SUFFIXES = {".wav", ".wave", ".aif", ".aiff", ".flac", ".mp3", ".m4a", ".ogg", ".opus"}
 MAX_COMMITTED_BYTES = 5_000_000
 PROD = Path("engine/productions")
+NO_CLOSEOUT = "Closeout: not needed, this is the engine's own measured output."  # read by the closeout check on its PR
 
 
 def dumps(obj) -> str:
@@ -141,7 +145,8 @@ def classify(listing: Listing, old: dict, aliases: dict) -> Plan:
             continue
         vid = it.key if not olds else f"{it.key}-r{max(_rev(v) for v, _, _ in olds) + 1}"
         if privacy.scan(it.name) or privacy.scan_contacts(Path(it.name).stem):
-            reg["questions"][vid] = {"source_name": "(name withheld)", "date": it.btime[:10], "candidates": [],
+            reg["questions"][vid] = {"source_name": "(name withheld)", "date": it.btime[:10], "btime": it.btime,
+                                     "candidates": [],
                                      "reason": "the file name holds contact details or a link: rename it in Drive, "
                                                "or ignore it in aliases.json"}
             plan.rows.append({"name": "(name withheld)", "key": vid, "who": it.who, "folder": it.folder,
@@ -152,6 +157,8 @@ def classify(listing: Listing, old: dict, aliases: dict) -> Plan:
         a = alias_for(vid, p.slug)
         rec = {**_base_fields(it.name, it.btime, a), "folder": it.folder, "present": True, "md5": it.md5,
                "by": a.get("by") or p.by_hint or it.who, "status": "queued"}
+        if olds:
+            rec["replaced_at"] = it.mtime  # btime is when the file it replaced was uploaded
         row = {"name": it.name, "key": vid, "who": rec["by"], "folder": it.folder, "date": rec["date"],
                "date_source": rec["date_source"], "note": rec["note"], "version": rec["version"]}
         if it.md5 and it.md5 in known_md5:
@@ -164,7 +171,7 @@ def classify(listing: Listing, old: dict, aliases: dict) -> Plan:
             plan.rows.append({**row, "decision": "ignored", "project": ""})
             continue
         if d.kind == "ask":
-            reg["questions"][vid] = {"source_name": it.name, "date": rec["date"], "reason": d.reason,
+            reg["questions"][vid] = {"source_name": it.name, "date": rec["date"], "btime": it.btime, "reason": d.reason,
                                      "candidates": list(d.candidates)}
             plan.rows.append({**row, "decision": "ask", "project": "", "reason": d.reason})
             continue
@@ -203,8 +210,10 @@ def _sh(cmd: list[str], cwd: Path, timeout: int = 600) -> subprocess.CompletedPr
 
 
 class Engine:
-    def __init__(self, cfg: Config, source, sh=_sh, measurer=measure_file, clock=time.monotonic):
+    def __init__(self, cfg: Config, source, sh=_sh, measurer=measure_file, clock=time.monotonic,
+                 now=time.time):
         self.cfg, self.source, self.sh, self.measurer, self.clock = cfg, source, sh, measurer, clock
+        self.now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now()))
         self.state = State(cfg.state_file)
         self.root = cfg.clone
         self.main_md5: dict[str, str] = {}  # version id -> md5, as main's registry has it
@@ -247,16 +256,20 @@ class Engine:
             self.state.save()
         return None
 
-    def recover_from_branch(self, vid: str, md5: str) -> None:
-        """A card measured earlier whose PR is still open: take it back from the branch if the cache lost it, only when
-        the branch's registry says it was measured from this same audio."""
-        cache = self.cfg.cache / "cards"
+    def branch_versions(self) -> dict[str, dict]:
+        """Every version in the registry of the engine's own branch, whose PR is still open."""
         r = self.sh(["git", "show", f"origin/{self.cfg.branch}:{PROD}/registry.json"], self.root)
         try:
             reg = json.loads(r.stdout) if r.returncode == 0 else {}
         except json.JSONDecodeError:
             reg = {}
-        if not any(p["versions"].get(vid, {}).get("md5") == md5 for p in (reg.get("projects") or {}).values()):
+        return {vid: v for p in (reg.get("projects") or {}).values() for vid, v in p["versions"].items()}
+
+    def recover_from_branch(self, vid: str, md5: str) -> None:
+        """A card measured earlier whose PR is still open: take it back from the branch if the cache lost it, only when
+        the branch's registry says it was measured from this same audio."""
+        cache = self.cfg.cache / "cards"
+        if self.branch_versions().get(vid, {}).get("md5") != md5:
             return
         cache.mkdir(parents=True, exist_ok=True)
         (cache / f"{vid}.md5").write_text(md5)
@@ -317,9 +330,10 @@ class Engine:
             self.log(f"{vid}: measured")
         return done
 
-    def write(self, reg: dict, listing: Listing, extra_status: list[str]) -> list[str]:
+    def write(self, reg: dict, listing: Listing, extra_status: list[str], publish: bool = False) -> list[str]:
         """Rewrite everything the engine owns under engine/productions. Returns the paths written or removed."""
         touched: list[str] = []
+        sent = self.branch_versions() if publish else {}
         prod = self.root / PROD
         self.cards_dir.mkdir(parents=True, exist_ok=True)
 
@@ -345,6 +359,8 @@ class Engine:
                 card = self.card_for(vid)
                 v.update(bpm=card.get("likely_project_bpm") or card.get("bpm"), camelot=card.get("camelot"),
                          stems=bool(card.get("stems_available")))
+                if publish and not v.get("briefed_at"):
+                    v["briefed_at"] = sent.get(vid, {}).get("briefed_at") or self.now
         put(PROD / "registry.json", dumps(reg))
         rules = brain_rules(self.root)
         refs = bf.reference_rows(self.root)
@@ -364,7 +380,8 @@ class Engine:
                         (d / f).unlink()
                         touched.append(str(PROD / d.name / f))
         put(Path("engine/STATUS.md"),
-            bf.status_md(reg, {"ignored": listing.ignored, "other_folders": listing.other_folders}, extra_status))
+            bf.status_md(reg, {"ignored": listing.ignored, "other_folders": listing.other_folders}, extra_status,
+                         self.now if publish else None))
         return touched
 
     # ---- publish
@@ -473,7 +490,7 @@ class Engine:
         extra, touched_words, notes = [], [], {}
         if words is not None:
             touched_words, extra, notes = words(self, listing)
-        res.written = self.write(plan.registry, listing, extra) + touched_words
+        res.written = self.write(plan.registry, listing, extra, publish) + touched_words
         if publish:
             title = "engine: productions and references measured"
             body = pr_body(old, plan.registry, notes)
@@ -495,7 +512,7 @@ def commit_message(old: dict, new: dict, notes: dict) -> str:
     lines = [f"engine: {len(nv)} version(s) measured, {notes.get('references', 0)} reference(s), "
              f"{notes.get('evidence', 0)} evidence row(s)", ""]
     lines += [f"- {s}: {v['date']}{' ' + v['note'] if v.get('note') else ''}" for s, _, v in nv]
-    lines += ["", "Written by the production engine (trackcard engine run) on the worker."]
+    lines += ["", "Written by the production engine (trackcard engine run) on the worker.", "", NO_CLOSEOUT]
     return "\n".join(lines) + "\n"
 
 
@@ -518,7 +535,7 @@ def pr_body(old: dict, new: dict, notes: dict) -> str:
     if q:
         L += ["", f"{q} file(s) need a person to say which project they belong to (engine/STATUS.md)."]
     L += ["", "No audio, Drive ids or email addresses are committed: the engine's privacy gate checked this diff.", "",
-          "Generated by the production engine on the worker."]
+          "Generated by the production engine on the worker.", "", NO_CLOSEOUT]
     return "\n".join(L) + "\n"
 
 

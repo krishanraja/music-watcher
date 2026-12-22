@@ -1,9 +1,12 @@
 """The production engine end to end on synthetic listings: classification, measuring, briefs, idempotency, retries,
 the privacy gate and the rolling PR (against a local bare repository and a fake gh)."""
+import calendar
 import json
 import random
+import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -11,6 +14,7 @@ import pytest
 from engine_helpers import (CALVIN, INSP_FOLDER, KRISH, PROD_FOLDER, STRANGER, FakeMeasurer, all_text, card, entry,
                             fake_id, files_for, git, make_clone, make_cfg)
 from trackcard.engine import privacy
+from trackcard.engine.brief import on_time_weeks, status_md
 from trackcard.engine.run import Engine, classify, resume
 from trackcard.engine.sources import FixtureSource, key_of
 
@@ -306,6 +310,85 @@ def test_publish_after_merge_is_quiet(env, remote):
     gh.calls.clear()
     Engine(cfg, FixtureSource(cfg, data), sh=gh, measurer=FakeMeasurer()).run(publish=True)
     assert not [c for c in gh.calls if c[1:3] == ["pr", "create"]]
+
+
+def test_the_first_brief_time_is_kept_through_later_runs_a_lost_cache_and_the_merge(env, remote):
+    """Every run replaces the branch's one commit, so only the registry can say when a brief first went out."""
+    _, data, tmp = env
+    _, clone = remote
+    cfg = make_cfg(tmp, clone, max_per_run=10)
+    gh = FakeGh()
+
+    def run_at(day_hour, extra=()):
+        when = calendar.timegm(time.strptime(f"2026-11-{day_hour}", "%Y-%m-%dT%H"))
+        data["productions"] += extra
+        data["files"] = files_for(data, tmp)
+        res = Engine(cfg, FixtureSource(cfg, data), sh=gh, measurer=FakeMeasurer(), now=lambda: when).run(publish=True)
+        assert res.code == 0
+        reg = json.loads((clone / "engine/productions/registry.json").read_text())
+        return ({vid: v["briefed_at"] for p in reg["projects"].values() for vid, v in p["versions"].items()},
+                (clone / "engine/STATUS.md").read_text())
+
+    first, second = key_of(fake_id(1)), key_of(fake_id(30))
+    at, status = run_at("14T09")
+    assert set(at.values()) == {"2026-11-14T09:00:00Z"}
+    # 11.13 landed on Friday evening and was out by Saturday morning; 11.5 waited nine days
+    assert "| 2026-11-09 | 1 | 1 | 0 | 0 | 100% |" in status and "| 2026-11-02 | 1 | 0 | 1 | 0 | 0% |" in status
+    shutil.rmtree(cfg.cache)
+    at, status = run_at("16T09", [entry(30, "Sunrise 11.14 .wav", btime="2026-11-14T10:00:00Z")])
+    assert at[first] == "2026-11-14T09:00:00Z" and at[second] == "2026-11-16T09:00:00Z"
+    assert "| 2026-11-09 | 2 | 1 | 1 | 0 | 50% |" in status
+    git(clone, "push", "-q", "origin", "origin/engine/updates:main", ":engine/updates")  # merged, its branch removed
+    gh.prs[-1].update(state="MERGED", mergedAt="2026-11-16T10:00:00Z")
+    at, _ = run_at("18T09")
+    assert at[first] == "2026-11-14T09:00:00Z" and at[second] == "2026-11-16T09:00:00Z"
+
+
+def test_a_brief_that_never_left_the_worker_has_no_time(env, remote):
+    _, data, tmp = env
+    _, clone = remote
+    cfg = make_cfg(tmp, clone, max_per_run=10)
+
+    def refused(cmd, cwd, timeout=600):
+        if cmd[:2] == ["git", "push"]:
+            return subprocess.CompletedProcess(cmd, 1, "", "")
+        return FakeGh()(cmd, cwd, timeout)
+
+    for sh, hour, code in ((refused, 9, 1), (FakeGh(), 12, 0)):
+        when = calendar.timegm((2026, 11, 14, hour, 0, 0))
+        assert Engine(cfg, FixtureSource(cfg, data), sh=sh, measurer=FakeMeasurer(),
+                      now=lambda: when).run(publish=True).code == code
+    reg = json.loads((clone / "engine/productions/registry.json").read_text())
+    assert reg["projects"]["sunrise"]["versions"][key_of(fake_id(1))]["briefed_at"] == "2026-11-14T12:00:00Z"
+
+
+def test_on_time_counts_each_bounce_once_and_calls_nothing_early():
+    mon = "2026-11-16T08:00:00Z"
+    v = {"btime": mon, "status": "measured"}
+    reg = {"projects": {"a": {"versions": {
+        "1": {**v, "briefed_at": "2026-11-17T08:00:00Z"},                                    # a day to the second
+        "2": {**v, "briefed_at": "2026-11-17T08:00:01Z"},
+        "3": {**v, "status": "copy_of"}, "4": {**v, "status": "alternate"},                  # not other bounces
+        "5": {**v, "status": "gave_up"},
+        "6": {**v, "btime": "2026-11-18T07:00:00Z", "status": "queued"},                     # its day is not up
+        "7-r2": {**v, "btime": "2026-10-01T08:00:00Z", "replaced_at": mon, "briefed_at": mon},
+    }}}, "questions": {"8": {"btime": mon}}}
+    assert on_time_weeks(reg, "2026-11-18T09:00:00Z") == [{"week_of": "2026-11-16", "on_time": 2, "late": 3, "open": 1}]
+    reg["projects"]["a"]["versions"] = {"6": reg["projects"]["a"]["versions"]["6"]}
+    reg["questions"] = {}
+    assert "| 2026-11-16 | 1 | 0 | 0 | 1 | not yet |" in status_md({**reg, "projects": {"a": {"title": "A", **reg[
+        "projects"]["a"]}}}, {}, now="2026-11-18T09:00:00Z")
+
+
+def test_the_engines_own_pull_request_passes_the_closeout_check(env, remote):
+    _, data, tmp = env
+    _, clone = remote
+    cfg = make_cfg(tmp, clone, max_per_run=10)
+    Engine(cfg, FixtureSource(cfg, data), sh=FakeGh(), measurer=FakeMeasurer()).run(publish=True)
+    hook = Path(__file__).resolve().parents[1] / ".claude/hooks/harness-closeout.mjs"
+    r = subprocess.run(["node", str(hook), "--ci", "--base", git(clone, "rev-parse", "origin/main").strip(), "--head",
+                        git(clone, "rev-parse", "origin/engine/updates").strip()], cwd=clone, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
 
 
 def test_gate_blocks_a_planted_id(env, remote):

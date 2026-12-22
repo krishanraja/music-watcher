@@ -34,7 +34,7 @@ rules; it never decides one. Code: `src/trackcard/engine/`. Asked for by Krish o
 | **Music Production**: bounces (`.wav`, `.aif`, `.flac`, `.mp3`, ...), and `Archive/` | `productions/registry.json`: every project and version; `productions/cards/<version id>.trackcard.{json,md}`; `productions/<slug>/BRIEF.md` + `brief.json` |
 | **Music Production › Inspiration**: `.txt` files or Docs holding a Spotify track link, and any words | `references/index.csv`, `references/cards/`, `references/<who>/tracks.csv` (the brain feed), words in `taste/brain/evidence.jsonl` |
 | **The sheet** "Calvin and Krish - Spotify tracks" (in Inspiration) | words in `taste/brain/evidence.jsonl` under the voice that said them; references |
-| | `STATUS.md`: projects, and what waits for a person |
+| | `STATUS.md`: projects, the share of bounces briefed on time, and what waits for a person |
 
 Nothing else in Drive is read: other file kinds and other subfolders are counted in STATUS, never named.
 
@@ -65,6 +65,14 @@ main drop, stems, Splice gaps closed and opened), the section map, gaps to fill,
 references that fit (within 3 BPM or half/double time and a Camelot neighbour, from the references and both playlists).
 Stem-based changes are compared only when both versions were measured with stems; otherwise the brief says
 "not comparable".
+
+## On time (the North Star number)
+
+A bounce is on time when its brief goes out within 24 hours of the upload (`docs/NORTH_STAR.md`). Each run replaces the one
+commit on `engine/updates`, so no commit time can say when that was: the first run that publishes a version writes its
+`briefed_at` into `registry.json`, and later runs keep it, from main or from the open branch. `STATUS.md` shows the share for
+each of the last 8 weeks. A question, a queued version and one the engine gave up on are late once their day is up; a copy or
+a second format of the same bounce is not counted again. A file replaced in place counts from Drive's modified time.
 
 ## Adapter contract (`brief.json`, schema_version 1)
 
