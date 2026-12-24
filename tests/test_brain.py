@@ -143,3 +143,12 @@ def test_calvin_brain_is_valid():
     assert br.check(b) == []
     assert br.voices(b) == ["calvin"] and br.decider(b) == "Calvin"
     assert all(c["evidence"] for c in b.claims)
+
+
+@pytest.mark.parametrize("root", [REPO_TASTE, REPO_TASTE / "calvin"], ids=["krish", "calvin"])
+def test_the_committed_rules_are_what_the_claims_render_to(root):
+    """APPROVED.md is what a generator obeys. A rule typed into it by hand, or left out of it, stops the merge."""
+    b = br.load(root)
+    approved, patterns = br.render(b)
+    assert (root / "APPROVED.md").read_text(encoding="utf-8") == approved, "run `trackcard brain render`"
+    assert (b.dir / "PATTERNS.md").read_text(encoding="utf-8") == patterns, "run `trackcard brain render`"
