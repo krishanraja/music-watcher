@@ -1,14 +1,9 @@
 name: Checks
-# On pull requests that touch the brains, the engine or the code: both brains' evidence must check clean, and the fast
-# test suite must pass. The engine's own PR is checked here too, so nothing it writes reaches main unchecked.
+# On every pull request: both brains' evidence must check clean, the fast test suite must pass, and the quality manual
+# must describe checks and files that exist. The engine's own PR is checked here too, so nothing it writes reaches main
+# unchecked. There is no paths filter: tests read docs/producer/ and .claude/skills/, which the filter used to leave out.
 on:
   pull_request:
-    paths:
-      - "taste/**"
-      - "engine/**"
-      - "src/**"
-      - "tests/**"
-      - "pyproject.toml"
 permissions:
   contents: read
 jobs:
@@ -27,3 +22,11 @@ jobs:
           trackcard brain check --taste taste/calvin
       - name: Fast tests
         run: pytest -m "not slow" -q
+  manual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Quality manual (docs/QUALITY_MANUAL.md)
+        run: |
+          node .github/scripts/check-quality-manual.mjs --self-test
+          node .github/scripts/check-quality-manual.mjs

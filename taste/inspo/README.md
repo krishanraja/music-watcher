@@ -36,7 +36,7 @@ up to 3 times, then logged and given up.
 ## Where it runs
 
 On Krish's worker server, every 15 minutes (`music-inspo.timer`), with read-only Drive access. It commits to the
-rolling branch `inspo/new-drops` and keeps **one PR open** until Krish merges it; the next drop then starts a fresh
+rolling branch `inspo/new-drops` and keeps **one PR open** until it merges; the next drop then starts a fresh
 one. Settings (the Drive folder id, the checkout, tool paths) come from the worker's unit, not this repository.
 
 Run one pass by hand on the worker: `sudo systemctl start music-inspo.service`, then

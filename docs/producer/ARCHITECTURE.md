@@ -5,7 +5,8 @@
 **Prepared for Krish Raja · 7 December 2026 · Version 1.1**  
 **Repository:** `krishanraja/music-watcher`  
 **Audited revision:** `8e83923904f3c2786852fd978e457d47cb57b202` (1.0); rechecked at `16f5751` (1.1, one workflow-only commit later)  
-**Status:** Phase 1 (offline preparation) is implemented in `src/trackcard/producer/`. Provider tool schemas were read live and three free reads made; no provider operation has been run for its creative result, and nothing has been generated, uploaded, downloaded or spent.
+**Status:** Phase 1 (offline preparation) is implemented in `src/trackcard/producer/`. Provider tool schemas were read live and three free reads made; no provider operation has been run for its creative result, and nothing has been generated, uploaded, downloaded or spent.  
+**Read it as:** the repository described here is the audited revision. Two things have moved since: `trackcard mcp` now has five tools ([`README.md`](../../README.md)), and the engine keeps when each brief first went out (22 December 2026, [`engine/README.md`](../../engine/README.md), "On time"), which section 16.1 asks for.
 
 > A personal agentic record producer that understands your musical taste and helps you translate creative intent into finished music, irrespective of your technical production ability.
 

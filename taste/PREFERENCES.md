@@ -69,4 +69,4 @@ Filter by the BPM and key from the track card. When trackcard is unsure of the k
 
 To add to this, append a row to the Google Sheet and ask Claude to refresh `taste/` from it.
 
-`ear-checks.json` in this folder records what Krish heard in his own bounces (tempo, key, drop and build times). trackcard's slow tests check every new version against it, with the WAVs placed in `tests/fixtures/`.
+`ear-checks.json` in this folder records what Krish heard in his own bounces (tempo, key, drop and build times). trackcard's slow tests check a WAV in `tests/fixtures/` against the entry with the same file name; a new version needs its own entry.
