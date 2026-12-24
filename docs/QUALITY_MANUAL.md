@@ -4,7 +4,7 @@
 
 **What 11 out of 10 means.** Twenty real bounces are frozen on the worker, and the maker writes down tempo, key and main drop before seeing the card. The card gets tempo right on 19, the key right on 16 with its first answer, and the main drop within one bar on 18. Then the maker goes through the gaps it lists and says "yes, missing" to at least 7 in 10. All of these numbers are proposals; Krish has set none of them.
 
-**Where it stands, 24 December 2026.** Krish's own answers cover three bounces, two of them versions of one track ([PREFERENCES.md](../taste/PREFERENCES.md), "Ear checks"). The first answer for the key was wrong both times it was checked. No brief has been published, so the [North Star](NORTH_STAR.md) (90% within a day, by 22 February 2027) has no reading. One of eleven trials for Suno and Splice has run, and it made no sound.
+**Where it stands, 24 December 2026.** Krish's own answers cover three bounces, two of them versions of one track ([ear-checks.json](../taste/ear-checks.json)). The first answer for the key was wrong both times it was checked. No brief has been published, so the [North Star](NORTH_STAR.md) (90% within a day, by 22 February 2027) has no reading. One of eleven trials for Suno and Splice has run, and it made no sound.
 
 ## How to use this
 
