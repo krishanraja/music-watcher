@@ -9,6 +9,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install (the runner's Python 3, in a venv)
@@ -24,6 +25,7 @@ jobs:
         run: pytest -m "not slow" -q
   manual:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Quality manual (docs/QUALITY_MANUAL.md)
