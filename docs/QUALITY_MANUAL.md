@@ -25,7 +25,7 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 - **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_core.py` (six tempos, four keys) and `tests/test_whole_card.py` (one made-up bounce through the whole of trackcard except the stem separation, first answer only). Run by hand: `pytest -m slow tests/test_e2e_fixture.py` marks a real bounce against `taste/ear-checks.json`. That one passes on the second key and prints a warning when it does. The made-up chords are plain; they are far easier than a riff that leans on the fourth and fifth.
 - **Judge.** The maker, who knows the tempo and key of his own project. He writes them down before he sees the card.
 - **Last result.** 6 November: tempo right on the one bounce where the reading was written down. First key right on none of two; second key right on one. No later mark on a real bounce is recorded.
-- **Raise it.** Ask both makers for tempo and key on their last ten bounces; they can read them off the project. Add them to `taste/ear-checks.json` and run the slow test on the worker. Then swap which of the two methods in `src/trackcard/key.py` answers first, and keep the order that gets more first answers right.
+- **Raise it.** Ask both makers for tempo and key on their last ten bounces; they can read them off the project. Add them to `taste/ear-checks.json`, put the WAVs in `tests/fixtures/` on the worker under the same names, and run the slow test there. Then swap which of the two methods in `src/trackcard/key.py` answers first, and keep the order that gets more first answers right.
 - **Stop when.** First answers are right on 8 in 10. Below that, stop tuning and ask the maker: `--key` settles it in one word.
 
 ### Drops and sections
@@ -44,7 +44,7 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 - **Bar.** A maker reading the list says "yes, missing" to at least 7 in 10 (a proposal). Each gap names its bars, the measurement behind it, and a tempo and key to search in. At most three a section.
 - **Good.** The rule table in the [README](../README.md#whats-in-the-card): missing drums or bass count as a gap only in the loudest sections, because a quiet section is often meant to be quiet.
 - **Bad.** 15 November: on a finished, released record the list read the arrangement's own choices as missing parts ([the note on that card](../taste/cards/README.md)).
-- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_brief_card.py`. It proves each rule fires on the numbers it names, and stays silent on a quiet section without drums. It cannot tell a gap from a choice.
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_brief_card.py`. It proves each of the nine rules fires on the numbers it names, and that the eight about a section stay silent on numbers just outside. It cannot tell a gap from a choice.
 - **Judge.** The maker of that track, gap by gap: "missing" or "meant that".
 - **Last result.** Never measured.
 - **Raise it.** Print one real card, have the maker mark each gap, and count per rule (R1 to R9 in `src/trackcard/brief.py`). Drop or tighten the rule with the most "meant that". Then run trial T1, a free Splice search, once a real brief exists.
@@ -78,7 +78,7 @@ For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven t
 
 1. Write down the answer first: the maker's tempo, key and times, or his verdict on each gap.
 2. Measure without changing anything. That number is the baseline.
-3. Change one rule. Run `pytest -m "not slow"`, then the slow test on every marked bounce, on the worker. Stems take 3 to 4.5 minutes a track there.
+3. Change one rule. Run `pytest -m "not slow"`, then the slow test on every marked bounce, on the worker. A 4 to 5 minute track takes 3 to 4.5 minutes on a computer with four cores.
 4. Keep the change only if more answers are right and none that was right is now wrong.
 5. Leave every wrong reading in the set, with the maker's answer.
 
@@ -109,6 +109,7 @@ For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven t
 | 24 December | A pull request that changed only `docs/producer/` or `.claude/skills/` skipped the tests that read them | `.github/workflows/checks.yml` has no path filter |
 | 24 December | A drop or tempo could be right in its own part and wrong on the card | `tests/test_whole_card.py` |
 | 24 December | A rule typed by hand into an approved list passed every check | `tests/test_brain.py` |
+| 24 December | Two gap rules, sub bass and sparse drums, could be deleted with every test still passing | `tests/test_brief_card.py`: one case for each rule |
 | open | A wrong key on a real track | no check yet; it needs the makers' answers and the audio on the worker |
 | open | A gap that the maker meant | no check yet |
 
