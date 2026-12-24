@@ -26,7 +26,7 @@ changes access needs Krish's yes at that moment; nothing here grants it.
 - On the worker: write the engine config, run `trackcard engine plan`, enable `music-engine.timer` and disable
   `music-inspo.timer` in the same step ([`engine/README.md`](../engine/README.md), Worker setup).
 - **Done when:** the engine's first PR holds Closure's three measured versions and their brief, the two archived beats,
-  and a STATUS with no surprises; Krish merges it.
+  and a STATUS with no surprises, and it is on main.
 - Then: remove `taste/inspo/watch.py` once Krish approves. Since 2026-11-29 it keys its ledgers by a hash of the
   Drive id, never the id itself (`tests/test_inspo_watch.py`).
 

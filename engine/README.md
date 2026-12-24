@@ -105,7 +105,9 @@ Nothing calls the MCPs yet. When an adapter does:
   person, new words on a track that voice already has a row for (or a withdrawn row), and words holding any other link,
   an email or a phone number (never echoed).
 - **Auto tags** come from `triggers.json` (my read, not Krish's): strength 1, `"tagged_by": "engine (triggers)"`, none
-  under a negation, every one listed in the PR to confirm or retag. The vocabulary still grows only by Krish's merge.
+  under a negation, every one listed in the PR to confirm or retag. That PR merges itself once its checks pass, so to
+  settle the tags first, put the `keep` label on it; a wrong tag can also be changed in the evidence log afterwards.
+  The engine never adds a word to the vocabulary; that grows only by a change Krish merges.
 - **Text drops:** words belong to whoever uploaded the file, and only when it holds one track link (any other link
   makes it a question). A `krish` or `calvin`
   word in the file name routes the reference (a drop made for the other person), never the words.

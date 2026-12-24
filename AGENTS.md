@@ -4,6 +4,8 @@ This repo is Krish's Music Brain: `trackcard` (src/) measures audio locally, and
 including the playlist knowledge graph (`taste/graph/`, start with `GENERATION.md`). Calvin's own brain, built from Calvin's
 playlist, is `taste/calvin/` (see "Calvin's Music Brain" below).
 
+Before you change, judge or prove any part, read its entry in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md): what good means, the check, the last real result and what to try next.
+
 `NOW.md` says where it stands. It runs on the worker server (`trackcard`, the production engine and, until the engine's timer replaces it, the Music Inspo watcher), and the fleet's record of that move is ai-harness `state/vps/MIGRATION-2026-11-14.md`.
 
 <!-- north-star:start -->
@@ -83,7 +85,7 @@ helps produce it. Start with [`engine/README.md`](engine/README.md); code in `sr
 - **In:** Drive › Music Production (bounces; `Archive/` too), its `Inspiration/` folder (`.txt` Spotify links) and the sheet
   "Calvin and Krish - Spotify tracks". **Out:** one brief per project (`engine/productions/<slug>/BRIEF.md` + `brief.json`),
   `engine/STATUS.md`, references (`engine/references/`), and their words in the shared evidence log, all through one rolling
-  PR (`engine/updates`) that Krish merges.
+  PR (`engine/updates`), which merges itself once its checks pass, unless it carries the `keep` label (Authority, below).
 - **The repository is public and the Drive files are link-shared.** Never commit, paste into a PR, note or chat log a Drive
   file id, folder id, email address or private SoundCloud link: an id is a working download link to an unreleased bounce.
   The engine's privacy gate refuses such a commit; do the same by hand. If one ever reaches GitHub, restrict that file's

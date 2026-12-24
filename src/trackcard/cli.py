@@ -59,7 +59,7 @@ def analyze(path: Path, json_too: bool, out_dir: Path | None, no_stems: bool, se
 
 @main.command()
 def mcp() -> None:
-    """Run the MCP server on stdio (one tool: analyze_track)."""
+    """Run the MCP server on stdio (five tools: measure a track, read a brief or the approved rules, prepare a plan)."""
     from .mcp_server import run
 
     run()

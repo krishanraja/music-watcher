@@ -10,7 +10,8 @@
      "closure_latest.wav": {"bpm": 125, "key": "D minor", "events": {"3:04": "main drop", "3:20": "tops"}}
    }
 
-   bpm must match within 0.1; key must be the main key or the stated alternative; each
+   The marking is in ear.py. bpm must match within 0.1; key must be the main key or the stated
+   alternative, and a run where only the alternative is right says so in its warnings; each
    drop time must start a section (within one bar) whose energy is "peak".
    "events" maps a time to what happens there: "main drop", "drop", "cut" (the low
    end goes out before a drop), "build" (a drop's run-up starts), or a layer name
@@ -20,12 +21,13 @@
 """
 
 import json
+import warnings
 from pathlib import Path
 
 import pytest
 
+from ear import key_verdict, misses
 from trackcard.card import to_markdown
-from trackcard.key import PITCHES, parse_key
 from trackcard.pipeline import analyze
 
 FIX = Path(__file__).parent / "fixtures"
@@ -57,16 +59,6 @@ def test_real_bounce_end_to_end():
         assert any("fell back" in n or "single section" in n for n in card.notes)
 
 
-def _secs(mmss: str) -> float:
-    m, s = mmss.split(":")
-    return int(m) * 60 + float(s)
-
-
-def _key_name(text: str) -> str:
-    p, maj = parse_key(text)
-    return f"{PITCHES[p]} {'major' if maj else 'minor'}"
-
-
 @pytest.mark.slow
 @pytest.mark.skipif(not TRUTH, reason="no tests/fixtures/truth.json (add what you heard to run this)")
 @pytest.mark.parametrize("name", sorted(TRUTH))
@@ -76,29 +68,7 @@ def test_matches_producer_truth(name):
         pytest.skip(f"{name} is listed in truth.json but not in tests/fixtures/")
     truth = TRUTH[name]
     card = analyze(path, stems="events" in truth)  # moments need stems; the rest does not
-    misses = []
-    if "bpm" in truth and abs(card.bpm - truth["bpm"]) > 0.1:
-        misses.append(f"BPM {card.bpm} vs {truth['bpm']}")
-    if "key" in truth:
-        want = _key_name(truth["key"])
-        if want not in {card.key, card.key_alternative}:
-            misses.append(f"key {card.key} / alt {card.key_alternative} vs {want}")
-    bar = 240.0 / card.bpm
-    for d in truth.get("drops", []):
-        t = _secs(d)
-        hits = [s for s in card.sections if abs(s.start - t) <= bar]
-        if not hits or hits[0].energy != "peak":
-            misses.append(f"no peak section starting within one bar of {d}")
-    for when, what in truth.get("events", {}).items():
-        t = _secs(when)
-        if what in ("main drop", "drop"):
-            ok = any(abs(d["time"] - t) <= bar and (d["main"] or what == "drop") for d in card.drops)
-        elif what == "cut":
-            ok = any(d.get("cut") and abs(d["cut"]["time"] - t) <= bar for d in card.drops)
-        elif what == "build":
-            ok = any(d.get("build") and abs(d["build"]["time"] - t) <= 4 * bar for d in card.drops)
-        else:
-            ok = any(m["layer"] == what and m["delta_db"] > 0 and abs(m["time"] - t) <= bar for m in card.moments)
-        if not ok:
-            misses.append(f"no {what} within one bar of {when}")
-    assert not misses, "; ".join(misses)
+    if "key" in truth and key_verdict(card, truth["key"]) == "alternative":
+        warnings.warn(f"{name}: only the alternative key is right (main {card.key}, heard {truth['key']})", stacklevel=1)
+    found = misses(card, truth)
+    assert not found, "; ".join(found)

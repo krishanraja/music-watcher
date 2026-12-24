@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 from synth import SR, three_part_track
@@ -21,6 +22,31 @@ ALL_ON = {"drums": "active", "bass": "active", "vocals": "active", "other": "act
 
 def test_full_section_has_no_gaps():
     assert build_brief([facts("S1", 0.0, ALL_ON)], 124, "A minor", "8A", True) == []
+
+
+NO_AIR = ["nothing above 8 kHz"]
+
+
+@pytest.mark.parametrize("rule, layer, fires, stays_quiet", [
+    ("R1", "drums", facts("S1", -2.0, {**ALL_ON, "drums": "absent"}), facts("S1", -4.0, {**ALL_ON, "drums": "absent"})),
+    ("R2", "bass", facts("S1", -2.0, {**ALL_ON, "bass": "absent"}), facts("S1", -4.0, {**ALL_ON, "bass": "absent"})),
+    ("R3", "bass", facts("S1", 0.0, ALL_ON, {**FULL, "sub": -50.0}), facts("S1", 0.0, ALL_ON, {**FULL, "sub": -40.0})),
+    ("R4", "percussion", facts("S1", -7.0, ALL_ON, flags=NO_AIR), facts("S1", -9.0, ALL_ON, flags=NO_AIR)),
+    ("R5", "percussion", facts("S1", -2.0, {**ALL_ON, "drums": "sparse"}), facts("S1", -4.0, {**ALL_ON, "drums": "sparse"})),
+    ("R6", "chords", facts("S1", 0.0, {**ALL_ON, "other": "absent", "vocals": "absent"}),
+     facts("S1", 0.0, {**ALL_ON, "other": "absent"})),
+    ("R7", "fx", facts("S1", -9.0, ALL_ON, nxt=5.0), facts("S1", -9.0, ALL_ON, nxt=3.0)),
+    ("R8", "pads", facts("S1", -9.0, {**dict.fromkeys(ALL_ON, "absent"), "other": "active"}),
+     facts("S1", -9.0, {**dict.fromkeys(ALL_ON, "absent"), "other": "active", "bass": "active"})),
+])
+def test_each_section_rule_fires_on_its_numbers_and_not_beside_them(rule, layer, fires, stays_quiet):
+    found = {s.rule: s.layer for s in build_brief([fires], 124, "A minor", "8A", True)}
+    assert found.get(rule) == layer, found
+    assert rule not in {s.rule for s in build_brief([stays_quiet], 124, "A minor", "8A", True)}
+
+
+def test_no_vocals_anywhere_is_one_optional_line():  # R9
+    assert [s.rule for s in build_brief([facts("S1", 0.0, ALL_ON)], 124, "A minor", "8A", False)] == ["R9"]
 
 
 def test_missing_drums_and_bass_in_loud_section():

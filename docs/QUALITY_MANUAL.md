@@ -1,0 +1,122 @@
+# Quality manual
+
+**What this repository makes.** Measured cards for the music Krish and Calvin make, a separate record of what each of them likes, and prepared requests for Suno and Splice. A brief for every new bounce is built and not switched on yet.
+
+**What 11 out of 10 means.** Twenty real bounces are frozen on the worker, and the maker writes down tempo, key and main drop before seeing the card. The card gets tempo right on 19, the key right on 16 with its first answer, and the main drop within one bar on 18. Then the maker goes through the gaps it lists and says "yes, missing" to at least 7 in 10. All of these numbers are proposals; Krish has set none of them.
+
+**Where it stands, 24 December 2026.** Krish's own answers cover three bounces, two of them versions of one track ([ear-checks.json](../taste/ear-checks.json)). The first answer for the key was wrong both times it was checked. No brief has been published, so the [North Star](NORTH_STAR.md) (90% within a day, by 22 February 2027) has no reading. One of eleven trials for Suno and Splice has run, and it made no sound.
+
+## How to use this
+
+1. Pick one part and read its entry.
+2. Follow [The loop](#the-loop). Change one thing.
+3. Prove it with the named check, then on a real bounce where the entry says the check cannot tell.
+4. Write the reading back into **Last result** with its date and where it came from. If something got through, add a row to the misses table.
+
+Every test named under "Blocks the merge" runs on each pull request in `.github/workflows/checks.yml`. All of it is made-up sound: no audio is ever committed here.
+
+## The parts
+
+### Tempo and key
+
+- **Bar.** Tempo within 0.1 BPM of the maker's project, which is what the ear check asks (`tests/ear.py`). The key right with the first answer. The card's "also likely" key helps a person choose; it does not count as right.
+- **Good.** 6 November: a bounce at 125 BPM had read 124.4, and read 125.0 after the whole file was searched for one steady grid (commit ff49fa2).
+- **Bad.** 6 November: a track in D minor read as G minor on one bounce, and as D major with G minor second on a later one ([README](../README.md#limits-read-these)). Neither first answer was right.
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_core.py` (six tempos, four keys) and `tests/test_whole_card.py` (one made-up bounce through the whole of trackcard except the stem separation, first answer only). Run by hand: `pytest -m slow tests/test_e2e_fixture.py` marks a real bounce against `taste/ear-checks.json`. That one passes on the second key and prints a warning when it does. The made-up chords are plain; they are far easier than a riff that leans on the fourth and fifth.
+- **Judge.** The maker, who knows the tempo and key of his own project. He writes them down before he sees the card.
+- **Last result.** 6 November: tempo right on the one bounce where the reading was written down. First key right on none of two; second key right on one. No later mark on a real bounce is recorded.
+- **Raise it.** Ask both makers for tempo and key on their last ten bounces; they can read them off the project. Add them to `taste/ear-checks.json`, put the WAVs in `tests/fixtures/` on the worker under the same names, and run the slow test there. Then swap which of the two methods in `src/trackcard/key.py` answers first, and keep the order that gets more first answers right.
+- **Stop when.** First answers are right on 8 in 10. Below that, stop tuning and ask the maker: `--key` settles it in one word.
+
+### Drops and sections
+
+- **Bar.** The main drop, each earlier drop and the cut before it within one bar of what the maker hears. Where a build starts, within four, because that is fuzzy by ear too. Both limits are in `tests/ear.py`. Section boundaries have no mark.
+- **Good.** 6 November: the low end lands at 3:04 and the hats at 3:20, and the card said both, as the maker had (commit be74d0e).
+- **Bad.** 6 November: the rule chose the drop that most layers join, and picked 2:30. The maker hears the main drop at 4:00 (commit 1ca7af1).
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_events.py` on hand-written levels, `tests/test_sections.py`, and `tests/test_whole_card.py`, where the earlier drop is the louder one and must not win. Run by hand: `pytest -m slow tests/test_e2e_fixture.py`. The pull request checks give the drop finder clean parts. They cannot see what happens when the separation smears a bassline into the drums.
+- **Judge.** The maker, with the times written down before he reads the card.
+- **Last result.** 6 November: the main drop matched on two tracks, after the rules had been changed to suit those same two tracks (commits be74d0e and 1ca7af1). No fresh bounce has tested them.
+- **Raise it.** Take one bounce that has never been used here. The maker writes the drop, cut and build times first. Run the slow test once and record what it gets wrong, before changing any rule.
+- **Stop when.** Five fresh bounces in a row have the main drop within one bar.
+
+### Gaps and the sounds to look for
+
+- **Bar.** A maker reading the list says "yes, missing" to at least 7 in 10 (a proposal). Each gap names its bars, the measurement behind it, and a tempo and key to search in. At most three a section.
+- **Good.** The rule table in the [README](../README.md#whats-in-the-card): missing drums or bass count as a gap only in the loudest sections, because a quiet section is often meant to be quiet.
+- **Bad.** 15 November: on a finished, released record the list read the arrangement's own choices as missing parts ([the note on that card](../taste/cards/README.md)).
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_brief_card.py`. It proves each of the nine rules fires on the numbers it names, and that the eight about a section stay silent on numbers just outside. It cannot tell a gap from a choice.
+- **Judge.** The maker of that track, gap by gap: "missing" or "meant that".
+- **Last result.** Never measured.
+- **Raise it.** Print one real card, have the maker mark each gap, and count per rule (R1 to R9 in `src/trackcard/brief.py`). Drop or tighten the rule with the most "meant that". Then run trial T1, a free Splice search, once a real brief exists.
+- **Stop when.** 7 in 10 hold on three tracks. More rules after that only make a longer list.
+
+### The two records of taste
+
+- **Bar.** A rule exists only when its own person accepted it, and each quote behind it is that person's words, letter for letter. At most three proposals a week for each person. These are Krish's ([DECISIONS.md](DECISIONS.md), 13 and 15 November).
+- **Good.** 13 November: Krish accepted three rules, and each shows the words it came from ([APPROVED.md](../taste/APPROVED.md)).
+- **Bad.** 14 November: 21 wrong recordings had been matched to 19 playlist tracks and would have been counted as his taste. Each match was checked again and all 19 were replaced ([GENERATION.md](../taste/graph/GENERATION.md)).
+- **Check.** Blocks the merge: `trackcard brain check` and `trackcard brain check --taste taste/calvin` refuse a paraphrased quote. `pytest -m "not slow" -q` runs `tests/test_brain.py`, which fails if either approved list differs from what the accepted claims produce, so a rule typed in by hand is stopped. Nothing can tell whether the words were heard right, or whether the yes was given.
+- **Judge.** Krish for his rules, Calvin for his. Nobody answers for the other.
+- **Last result.** 24 December: both checks pass, on 12 rows of their words. Krish has three rules, all from 13 November. Calvin has none; three proposals have waited since 15 November.
+- **Raise it.** The weekly proposals have not been made since those dates. Krish has 20 patterns marked "ready to propose" in [his table](../taste/brain/PATTERNS.md). Run `trackcard brain propose`, put the three it picks in front of him, and record each answer in his words. Calvin answers his three first.
+- **Stop when.** No pattern left meets the bar in `taste/brain/policy.json`. Then more words help; lower thresholds do not.
+
+### Requests for Suno and Splice
+
+- **Bar.** From a few words to a request the maker approves in at most six questions. Two takes come back and he would use at least one (trial T10). Nothing is spent, uploaded or downloaded without his yes for that run (Krish, 7 December, [DECISIONS.md](DECISIONS.md)).
+- **Good.** The first worked example in [examples.md](../.claude/skills/studio-brief/references/examples.md): two questions, the phrase kept whole, the tempo taken from the track, and the key asked for because the card was unsure. It is an illustration; no real request has been judged.
+- **Bad.** None recorded, because none has been sent.
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_studio_brief.py`, `tests/test_producer.py` and `tests/test_producer_trials.py`. They plan every worked example, refuse what the providers would refuse, keep one person's rules out of the other's request, and block anything that costs money. They follow the providers' tools as read on 7 December, and cannot hear a result.
+- **Judge.** The maker's ear, on each take. `trackcard produce compare` gives the numbers beside it.
+- **Last result.** 7 December: T0 passed, offline. T1 to T10 have not run ([trials.jsonl](producer/trials.jsonl)).
+- **Raise it.** Run T10: one loop for a track he names, with a WAV of that track. It costs 2 Suno credits, and at most 1 download credit for each take if Suno asks for one. Record it with `trackcard produce record`, pass or fail. Then T2, which finds out what a song costs.
+- **Stop when.** T10 fails `fits_track` twice. Then the fault is in the request, so fix that before spending again.
+
+## The loop
+
+For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven trials with steps, costs and pass marks. For the cards and the taste records, use the same shape:
+
+1. Write down the answer first: the maker's tempo, key and times, or his verdict on each gap.
+2. Measure without changing anything. That number is the baseline.
+3. Change one rule. Run `pytest -m "not slow"`, then the slow test on every marked bounce, on the worker. A 4 to 5 minute track takes 3 to 4.5 minutes on a computer with four cores.
+4. Keep the change only if more answers are right and none that was right is now wrong.
+5. Leave every wrong reading in the set, with the maker's answer.
+
+## Focus on
+
+- Switching the engine on. `engine/productions/` holds only `aliases.json`. Phase 0 of [the roadmap](ROADMAP.md) has the steps.
+- Key. It is the one reading known to be wrong on real music, and the Splice searches use it.
+- Fresh bounces. Tempo, key and drops were corrected by ear three times on 6 November (commits ff49fa2, be74d0e, 1ca7af1), each time on the same few files.
+- T10, the cheapest trial that makes a sound.
+
+## Avoid
+
+- Counting the second key as right. The slow test still passes on it; read its warning.
+- Choosing the main drop by loudness or by how many layers join. It chose wrongly (commit 1ca7af1).
+- Mixing the two people's rules. They were kept apart from 15 November (commit b0f74c1).
+- Calling a trial passed without its numbers ([AGENTS.md](../AGENTS.md), "The producer").
+- Letting a run overwrite the time a brief first went out. That lost the North Star's reading until 22 December (commit 692a23e).
+- Putting a Drive id, a private link, an email address or audio in a commit. This repository is public, and an id is a working download link.
+
+## Misses that became checks
+
+| Date | What got through | What stops it now |
+|---|---|---|
+| 6 November | Tempo read 124.4 for a track at 125 | `tests/test_core.py`: within 0.05 BPM on a steady grid |
+| 6 November | The wrong drop marked as main | `tests/test_events.py` and `tests/test_whole_card.py` |
+| 11 to 21 December | A closeout note the fold could not place stopped every fold on main | `.github/workflows/closeout-check.yml` |
+| 22 December | Each engine run overwrote when a brief first appeared | `tests/test_engine_run.py`: the first time is kept |
+| 24 December | A pull request that changed only `docs/producer/` or `.claude/skills/` skipped the tests that read them | `.github/workflows/checks.yml` has no path filter |
+| 24 December | A drop or tempo could be right in its own part and wrong on the card | `tests/test_whole_card.py` |
+| 24 December | A rule typed by hand into an approved list passed every check | `tests/test_brain.py` |
+| 24 December | Two gap rules, sub bass and sparse drums, could be deleted with every test still passing | `tests/test_brief_card.py`: one case for each rule |
+| open | A wrong key on a real track | no check yet; it needs the makers' answers and the audio on the worker |
+| open | A gap that the maker meant | no check yet |
+
+## Open
+
+- **The production engine.** Built and tested (`tests/test_engine_run.py`), with no run published. Its brief has the first claim on an entry above as soon as one exists. Krish starts a session on the worker; `engine/README.md`, "Worker setup", has the steps.
+- **The twenty marked bounces.** They need the makers' answers, and a copy of the audio on the worker. A session does the rest.
+- **T10 and T2.** Krish's yes for each run. T2 also needs an idea of his own to upload.
+- **Taste proposals.** Calvin has three to accept or reject; the commands are in [his README](../taste/calvin/README.md). Krish's next three come from a session running the weekly command.
+- **What the worker is running today.** Read live on the worker. The old Music Inspo watcher is not listed above because the engine replaces it.

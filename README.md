@@ -12,7 +12,8 @@ his Ikigai protects.
 
 Where it stands right now is in [`NOW.md`](NOW.md); where it is going is in [`docs/ROADMAP.md`](docs/ROADMAP.md); what was
 decided and why is in [`docs/DECISIONS.md`](docs/DECISIONS.md). How to
-work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md).
+work in it (rules for sessions, provenance, privacy) is in [`AGENTS.md`](AGENTS.md). Before you change, judge or prove
+a part, read its entry in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md): what good means, the check, the last result.
 
 **The outcome:** every bounce Krish or Calvin drops gets a working brief within a day, while the idea is still warm. The
 target is in [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md), and only Krish changes it. The production engine that writes those
@@ -23,7 +24,7 @@ briefs is built and has not published its first run; switching it on is the next
 | Part | What it does | Start with |
 |---|---|---|
 | **trackcard** (`src/trackcard/`) | Reads a WAV bounce locally and writes a card: tempo, key, a bar-numbered section map, stems per section, frequency balance, loudness, drops and layer changes, and a Splice brief of sounds that would fill measured gaps. CLI and MCP server. | [trackcard](#trackcard-claudes-ears) below |
-| **Krish's Music Brain** (`taste/`) | Turns what Krish and Calvin say about tracks, plus measurements of Krish's 346-track playlist, into taste rules Krish approves one at a time. Only `taste/APPROVED.md` holds rules. | [`taste/graph/GENERATION.md`](taste/graph/GENERATION.md), [`taste/APPROVED.md`](taste/APPROVED.md) |
+| **Krish's Music Brain** (`taste/`) | Turns what Krish and Calvin say about tracks, plus measurements of Krish's 346-track playlist, into taste rules Krish approves one at a time. Only `taste/APPROVED.md` holds rules. | [`taste/graph/GENERATION.md`](taste/graph/GENERATION.md), [`taste/APPROVED.md`](taste/APPROVED.md); tracks measured on request: [`taste/cards/README.md`](taste/cards/README.md) |
 | **Calvin's Music Brain** (`taste/calvin/`) | The same machinery for Calvin: his 30-track playlist "Fall Bangers", his words only, his decisions only. | [`taste/calvin/README.md`](taste/calvin/README.md) |
 | **The production engine** (`engine/`, `src/trackcard/engine/`) | Reads Drive's Music Production folder: decides whether each bounce is a new track or a new version, measures it, says what changed, and writes one brief per project; turns Inspiration drops and the reasons sheet into references and evidence for the right brain. Publishes through one rolling PR. | [`engine/README.md`](engine/README.md) |
 | **Shared taste notes** (`taste/PREFERENCES.md`) | A written synthesis of what both of them reach for, for an AI to read next to a card. Evidence, not rules. | [`taste/PREFERENCES.md`](taste/PREFERENCES.md) |
@@ -212,7 +213,7 @@ pytest -m "not slow"     # fast suite: synthetic audio only
 pytest -m slow           # real Demucs run, plus the end-to-end test
 ```
 
-The fast suite generates its own audio: click tracks at known tempos (including the half-time case), chord progressions in known keys and modes, and a three-part track with known boundaries and stems. The end-to-end test runs the full pipeline on the first WAV it finds in `tests/fixtures/`. That folder is gitignored, and so is every audio file: put your own bounce there, it will never be committed. With no WAV present the test is skipped and says why.
+The fast suite generates its own audio: click tracks at known tempos (including the half-time case), chord progressions in known keys and modes, a three-part track with known boundaries and stems, and one 64-bar bounce whose tempo, key and drops are known, measured by the whole of trackcard except Demucs (`tests/test_whole_card.py`). `.github/workflows/checks.yml` runs it on every pull request. The end-to-end test runs the full pipeline on the first WAV it finds in `tests/fixtures/`. That folder is gitignored, and so is every audio file: put your own bounce there, it will never be committed. With no WAV present the test is skipped and says why.
 
 To check trackcard against your ear, add entries to `taste/ear-checks.json` (committed; it holds names, tempos, keys and timestamps, never audio), or to a private `tests/fixtures/truth.json` (gitignored), which overrides it:
 
@@ -220,7 +221,7 @@ To check trackcard against your ear, add entries to `taste/ear-checks.json` (com
 {"my_track.wav": {"bpm": 125, "key": "D minor", "events": {"3:04": "main drop", "3:20": "tops"}}}
 ```
 
-`pytest -m slow` then asserts the BPM within 0.1, that your key is the main or alternative key, and that a peak-energy section starts within one bar of each drop time. You can also list moments: `"events": {"3:04": "main drop", "3:20": "tops", "2:15": "cut", "3:37": "build"}`. A layer name means that layer must rise within one bar; "cut" and "drop" match within one bar; "build" matches within four, because where a build starts is fuzzy. All misses are reported together.
+`pytest -m slow` then marks the card (`tests/ear.py`): the BPM within 0.1; your key as the main or the alternative key, with a warning when only the alternative is right; and each moment in `events`: `"events": {"3:04": "main drop", "3:20": "tops", "2:15": "cut", "3:37": "build"}`. A "main drop" must be the drop the card marks as main. A layer name means that layer must rise within one bar; "cut" and "drop" match within one bar; "build" matches within four, because where a build starts is fuzzy. A list of times under `"drops"` asks for a peak-energy section starting within one bar of each. All misses are reported together.
 
 
 ## Licence and credits
