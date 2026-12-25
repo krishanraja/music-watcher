@@ -115,7 +115,7 @@ For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven t
 
 ## Open
 
-- **The production engine.** Built and tested (`tests/test_engine_run.py`), with no run published. Its brief has the first claim on an entry above as soon as one exists. Krish starts a session on the worker; `engine/README.md`, "Worker setup", has the steps.
+- **The production engine.** Built and tested (`tests/test_engine_run.py`), with no run published. Its brief has the first claim on an entry above as soon as one exists. Krish starts a session on the worker and runs `trackcard engine setup`; `trackcard engine doctor` names anything in the way (`engine/README.md`, "Worker setup").
 - **The twenty marked bounces.** They need the makers' answers, and a copy of the audio on the worker. A session does the rest.
 - **T10 and T2.** Krish's yes for each run. T2 also needs an idea of his own to upload.
 - **Taste proposals.** Calvin has three to accept or reject; the commands are in [his README](../taste/calvin/README.md). Krish's next three come from a session running the weekly command.
