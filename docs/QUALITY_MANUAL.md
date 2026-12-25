@@ -65,11 +65,11 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 
 - **Bar.** From a few words to a request the maker approves in at most six questions. Two takes come back and he would use at least one (trial T10). Nothing is spent, uploaded or downloaded without his yes for that run (Krish, 7 December, [DECISIONS.md](DECISIONS.md)).
 - **Good.** The first worked example in [examples.md](../.claude/skills/studio-brief/references/examples.md): two questions, the phrase kept whole, the tempo taken from the track, and the key asked for because the card was unsure. It is an illustration; no real request has been judged.
-- **Bad.** None recorded, because none has been sent.
+- **Bad.** 25 December: the first request was a "surprise me" with none of the maker's words in it and no track of his to fit, so it could test the key and tempo coming back and nothing about taste.
 - **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_studio_brief.py`, `tests/test_producer.py` and `tests/test_producer_trials.py`. They plan every worked example, refuse what the providers would refuse, keep one person's rules out of the other's request, and block anything that costs money. They follow the providers' tools as read on 7 December, and cannot hear a result.
 - **Judge.** The maker's ear, on each take. `trackcard produce compare` gives the numbers beside it.
-- **Last result.** 7 December: T0 passed, offline. T1 to T10 have not run ([trials.jsonl](producer/trials.jsonl)).
-- **Raise it.** Run T10: one loop for a track he names, with a WAV of that track. It costs 2 Suno credits, and at most 1 download credit for each take if Suno asks for one. Record it with `trackcard produce record`, pass or fail. Then T2, which finds out what a song costs.
+- **Last result.** 25 December: T10 ran once, on a loop asked for at 120 BPM in G minor. It cost 2 credits as recorded, plus one download credit for each take. Both takes came back in G minor; Suno's own analysis read 120.1 and 121.6 BPM. The maker has not yet said whether he would use either, so the trial is inconclusive. T1 to T9 have not run ([trials.jsonl](producer/trials.jsonl)).
+- **Raise it.** Get his verdict on the two takes of 25 December and record it. Then run T10 as written: one loop for a track he names, from his own words, with a WAV of that track. It costs 2 Suno credits and 1 download credit for each take. Record it with `trackcard produce record`, pass or fail. Then T2, which finds out what a song costs.
 - **Stop when.** T10 fails `fits_track` twice. Then the fault is in the request, so fix that before spending again.
 
 ### New releases
@@ -121,6 +121,7 @@ For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven t
 | 24 December | A drop or tempo could be right in its own part and wrong on the card | `tests/test_whole_card.py` |
 | 24 December | A rule typed by hand into an approved list passed every check | `tests/test_brain.py` |
 | 24 December | Two gap rules, sub bass and sparse drums, could be deleted with every test still passing | `tests/test_brief_card.py`: one case for each rule |
+| open (25 December) | A 20 second bass loop with no drums, made at 120 BPM, read as 162 | no check yet; Suno's own analysis read 120.1. Try the fixed-grid search on a file this short, and a test with a drumless loop |
 | open | A wrong key on a real track | no check yet; it needs the makers' answers and the audio on the worker |
 | open | A gap that the maker meant | no check yet |
 
