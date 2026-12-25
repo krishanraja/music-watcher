@@ -1,0 +1,4 @@
+Status: The key on a card is now measured against known answers, and reads better. On 309 held-out electronic tracks with expert key labels, trackcard 0.5.0 puts the right key first on 59.2% against 46.3% before, and "confidence high" is right on 73% against 57%. The method changed to a constant-Q pitch profile, a key profile made from electronic music and a small lean to minor; `docs/KEY_BENCHMARK.md` has the numbers and `tools/key_benchmark.py` reruns them. These are Beatport previews, not the makers' bounces, and cards measured before 0.5.0 keep their old key.
+Changed: The key was the one reading known to be wrong on real music and had no measurement behind it, so it got a public benchmark with a held-out half, and the method that won on the other half.
+Next: on the worker, once the engine is on, re-measure Closure's three versions with trackcard 0.5.0 and ask Krish whether the first key is now D minor.
+North Star check (2026-12-25): holds.
