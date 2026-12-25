@@ -22,6 +22,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured: the production engine has published no STATUS.md and no brief, so there is nothing to time"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured, on the way to 90% by 22 February 2027, nine weeks away. The engine's first published run is what makes the first reading possible.
 
+- The key on a card is now measured against known answers, and reads better. On 309 held-out electronic tracks with expert key labels, trackcard 0.5.0 puts the right key first on 59.2% against 46.3% before, and "confidence high" is right on 73% against 57%. The method changed to a constant-Q pitch profile, a key profile made from electronic music and a small lean to minor; `docs/KEY_BENCHMARK.md` has the numbers and `tools/key_benchmark.py` reruns them. These are Beatport previews, not the makers' bounces, and cards measured before 0.5.0 keep their old key. (2026-12-25)
 - The repository now watches for new music: `watch/krish/RELEASES.md` and `watch/calvin/RELEASES.md` list what the artists in each person's own playlist released in the last 45 days, with why each is there, from Deezer's public catalogue (no key). The first run watched 265 of Krish's artists (262 matched, 247 by one of their own playlist tracks) and found 149 releases; Calvin's 30 all matched and gave 36. A Friday job refreshes both and commits only under `watch/`; it has not run on GitHub yet. Gigs are not watched. (2026-12-25)
 - Switching the production engine on is now one command on the worker, `trackcard engine setup`: it finds the Music Production and Inspiration folders in Drive by name, asks whose files are whose with emails masked, writes the private config, and on a yes installs the 15-minute timer and stops the Music Inspo watcher; `trackcard engine doctor` checks everything a run needs and names each fix. Neither prints a Drive id or an email. The engine itself has still not published. (2026-12-25)
 - `docs/QUALITY_MANUAL.md` now says, for each part, what good means, the check, the last real result and what to try next. The first key a card gives was wrong on both bounces Krish checked, and no fresh bounce has tested the drops. (2026-12-24)
@@ -35,6 +36,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What changed recently
 
+- 2026-12-25 The key was the one reading known to be wrong on real music and had no measurement behind it, so it got a public benchmark with a held-out half, and the method that won on the other half.
 - 2026-12-25 The repository was named a watcher and watched nothing; it now lists new releases from the playlists' own artists, matched by track so a namesake is not followed.
 - 2026-12-25 The hand-written worker setup had kept the engine off since 16 November, so it became one guided command with a read-only doctor.
 - 2026-12-24 Every pull request now runs the tests, whatever file it touches. One made-up bounce goes through the whole of trackcard except Demucs, and a rule typed by hand into an approved list is refused.
@@ -46,7 +48,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): Krish reads the top 20 of `watch/krish/RELEASES.md` and says which are the wrong artist and which he would listen to; a session fixes the matches in `watch/krish/artists.json` and writes his words to the evidence log.
+- Next (2026-12-25): on the worker, once the engine is on, re-measure Closure's three versions with trackcard 0.5.0 and ask Krish whether the first key is now D minor.
 - Waiting on Krish: a yes to trial T10, at most 2 Suno credits, for one loop or one-shot for a track they name. A session runs it through the `studio-brief` skill and records it with `trackcard produce record`.
 - Waiting on Krish: T2 (`docs/producer/BATTLE_TEST.md`) needs an exact yes for one upload of an owned 20 to 60 second idea and one `audio-covers-create` call. T1, a free Splice search, clears itself once the engine writes its first real brief.
 - Waiting on Calvin: accept or reject the three open proposals; the commands are in `taste/calvin/APPROVED.md`.
