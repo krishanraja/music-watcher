@@ -148,6 +148,33 @@ deleted after its card exists, and a lock stops two runs at once.
 
 ### Worker setup (Krish, or a worker session he starts)
 
+**One command switches it on:**
+
+```bash
+trackcard engine setup
+```
+
+It asks five short things and does the rest:
+
+1. **The engine's own clone:** offers to make `~/engine/music-watcher` if it is not there.
+2. **Drive:** finds "Music Production" and its "Inspiration" folder by name. If yours has another name, paste its
+   Drive link (hidden as you type).
+3. **Whose files are whose:** shows each owner masked (`k•••@g•••.com owns 12 files`) and asks krish, calvin or skip.
+4. **The private config:** writes `~/.music-watcher/engine.json`, readable only by you, then checks everything.
+5. **Switch it on:** shows the four commands that install the 15-minute timer and stop the Music Inspo watcher
+   (Krish's ruling, 2026-11-16), and runs them only on a yes. It then offers the first published run.
+
+It never prints a Drive id or an email address, so a session's transcript stays safe to keep.
+
+**When something is wrong,** `trackcard engine doctor` checks everything a run needs, read only, and names the fix
+for each fault: the config, the clone, the tools, Drive access and its metadata, owners, push access, disk, the timers,
+and whether the engine is paused.
+
+**The proof it worked:** a pull request named `engine/updates` appears within 15 minutes. Its `engine/STATUS.md` gives
+the North Star its first reading.
+
+The same steps by hand, if you prefer:
+
 1. **Its own clone**, separate from the Music Inspo watcher's, with the same git push and `gh` access, e.g.
    `~/engine/music-watcher`.
 2. **Config** at `~/.music-watcher/engine.json` (outside the clone; never committed), from `config.example.json`: the

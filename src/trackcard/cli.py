@@ -212,6 +212,35 @@ def engine_run(config_path, listing, clone, publish) -> None:
     sys.exit(res.code)
 
 
+@engine.command("doctor")
+@_CONFIG
+def engine_doctor(config_path) -> None:
+    """Check everything a run needs, read only, and name the fix for each thing that is wrong."""
+    from .engine.setup import doctor, render
+    checks = doctor(config_path)
+    click.echo(render(checks))
+    sys.exit(1 if any(c.ok is False for c in checks) else 0)
+
+
+@engine.command("setup")
+@_CONFIG
+@_CLONE
+@click.option("--remote", default="gdrive", show_default=True, help="The rclone remote for Google Drive.")
+@click.option("--rclone", "rclone_cmd", default="rclone", show_default=True)
+def engine_setup(config_path, clone, remote, rclone_cmd) -> None:
+    """Switch the engine on (worker): find the folders, name the owners, write the private config, install the timer.
+
+    Asks before every step that changes the machine or publishes. Never prints a Drive id or an email address."""
+    import subprocess
+
+    from .engine.setup import IO, run_setup
+    io = IO(echo=click.echo, confirm=lambda q, d: click.confirm(q, default=d),
+            prompt=lambda q, d: click.prompt(q, default=d),
+            secret=lambda q: click.prompt(q, hide_input=True, default="", show_default=False),
+            run=lambda cmd: subprocess.run(cmd).returncode)
+    sys.exit(run_setup(io, config_path, clone, remote, rclone_cmd))
+
+
 @engine.command("resume")
 @_CONFIG
 def engine_resume(config_path) -> None:

@@ -23,8 +23,9 @@ changes access needs Krish's yes at that moment; nothing here grants it.
 
 ## Phase 0: switch it on (days of work; the open next step in [`NOW.md`](../NOW.md))
 
-- On the worker: write the engine config, run `trackcard engine plan`, enable `music-engine.timer` and disable
-  `music-inspo.timer` in the same step ([`engine/README.md`](../engine/README.md), Worker setup).
+- On the worker: run `trackcard engine setup`. It finds the Drive folders, asks whose files are whose, writes the
+  private config, and on a yes enables `music-engine.timer` and disables `music-inspo.timer` in the same step.
+  `trackcard engine doctor` names what is wrong if anything is ([`engine/README.md`](../engine/README.md), Worker setup).
 - **Done when:** the engine's first PR holds Closure's three measured versions and their brief, the two archived beats,
   and a STATUS with no surprises, and it is on main.
 - Then: remove `taste/inspo/watch.py` once Krish approves. Since 2026-11-29 it keys its ledgers by a hash of the
