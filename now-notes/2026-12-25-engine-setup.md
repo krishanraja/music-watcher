@@ -1,4 +1,0 @@
-Status: Switching the production engine on is now one command on the worker, `trackcard engine setup`: it finds the Music Production and Inspiration folders in Drive by name, asks whose files are whose with emails masked, writes the private config, and on a yes installs the 15-minute timer and stops the Music Inspo watcher; `trackcard engine doctor` checks everything a run needs and names each fix. Neither prints a Drive id or an email. The engine itself has still not published.
-Changed: The hand-written worker setup had kept the engine off since 16 November, so it became one guided command with a read-only doctor.
-Next: in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
-North Star check (2026-12-25): holds.
