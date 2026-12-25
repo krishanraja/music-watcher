@@ -124,6 +124,19 @@ refine. It calls no provider itself. Start with [`docs/producer/ARCHITECTURE.md`
 - **Decisions are not taste.** `trackcard produce decide` records a keep or reject for that project only; a rule still
   reaches `APPROVED.md` only through the Music Brain.
 
+## The watcher (watch/)
+
+New releases from the artists in each person's own playlist, one list each: `watch/krish/RELEASES.md` and
+`watch/calvin/RELEASES.md` (start with [`watch/README.md`](watch/README.md); code in `src/trackcard/watch/`).
+
+- It runs every Friday by itself and commits only under `watch/`. To refresh by hand:
+  `trackcard watch releases --actor krish|calvin`. Never edit the lists by hand; a wrong artist match is fixed in
+  `watch/<who>/artists.json`.
+- **A release on the list is not taste.** When Krish or Calvin says something about one, write their words to the
+  evidence log as for any track. The watcher never writes there and never proposes a rule.
+- Public catalogue data only (Deezer, no key). Gigs are not watched: a list of gigs near someone says where they
+  live, and this repository is public. Do not add one without Krish's decision on the source and on where it is kept.
+
 ## The worker: use it by default
 
 Krish has an always-on Linux server, **the worker** (`ssh worker`; x86 Ubuntu, 4 vCPU / 8 GB). `trackcard` is

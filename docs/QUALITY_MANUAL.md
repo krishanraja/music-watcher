@@ -72,6 +72,17 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 - **Raise it.** Run T10: one loop for a track he names, with a WAV of that track. It costs 2 Suno credits, and at most 1 download credit for each take if Suno asks for one. Record it with `trackcard produce record`, pass or fail. Then T2, which finds out what a song costs.
 - **Stop when.** T10 fails `fits_track` twice. Then the fault is in the request, so fix that before spending again.
 
+### New releases
+
+- **Bar.** Every artist is the act that made the playlist track, not a namesake. Nothing listed is older than the window or not out yet. A person scanning the list says "yes, worth a listen" to at least 3 in 10 (a proposal; Krish has set none).
+- **Good.** 25 December: Deezer spells one act two ways, and the match was still made through a track of theirs that is in the playlist. The first version had matched 9 of the top 25 artists by name alone; after the fix, 1.
+- **Bad.** 25 December: Deezer files acts that share a name on one page, so a short name such as "Edd" can bring in a namesake's release. Nothing catches that yet.
+- **Check.** Blocks the merge: `pytest -m "not slow" -q` runs `tests/test_watch_releases.py` against a scripted catalogue: a namesake with the same song title is refused, a guest is not watched, the window holds, and one artist failing does not lose the rest. It never calls Deezer, so it cannot tell when Deezer changes what it returns.
+- **Judge.** Krish for his list, Calvin for his: is this the artist they mean, and is the release worth a listen.
+- **Last result.** 25 December, run from a cloud session: Krish's list watched 265 artists, matched 262 (247 by a track, 15 by name alone), and found 149 releases in 45 days. Calvin's watched 30, matched all 30 by a track, and found 36. Nobody has judged either list.
+- **Raise it.** Krish reads the top 20 of [his list](../watch/krish/RELEASES.md) and marks each "right artist" or "namesake", and "would listen" or not. Fix the wrong matches in `watch/krish/artists.json`. Then rank by how recently he added the artist, and measure each release's 30 second preview for tempo and key, labelled as a preview.
+- **Stop when.** No namesake in 20, and 3 in 10 are worth a listen, two Fridays running.
+
 ## The loop
 
 For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven trials with steps, costs and pass marks. For the cards and the taste records, use the same shape:

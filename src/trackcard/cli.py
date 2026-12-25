@@ -251,6 +251,31 @@ def engine_resume(config_path) -> None:
 
 
 @main.group()
+def watch() -> None:
+    """The watcher: new music from the artists a person already plays (watch/README.md)."""
+
+
+@watch.command("releases")
+@click.option("--actor", type=click.Choice(["krish", "calvin"]), required=True)
+@click.option("--days", default=45, show_default=True, help="How far back the list reaches.")
+@click.option("--limit", default=None, type=int, help="Watch only the top N artists (a quick try).")
+@click.option("--repo", type=click.Path(path_type=Path, file_okay=False), default=None,
+              help="The music-watcher checkout (default: $TRACKCARD_REPO, else this package's checkout).")
+def watch_releases(actor: str, days: int, limit: int | None, repo: Path | None) -> None:
+    """Write watch/<actor>/RELEASES.md: what the artists in this person's playlist have put out lately."""
+    import json as _json
+
+    from .mcp_server import repo_root
+    from .watch import releases
+    try:
+        out = releases.run(repo.resolve() if repo else repo_root(), actor, window_days=days, limit=limit)
+    except releases.WatchError as e:
+        click.echo(f"error: {e}", err=True)
+        sys.exit(2)
+    click.echo(_json.dumps(out, indent=2))
+
+
+@main.group()
 def produce() -> None:
     """The private producer: context, bounded plans, manual candidate import, decisions (docs/producer/)."""
 
