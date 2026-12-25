@@ -57,8 +57,8 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 - **Bad.** 14 November: 21 wrong recordings had been matched to 19 playlist tracks and would have been counted as his taste. Each match was checked again and all 19 were replaced ([GENERATION.md](../taste/graph/GENERATION.md)).
 - **Check.** Blocks the merge: `trackcard brain check` and `trackcard brain check --taste taste/calvin` refuse a paraphrased quote. `pytest -m "not slow" -q` runs `tests/test_brain.py`, which fails if either approved list differs from what the accepted claims produce, so a rule typed in by hand is stopped. Nothing can tell whether the words were heard right, or whether the yes was given.
 - **Judge.** Krish for his rules, Calvin for his. Nobody answers for the other.
-- **Last result.** 24 December: both checks pass, on 12 rows of their words. Krish has three rules, all from 13 November. Calvin has none; three proposals have waited since 15 November.
-- **Raise it.** The weekly proposals have not been made since those dates. Krish has 20 patterns marked "ready to propose" in [his table](../taste/brain/PATTERNS.md). Run `trackcard brain propose`, put the three it picks in front of him, and record each answer in his words. Calvin answers his three first.
+- **Last result.** 25 December: both checks pass, on 12 rows of their words. Krish has three rules, all from 13 November, and three proposals made on 25 December waiting for him. Calvin has none; three proposals have waited since 15 November.
+- **Raise it.** Krish answers the three proposals in [his list](../taste/APPROVED.md), in his words; then run `trackcard brain propose` again each week, since more patterns are marked "ready to propose" in [his table](../taste/brain/PATTERNS.md). Calvin answers his three before any more are made for him. A proposal about major or minor waits until the playlist is measured again with the key method of trackcard 0.5.0.
 - **Stop when.** No pattern left meets the bar in `taste/brain/policy.json`. Then more words help; lower thresholds do not.
 
 ### Requests for Suno and Splice

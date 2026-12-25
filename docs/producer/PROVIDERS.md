@@ -52,6 +52,7 @@ recorded as `model_authored_approval`.
 | Tool | Side effect | Cost | Idempotency key | Needs | Notes |
 |---|---|---|---|---|---|
 | `account-usage` | read_free | none documented |  |  |  |
+| `audio-costs` | read_free | none documented |  |  | the live credit price of stems, MIDI and a sound; read 2026-12-25: a sound 1, two-stem 10, twelve-stem 50, MIDI 10, matching the fixed costs recorded here; it gives no price for a song |
 | `audio-retrieve` | read_free | none documented |  |  |  |
 | `audio-wait` | read_free | none documented |  |  |  |
 | `audio-analysis` | read_free | none documented |  |  | beats, bpm, meter, sections, key, mood terms; never charged |

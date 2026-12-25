@@ -19,6 +19,10 @@ READ_ON = "2026-12-07"
 # cost kinds: fixed (credits known per call), none_documented (provider says it spends nothing), unknown
 _SUNO = {
     "account-usage": {"side_effect": "read_free", "cost": {"kind": "none_documented"}},
+    "audio-costs": {"side_effect": "read_free", "cost": {"kind": "none_documented"},
+                    "notes": "the live credit price of stems, MIDI and a sound; read 2026-12-25: a sound 1, two-stem "
+                             "10, twelve-stem 50, MIDI 10, matching the fixed costs recorded here; it gives no "
+                             "price for a song"},
     "audio-retrieve": {"side_effect": "read_free", "cost": {"kind": "none_documented"}, "required": ["id"]},
     "audio-wait": {"side_effect": "read_free", "cost": {"kind": "none_documented"}},
     "audio-analysis": {"side_effect": "read_free", "cost": {"kind": "none_documented"}, "required": ["id"],

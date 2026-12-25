@@ -13,3 +13,11 @@ They rank below truth and safety, and they describe how a track is made, not wha
 - **Likes: panning and stereo detail (said 2 time(s) across 2 track(s)).** `[mix.stereo_movement]`
   - Krish: "panning" (Sébastien Léger - Lanarka)
   - Krish: "lots of nice panning" (Darius - Omeo)
+
+## Waiting for Krish
+
+Accept with `trackcard brain accept <id>`, reject with `trackcard brain reject <id> --why "..."`.
+
+- `sound_design.organic_textures` (proposed 2026-12-25): Likes: organic, acoustic-feeling sounds (said 2 time(s) across 2 track(s)).
+- `sound_design.percussive_bass` (proposed 2026-12-25): Likes: short, plucked, percussive bass (said 2 time(s) across 2 track(s)).
+- `mix.warm_low_end` (proposed 2026-12-25): Likes: low or sub band is the loudest (measured in 249 of 342 playlist tracks).
