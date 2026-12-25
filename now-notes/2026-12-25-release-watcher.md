@@ -1,4 +1,0 @@
-Status: The repository now watches for new music: `watch/krish/RELEASES.md` and `watch/calvin/RELEASES.md` list what the artists in each person's own playlist released in the last 45 days, with why each is there, from Deezer's public catalogue (no key). The first run watched 265 of Krish's artists (262 matched, 247 by one of their own playlist tracks) and found 149 releases; Calvin's 30 all matched and gave 36. A Friday job refreshes both and commits only under `watch/`; it has not run on GitHub yet. Gigs are not watched.
-Changed: The repository was named a watcher and watched nothing; it now lists new releases from the playlists' own artists, matched by track so a namesake is not followed.
-Next: Krish reads the top 20 of `watch/krish/RELEASES.md` and says which are the wrong artist and which he would listen to; a session fixes the matches in `watch/krish/artists.json` and writes his words to the evidence log.
-North Star check (2026-12-25): holds.
