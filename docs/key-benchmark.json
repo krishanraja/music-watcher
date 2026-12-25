@@ -1,0 +1,143 @@
+{
+ "dataset": "GiantSteps Key (604 two-minute previews of electronic dance music, expert key labels; Knees et al., ISMIR 2015)",
+ "measured_on": "2026-12-25",
+ "where": "a cloud session, 4 cores",
+ "split": "by sha1 of the track id: even is dev (for choosing), odd is test (for reporting)",
+ "method": {
+  "version": "0.5.0",
+  "pitch_profile": "harmonic part, constant-Q at 36 bins an octave from C1 over 7 octaves, tuned, log1p(10x), folded, each frame normalised, weighted by level",
+  "key_profile": "bgate (Faraldo, Jorda and Herrera 2017)",
+  "minor_lean": 0.08,
+  "also_likely_margin": 0.12
+ },
+ "old_method": {
+  "version": "0.4.0",
+  "pitch_profile": "harmonic part, chroma_cens, weighted by level",
+  "key_profile": "Krumhansl-Kessler, with a relative-key tie-break and a Temperley second opinion",
+  "how_scored": "the 0.4.0 decision code on the same harmonic chroma_cens it computed, cached per track"
+ },
+ "dev": {
+  "new": {
+   "tracks": 295,
+   "exact": 0.631,
+   "weighted": 0.714,
+   "errors": {
+    "fifth": 0.115,
+    "other": 0.153,
+    "parallel": 0.044,
+    "relative": 0.058
+   },
+   "first_or_also_likely": 0.698,
+   "also_likely_shown": 0.369,
+   "by_confidence": {
+    "high": {
+     "exact": 0.76,
+     "tracks": 179
+    },
+    "low": {
+     "exact": 0.375,
+     "tracks": 32
+    },
+    "medium": {
+     "exact": 0.452,
+     "tracks": 84
+    }
+   },
+   "major_tracks": {
+    "answered_major": 0.132,
+    "exact": 0.262,
+    "share": 0.142
+   }
+  },
+  "old": {
+   "tracks": 295,
+   "exact": 0.427,
+   "weighted": 0.527,
+   "errors": {
+    "fifth": 0.132,
+    "relative": 0.037,
+    "parallel": 0.112,
+    "other": 0.292
+   },
+   "first_or_also_likely": 0.542,
+   "also_likely_shown": 0.773,
+   "answered_major": 0.319,
+   "by_confidence": {
+    "high": {
+     "tracks": 70,
+     "exact": 0.557
+    },
+    "medium": {
+     "tracks": 171,
+     "exact": 0.427
+    },
+    "low": {
+     "tracks": 54,
+     "exact": 0.259
+    }
+   }
+  }
+ },
+ "test": {
+  "new": {
+   "tracks": 309,
+   "exact": 0.592,
+   "weighted": 0.676,
+   "errors": {
+    "fifth": 0.107,
+    "other": 0.181,
+    "parallel": 0.058,
+    "relative": 0.061
+   },
+   "first_or_also_likely": 0.67,
+   "also_likely_shown": 0.379,
+   "by_confidence": {
+    "high": {
+     "exact": 0.734,
+     "tracks": 184
+    },
+    "low": {
+     "exact": 0.35,
+     "tracks": 40
+    },
+    "medium": {
+     "exact": 0.4,
+     "tracks": 85
+    }
+   },
+   "major_tracks": {
+    "answered_major": 0.188,
+    "exact": 0.353,
+    "share": 0.165
+   }
+  },
+  "old": {
+   "tracks": 309,
+   "exact": 0.463,
+   "weighted": 0.55,
+   "errors": {
+    "fifth": 0.104,
+    "relative": 0.049,
+    "parallel": 0.104,
+    "other": 0.282
+   },
+   "first_or_also_likely": 0.621,
+   "also_likely_shown": 0.796,
+   "answered_major": 0.33,
+   "by_confidence": {
+    "high": {
+     "tracks": 70,
+     "exact": 0.571
+    },
+    "medium": {
+     "tracks": 175,
+     "exact": 0.491
+    },
+    "low": {
+     "tracks": 64,
+     "exact": 0.266
+    }
+   }
+  }
+ }
+}
