@@ -5,6 +5,11 @@ Releases since 2026-11-10 from the artists in Krish's playlist, newest first. Wr
 Source: Deezer's public catalogue, read from the release's own page. "In the playlist" counts are measured from the playlist graph. The family is Claude's read of the artist, not a measurement.
 
 - 2026-12-25 **new** · **Nora En Pure** · [In the Palm of My Hand](https://www.deezer.com/album/1154421181) (single) · 5 tracks by Nora En Pure in the playlist, sunny vocal deep
+- 2026-12-25 **new** · **Deepend** · [Close Friends (Twilight Mix)](https://www.deezer.com/album/1164511612) (single) · 2 tracks by Deepend in the playlist, sunny vocal deep
+- 2026-12-25 **new** · **Chris Malinchak** · [With Me Again](https://www.deezer.com/album/1143428571) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
+- 2026-12-25 **new** · **Tep No** · [On A High](https://www.deezer.com/album/1175552071) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-12-25 **new** · **Laurent Simeca** · [No Diggity](https://www.deezer.com/album/1115237752) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-25 **new** · **Laurent Simeca** · [Must Dance](https://www.deezer.com/album/1073886672) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
 - 2026-12-24 **new** · **Laurent Simeca** · [Funky Syncopation](https://www.deezer.com/album/1159174521) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
 - 2026-12-18 **new** · **Robin Schulz** · [Eines Tages (feat. Barbara Thalheim)](https://www.deezer.com/album/1161058011) (single) · 4 tracks by Robin Schulz in the playlist, sunny vocal deep
 - 2026-12-18 **new** · **Phonique** · [You, That I'm With](https://www.deezer.com/album/1139432091) (album) · 1 track by Phonique in the playlist, UK soulful club

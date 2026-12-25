@@ -78,6 +78,17 @@
       "title": "Kick Off Your Shoes",
       "type": "single"
     },
+    "1073886672": {
+      "artists": [
+        "Laurent Simeca"
+      ],
+      "date": "2026-12-25",
+      "first_seen": "2026-12-25",
+      "id": 1073886672,
+      "link": "https://www.deezer.com/album/1073886672",
+      "title": "Must Dance",
+      "type": "single"
+    },
     "1073886962": {
       "artists": [
         "Laurent Simeca"
@@ -142,6 +153,17 @@
       "id": 1115237442,
       "link": "https://www.deezer.com/album/1115237442",
       "title": "American Boy",
+      "type": "single"
+    },
+    "1115237752": {
+      "artists": [
+        "Laurent Simeca"
+      ],
+      "date": "2026-12-25",
+      "first_seen": "2026-12-25",
+      "id": 1115237752,
+      "link": "https://www.deezer.com/album/1115237752",
+      "title": "No Diggity",
       "type": "single"
     },
     "1120926482": {
@@ -959,6 +981,17 @@
       "title": "Consequences",
       "type": "single"
     },
+    "1143428571": {
+      "artists": [
+        "Chris Malinchak"
+      ],
+      "date": "2026-12-25",
+      "first_seen": "2026-12-25",
+      "id": 1143428571,
+      "link": "https://www.deezer.com/album/1143428571",
+      "title": "With Me Again",
+      "type": "single"
+    },
     "1144065081": {
       "artists": [
         "Bonobo"
@@ -1542,6 +1575,17 @@
       "title": "The Love On Your Face",
       "type": "single"
     },
+    "1164511612": {
+      "artists": [
+        "Deepend"
+      ],
+      "date": "2026-12-25",
+      "first_seen": "2026-12-25",
+      "id": 1164511612,
+      "link": "https://www.deezer.com/album/1164511612",
+      "title": "Close Friends (Twilight Mix)",
+      "type": "single"
+    },
     "1164626082": {
       "artists": [
         "Nico & Vinz"
@@ -1640,6 +1684,17 @@
       "link": "https://www.deezer.com/album/1172179252",
       "title": "Group Therapy 708 (DJ Mix)",
       "type": "album"
+    },
+    "1175552071": {
+      "artists": [
+        "Tep No"
+      ],
+      "date": "2026-12-25",
+      "first_seen": "2026-12-25",
+      "id": 1175552071,
+      "link": "https://www.deezer.com/album/1175552071",
+      "title": "On A High",
+      "type": "single"
     }
   },
   "source": "Deezer public API",
