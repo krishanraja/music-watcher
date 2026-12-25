@@ -26,15 +26,15 @@ A pattern decides nothing until it becomes an accepted claim.
 | harmony | lush_chords | 2 | 0 | 1 | n/a | n/a | n/a | ready to propose |
 | harmony | major_key | 0 | 0 | 0 | 150/342 | 44% | steady |  |
 | mix | stereo_movement | 4 | 0 | 2 | n/a | n/a | n/a | accepted |
-| mix | warm_low_end | 0 | 0 | 0 | 249/342 | 73% | steady | ready to propose |
+| mix | warm_low_end | 0 | 0 | 0 | 249/342 | 73% | steady | proposed |
 | mix | dynamic_master | 0 | 0 | 0 | 234/342 | 68% | steady | ready to propose |
 | mix | soft_top | 0 | 0 | 0 | 230/342 | 67% | steady | ready to propose |
 | mix | crisp_drums | 2 | 0 | 1 | n/a | n/a | n/a | ready to propose |
 | mix | airy_top | 0 | 0 | 0 | 20/342 | 6% | steady |  |
 | mix | dense_master | 0 | 0 | 0 | 3/342 | 1% | steady |  |
 | sound_design | growl_bass | 6 | 0 | 2 | n/a | n/a | n/a | accepted |
-| sound_design | organic_textures | 6 | 0 | 2 | n/a | n/a | n/a | ready to propose |
-| sound_design | percussive_bass | 4 | 0 | 2 | n/a | n/a | n/a | ready to propose |
+| sound_design | organic_textures | 6 | 0 | 2 | n/a | n/a | n/a | proposed |
+| sound_design | percussive_bass | 4 | 0 | 2 | n/a | n/a | n/a | proposed |
 | sound_design | signature_fx_hit | 3 | 0 | 1 | n/a | n/a | n/a | ready to propose |
 | sound_design | brass | 2 | 0 | 1 | n/a | n/a | n/a | ready to propose |
 | sound_design | guitar | 1 | 0 | 1 | n/a | n/a | n/a |  |
