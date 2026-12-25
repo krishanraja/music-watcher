@@ -1,0 +1,42 @@
+name: Watch releases
+# Once a week: what the artists in Krish's and Calvin's playlists have put out, written to watch/<who>/ on main.
+# It reads only this repository's playlist graphs and Deezer's public catalogue (no key, no account), installs nothing,
+# and commits only files under watch/. A run that fails leaves last week's lists as they were.
+on:
+  schedule:
+    - cron: "23 6 * * 5"   # Fridays 06:23 UTC: new music lands on Fridays
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  releases:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: watch-releases
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: New releases for each person, from their own playlist
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          python3 -m trackcard.watch.releases --actor krish
+          python3 -m trackcard.watch.releases --actor calvin
+      - name: Commit the lists
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- watch)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- watch
+          git commit -q -m "watch: this week's releases from the playlists' artists"
+          for attempt in 1 2 3; do
+            git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME"
+          done
+          exit 1
