@@ -32,6 +32,9 @@ A pattern decides nothing until it becomes an accepted claim.
 | mix | crisp_drums | 2 | 0 | 1 | n/a | n/a | n/a | ready to propose |
 | mix | airy_top | 0 | 0 | 0 | 20/342 | 6% | steady |  |
 | mix | dense_master | 0 | 0 | 0 | 3/342 | 1% | steady |  |
+| other | other:uplifting_progression | 2 | 0 | 1 | n/a | n/a | n/a |  |
+| other | other:moody_build | 2 | 0 | 1 | n/a | n/a | n/a |  |
+| other | other:heavy_setup | 2 | 0 | 1 | n/a | n/a | n/a |  |
 | sound_design | growl_bass | 6 | 0 | 2 | n/a | n/a | n/a | accepted |
 | sound_design | organic_textures | 6 | 0 | 2 | n/a | n/a | n/a | proposed |
 | sound_design | percussive_bass | 4 | 0 | 2 | n/a | n/a | n/a | proposed |
