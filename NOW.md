@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/music-watcher
 product: music-watcher (trackcard and Krish's Music Brain)
-as_of: 2026-12-25
+as_of: 2026-12-26
 head: 47a5d5d
 lifecycle: building
 production_url: none (runs on the worker server and on Krish's own machines)
@@ -18,10 +18,11 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 `trackcard` reads a WAV bounce locally and writes a plain-text card: tempo, key, a bar-numbered section map, which stems play in each section, the frequency balance, loudness, and a Splice brief of sounds that would fill measured gaps. `taste/` holds the Music Brain: what Krish likes, with its evidence. See `README.md`.
 
-## Where it is right now (as of 2026-12-25)
+## Where it is right now (as of 2026-12-26)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured: the production engine has published no STATUS.md and no brief, so there is nothing to time"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured, on the way to 90% by 22 February 2027, nine weeks away. The engine's first published run is what makes the first reading possible.
 
+- Trial T10 passed, the producer's first pass on real sound: Krish listened to both takes of the 25 December bass loop and would use both, one as "an uplifting progression" and one as "a heavier but really interesting setup". His words are in the evidence log, filed as new words because none of the fixed vocabulary matched them, and both keeps are recorded for that request only; no rule changed. Two of eleven trials have passed. That run was a "surprise me" against a made-up reference, so a loop for a track he names is still to run. (2026-12-26)
 - The producer made its first sound. Trial T10 ran once on Krish's yes: a "surprise me" growling bass loop asked for at 120 BPM in G minor cost 2 Suno credits, as the catalogue said, plus one download credit for each of the two takes. Both takes came back in G minor, and Suno's own analysis read 120.1 and 121.6 BPM. trackcard read the drumless take as 162 BPM, which is a tempo miss now listed in the quality manual. The trial is recorded as inconclusive because Krish has not yet said whether he would use either take. (2026-12-25)
 - Four things landed on 25 December and one thing still decides the North Star. Landed: the engine switches on with one command (`trackcard engine setup`, with `trackcard engine doctor`); the key reads right first on 59.2% of 309 held-out labelled tracks, from 46.3% (trackcard 0.5.0, `docs/KEY_BENCHMARK.md`); `watch/` lists new releases from each person's own playlist artists every Friday; and Krish has three taste proposals waiting in `taste/APPROVED.md`. Still undone: the engine has not published, so the number has no reading. (2026-12-25)
 - Krish has three new taste proposals waiting, the first since 13 November: organic sounds and percussive bass (each said twice, across two tracks) and a loud low end (measured in 249 of 342 playlist tracks). Calvin's weekly proposals were not added to: three have waited for Calvin since 15 November, and one new candidate rested on the earlier key reading. Trial T10 is planned as a "surprise me" loop from Krish's taste (a growling bass loop at 120 BPM in G minor, 2 Suno credits fixed) and has not run. Suno's own price list, read on 25 December, matches the fixed costs in the catalogue. (2026-12-25)
@@ -39,6 +40,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What changed recently
 
+- 2026-12-26 The trial waited on the maker's ear; he gave it, so the verdict moved from inconclusive to pass.
 - 2026-12-25 The producer had planned requests since 7 December and never sent one; it has now sent one and measured what came back.
 - 2026-12-25 The key was the one reading known to be wrong on real music and had no measurement behind it, so it got a public benchmark with a held-out half, and the method that won on the other half.
 - 2026-12-25 The repository was named a watcher and watched nothing; it now lists new releases from the playlists' own artists, matched by track so a namesake is not followed.
@@ -52,13 +54,13 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading. Separately, Krish says of each take from 25 December whether he would use it, and a session records it.
+- Next (2026-12-26): in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
 - Waiting on Krish: a yes to trial T10, at most 2 Suno credits, for one loop or one-shot for a track they name. A session runs it through the `studio-brief` skill and records it with `trackcard produce record`.
 - Waiting on Krish: T2 (`docs/producer/BATTLE_TEST.md`) needs an exact yes for one upload of an owned 20 to 60 second idea and one `audio-covers-create` call. T1, a free Splice search, clears itself once the engine writes its first real brief.
 - Waiting on Calvin: accept or reject the three open proposals; the commands are in `taste/calvin/APPROVED.md`.
 - Waiting on Krish: the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. A session can then add the nightly docs steward (audit issue #30).
 - Open: how the content engine calls `trackcard` for audio treatment. Nothing calls it yet; a content-engine session proposes the call.
-- North Star check (2026-12-25): holds.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 
