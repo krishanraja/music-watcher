@@ -52,6 +52,8 @@ disagreement is recorded (T4 measures exactly that).
 | T7 passes | The Soundverse lane comes out of `deferred_edit_lane` for section edits, by a change Krish merges. |
 | T10 passes | The studio brief makes requests that fit his track; sounds become the cheap way to try an idea before a song. |
 | T10 `fits_track` fails | The brief's tempo and key are not reaching the request, or Suno ignores them: check the plan's args before blaming the provider. |
+| T11 `credits_per_call` recorded | A song made from references gets a known price in `capabilities.py`, the first real number for a song. |
+| T11 `holds_key_and_tempo` fails | Growing a song from a kept take does not keep it usable beside that take. Say so before each such call, and try a cover of the take with a high `audio_influence` instead. |
 
 ## The trials
 
@@ -267,4 +269,29 @@ Steps:
 | `credits_per_call` | account-usage before minus after | == 2 |
 | `fits_track` | takes whose key_relation is same or compatible and, for a loop, bpm_agree is true | >= 1 of 2 |
 | `krish_would_use` | takes Krish says he would use | >= 1 of 2 |
+
+### T11. A song grown from takes he kept
+
+**Claim.** Suno audio-create, given one or two takes he kept as references and a description in his own words, returns two song sketches that stay in the takes' key and tempo, for a cost that is then known.
+
+**Depends on:** T10  
+**Spends:** Suno credits: one audio-create call (2 songs; the price is unknown until this trial), with the most he accepts named at approval; plus 1 download credit per song to measure it  
+**Needs:** one or two takes he kept, still in his Suno library, and their WAVs for the comparison
+
+Steps:
+
+1. trackcard produce plan with intent_kind create_song and the kept takes as target_candidate_ids
+2. Krish approves: account, the most credits he accepts, knowing the price cannot be capped in advance
+3. account-usage (free) -> run the plan's audio-create exactly as prepared -> audio-wait -> account-usage
+4. download each song (a download credit each, approved); trackcard produce import
+5. trackcard produce compare <kept take.wav> <song.wav> for each song and each take
+6. Krish says of each song whether he would keep it; trackcard produce decide
+
+| Measure | How | Passes when |
+|---|---|---|
+| `credits_per_call` | account-usage before minus after | recorded |
+| `outputs_per_call` | songs returned by the call | == 2 |
+| `holds_key_and_tempo` | songs whose key_relation is same or compatible and whose bpm_agree is true against a kept take | >= 1 of 2 |
+| `take_survives` | the best chroma_similarity of each song against the kept takes | recorded |
+| `krish_would_keep` | songs Krish says he would keep working on | >= 1 of 2 |
 

@@ -229,6 +229,34 @@ TRIALS.append({
     ],
 })
 
+TRIALS.append({
+    "id": "T11",
+    "title": "A song grown from takes he kept",
+    "claim": "Suno audio-create, given one or two takes he kept as references and a description in his own words, "
+             "returns two song sketches that stay in the takes' key and tempo, for a cost that is then known.",
+    "depends_on": ["T10"],
+    "needs": "one or two takes he kept, still in his Suno library, and their WAVs for the comparison",
+    "spend": "Suno credits: one audio-create call (2 songs; the price is unknown until this trial), with the most he "
+             "accepts named at approval; plus 1 download credit per song to measure it",
+    "steps": [
+        "trackcard produce plan with intent_kind create_song and the kept takes as target_candidate_ids",
+        "Krish approves: account, the most credits he accepts, knowing the price cannot be capped in advance",
+        "account-usage (free) -> run the plan's audio-create exactly as prepared -> audio-wait -> account-usage",
+        "download each song (a download credit each, approved); trackcard produce import",
+        "trackcard produce compare <kept take.wav> <song.wav> for each song and each take",
+        "Krish says of each song whether he would keep it; trackcard produce decide",
+    ],
+    "measures": [
+        {"name": "credits_per_call", "how": "account-usage before minus after", "pass": "recorded"},
+        {"name": "outputs_per_call", "how": "songs returned by the call", "pass": "== 2"},
+        {"name": "holds_key_and_tempo", "how": "songs whose key_relation is same or compatible and whose bpm_agree "
+         "is true against a kept take", "pass": ">= 1 of 2"},
+        {"name": "take_survives", "how": "the best chroma_similarity of each song against the kept takes",
+         "pass": "recorded"},
+        {"name": "krish_would_keep", "how": "songs Krish says he would keep working on", "pass": ">= 1 of 2"},
+    ],
+})
+
 BY_ID = {t["id"]: t for t in TRIALS}
 
 

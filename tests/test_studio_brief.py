@@ -110,6 +110,27 @@ def test_requests_a_provider_would_refuse_are_refused_first(repo, kind, t, instr
     assert e.value.code == code
 
 
+def test_a_song_can_be_grown_from_takes_he_kept(repo):
+    kept = ["cand-" + "a" * 16, "cand-" + "b" * 16]
+    base = {"actor": "krish", "intent_kind": "create_song", "instrumental": True, "target_candidate_ids": kept}
+    p = planner.prepare({**base, "treatments": [{"label": "A", "title": "First Light", "duration": 120, "weirdness": 0.3,
+                                                 "description": "open on the heavier loop, lift into the brighter one"}]},
+                        snap(repo, project=None))
+    op = p["operations"][0]
+    assert op["tool"] == "audio-create" and op["args"]["reference_audio_ids"] == [
+        {"$ref": f"candidate:{c}.provider_handle"} for c in kept]  # the handle stays private; the plan holds a pointer
+    assert op["args"]["description"].startswith("open on") and op["args"]["controls"] == {"weirdness": 0.3}
+    assert "style" not in op["args"] and op["blockers"] == ["cost_unknown"] and op["unresolved"] == []
+    assert op["preservation_class"] == "reinterpretation_allowed" and not policy.verdict(p)["dispatchable"]
+    for bad in ({"style": "house"}, {"description": "x", "variety": 2}, {"description": "x", "style_influence": 0.5},
+                {"description": "x", "lyrics": "la"}):
+        with pytest.raises(ProducerError) as e:
+            planner.prepare({**base, "instrumental": False, "treatments": [bad]}, snap(repo, project=None))
+        assert e.value.code == "request_conflict", bad
+    blank = planner.prepare({**base, "treatments": [{"label": "A"}]}, snap(repo, project=None))
+    assert blank["operations"][0]["unresolved"] == ["description"]
+
+
 def test_a_sung_song_without_lyrics_is_unresolved_not_guessed(repo):
     p = planner.prepare({"actor": "krish", "intent_kind": "create_song", "treatments": [{"style": "house"}]},
                         snap(repo, project=None))

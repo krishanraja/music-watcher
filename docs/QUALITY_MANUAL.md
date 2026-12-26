@@ -4,7 +4,7 @@
 
 **What 11 out of 10 means.** Twenty real bounces are frozen on the worker, and the maker writes down tempo, key and main drop before seeing the card. The card gets tempo right on 19, the key right on 16 with its first answer, and the main drop within one bar on 18. Then the maker goes through the gaps it lists and says "yes, missing" to at least 7 in 10. All of these numbers are proposals; Krish has set none of them.
 
-**Where it stands, 24 December 2026.** Krish's own answers cover three bounces, two of them versions of one track ([ear-checks.json](../taste/ear-checks.json)). The first answer for the key was wrong both times it was checked. No brief has been published, so the [North Star](NORTH_STAR.md) (90% within a day, by 22 February 2027) has no reading. One of eleven trials for Suno and Splice has run, and it made no sound.
+**Where it stands, 26 December 2026.** Krish's own answers cover three bounces, two of them versions of one track ([ear-checks.json](../taste/ear-checks.json)). The first answer for the key was wrong both times it was checked. No brief has been published, so the [North Star](NORTH_STAR.md) (90% within a day, by 22 February 2027) has no reading. Two of twelve trials for Suno and Splice have passed: the producer has made two loops, four takes in all, and the maker would use three of them.
 
 ## How to use this
 
@@ -85,7 +85,7 @@ Every test named under "Blocks the merge" runs on each pull request in `.github/
 
 ## The loop
 
-For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): eleven trials with steps, costs and pass marks. For the cards and the taste records, use the same shape:
+For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): twelve trials with steps, costs and pass marks. For the cards and the taste records, use the same shape:
 
 1. Write down the answer first: the maker's tempo, key and times, or his verdict on each gap.
 2. Measure without changing anything. That number is the baseline.
