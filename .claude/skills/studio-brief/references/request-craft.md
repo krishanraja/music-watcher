@@ -55,6 +55,30 @@ Controls and `negative_style` need the advanced-controls grant on his plan. It w
     "variety": 3, "weirdness": 0.6, "style_influence": 0.5}]}
 ```
 
+## A song grown from takes he kept: Suno `audio-create` with references, intent `create_song`
+
+Use this when he wants a track built from one or two takes he already kept (trial T11). The takes must still be in
+his Suno library, and their private candidate records must hold the provider's handle (`trackcard produce import
+--provider-handle`), which never leaves the private state folder.
+
+- **Simple mode only:** a `description`, and no `style`, `negative_style`, `lyrics`, `variety` or `style_influence`.
+  The planner refuses those with references (`request_conflict`).
+- **The description** says what to do with the takes, in his own words where he gave them: which one opens, which one
+  lifts, the tempo and key to hold, and what the rest of the arrangement should be. Name a take by its title only if
+  the titles differ; otherwise tell them apart by how they sound ("the heavier loop", "the brighter loop"). Never an
+  id or a link.
+- `instrumental`, `title`, `duration` and `weirdness` are allowed.
+- **Cost:** unknown until T11 has a receipt. One call makes 2 songs. Say plainly that the price cannot be capped in
+  advance, and ask him for the most he accepts.
+
+```json intent
+{"actor": "krish", "intent_kind": "create_song", "instrumental": true,
+ "words": "<his words, whole>",
+ "target_candidate_ids": ["cand-0000000000000000", "cand-1111111111111111"],
+ "brief": {"kind": "song", "what": "...", "purpose": "new_idea", "outcome": "...", "inspiration": ["..."]},
+ "treatments": [{"label": "A", "title": "...", "duration": 120, "description": "..."}]}
+```
+
 ## A loop, one-shot or effect: Suno `sounds-create`, intent `create_sound`
 
 **The description** (at most 500 characters), in three parts:

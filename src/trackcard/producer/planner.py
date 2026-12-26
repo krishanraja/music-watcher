@@ -300,7 +300,7 @@ def _route(intent: dict, snap: dict) -> tuple[list[dict], list[dict], str]:
                 raise ProducerError("request_conflict")
     if kind == "create_song":
         for i, tr in enumerate(t):
-            ops.append(_song_op(1 + i, tr, intent["instrumental"]))
+            ops.append(_song_op(1 + i, tr, intent["instrumental"], intent["target_candidate_ids"]))
         return ops, alts, "validated_playable_candidates"
 
     if kind == "create_sound":
@@ -321,9 +321,14 @@ def _route(intent: dict, snap: dict) -> tuple[list[dict], list[dict], str]:
     raise ProducerError("intent_kind_unknown")
 
 
-def _song_op(n: int, tr: dict, instrumental: bool) -> dict:
+def _song_op(n: int, tr: dict, instrumental: bool, grown_from: list[str] | None = None) -> dict:
     """Suno audio-create. Custom mode (style, lyrics or instrumental) or simple mode (description alone); mixing them
-    is refused here, as Suno would refuse it with a 400."""
+    is refused here, as Suno would refuse it with a 400.
+
+    `grown_from` names candidates already in the person's Suno library (takes they kept). The song is then made from
+    them: simple mode only, so a description and no style, lyrics or the sliders that act on style tags."""
+    if grown_from:
+        return _grown_song_op(n, tr, instrumental, grown_from)
     if tr["description"] and (tr["style"] or tr["negative_style"] or (tr["lyrics"] and not instrumental)):
         raise ProducerError("request_conflict")
     if tr["negative_style"] and not tr["style"]:
@@ -348,6 +353,24 @@ def _song_op(n: int, tr: dict, instrumental: bool) -> dict:
         notes.append("a sung song in custom mode needs its lyrics; or set instrumental, or describe it in words")
     return _op(n, "suno", "audio-create", f"direction {tr['label']}: a new song sketch from the brief", args,
                unresolved=unresolved, notes=notes)
+
+
+def _grown_song_op(n: int, tr: dict, instrumental: bool, grown_from: list[str]) -> dict:
+    if tr["style"] or tr["negative_style"] or tr["lyrics"] or tr["style_influence"] is not None or tr["variety"] is not None:
+        raise ProducerError("request_conflict")
+    args: dict = {"reference_audio_ids": [_ref(f"candidate:{c}.provider_handle") for c in grown_from],
+                  "instrumental": instrumental}
+    for k in ("description", "title", "duration"):
+        if tr[k] is not None:
+            args[k] = tr[k]
+    if tr["weirdness"] is not None:
+        args["controls"] = {"weirdness": tr["weirdness"]}
+    notes = ["2 songs per call; per-song credit cost unknown until a receipt",
+             "made from the referenced takes; Suno does not promise their audio is kept exactly",
+             "the description may name a referenced song by its title only, never by an id or a link"]
+    return _op(n, "suno", "audio-create", f"direction {tr['label']}: a song grown from takes already kept", args,
+               unresolved=[] if tr["description"] else ["description"], preservation="reinterpretation_allowed",
+               notes=notes)
 
 
 def _sound_op(n: int, tr: dict, snap: dict) -> dict:
