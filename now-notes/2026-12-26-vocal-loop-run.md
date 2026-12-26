@@ -1,0 +1,3 @@
+Status: Trial T10 passed a second time, this time for one of Krish's tracks: a chopped vocal loop for Closure, asked at 125 BPM in D minor, for 2 Suno credits and one download credit for each take. He would use take B, the one that came back in D minor at 125 BPM with a voice in it. The other take came back in G minor, and Suno's own tagger hears no voice in it. The takes were checked against Closure's tempo and key from his ear check, not against Closure's audio.
+Next: in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
+North Star check (2026-12-26): holds.
