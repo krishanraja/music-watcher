@@ -62,7 +62,7 @@ recorded as `model_authored_approval`.
 | `audio-upload-complete` | account_write | none documented |  |  |  |
 | `midi-upload-create` | upload_private_audio | unknown |  |  |  |
 | `midi-upload-complete` | account_write | unknown |  |  |  |
-| `audio-create` | spend | unknown (2 outputs a call) | required |  | 2 songs per call; reference_audio_ids edits by description only (no time-range parameter); midi_upload_id needs model v6-wild |
+| `audio-create` | spend | unknown (2 outputs a call) | required |  | 2 songs per call; reference_audio_ids edits by description only (no time-range parameter); midi_upload_id needs model v6-wild; one receipt, 2026-12-26: a call in simple mode with two references made 2 songs of about 100 s on v6.1 for 10 credits. One receipt is not a price list, so the cost stays unknown |
 | `audio-covers-create` | spend | unknown (2 outputs a call) | required | controls.advanced (for controls.audio_influence) | controls.audio_influence 0-1: how close the cover stays to the source |
 | `audio-extensions-create` | spend | unknown | required |  |  |
 | `audio-full-song` | account_write | none documented | required |  | joining a chain is free |

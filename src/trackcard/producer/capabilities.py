@@ -39,7 +39,9 @@ _SUNO = {
     "audio-create": {"side_effect": "spend", "cost": {"kind": "unknown", "per_call_outputs": 2},
                      "idempotency_key": True, "required": ["idempotency_key"],
                      "notes": "2 songs per call; reference_audio_ids edits by description only (no time-range "
-                              "parameter); midi_upload_id needs model v6-wild"},
+                              "parameter); midi_upload_id needs model v6-wild; one receipt, 2026-12-26: a call in "
+                              "simple mode with two references made 2 songs of about 100 s on v6.1 for 10 credits. "
+                              "One receipt is not a price list, so the cost stays unknown"},
     "audio-covers-create": {"side_effect": "spend", "cost": {"kind": "unknown", "per_call_outputs": 2},
                             "idempotency_key": True, "required": ["id", "idempotency_key"],
                             "feature": "controls.advanced (for controls.audio_influence)",
