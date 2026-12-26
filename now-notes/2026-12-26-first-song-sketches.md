@@ -1,0 +1,4 @@
+Status: The producer made its first songs. Trial T11 ran once on Krish's yes: one track asked for from both bass loops he kept came back as two sketches, 109 and 98 seconds long, both in the loops' key and tempo (G minor, 120 and 121 BPM), for 10 Suno credits and one download credit each. That is the first receipt for what a song costs. The loops survive strongly in both sketches by the chroma measure. The run is recorded as inconclusive until Krish says whether he would keep either sketch.
+Changed: A song's price was unknown and blocked every song plan; one receipt now exists (10 credits for a call that made two sketches from references), though one receipt is not a price list.
+Next: in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
+North Star check (2026-12-26): holds.
