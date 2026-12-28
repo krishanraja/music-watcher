@@ -115,6 +115,7 @@ For Suno and Splice, follow [the battle test](producer/BATTLE_TEST.md): twelve t
 |---|---|---|
 | 6 November | Tempo read 124.4 for a track at 125 | `tests/test_core.py`: within 0.05 BPM on a steady grid |
 | 6 November | The wrong drop marked as main | `tests/test_events.py` and `tests/test_whole_card.py` |
+| 7 and 11 December | A closeout note was refused only for having a title | `tests/test_closeout_fold.py`: a title and a reason after "holds." are both accepted |
 | 11 to 21 December | A closeout note the fold could not place stopped every fold on main | `.github/workflows/closeout-check.yml` |
 | 22 December | Each engine run overwrote when a brief first appeared | `tests/test_engine_run.py`: the first time is kept |
 | 24 December | A pull request that changed only `docs/producer/` or `.claude/skills/` skipped the tests that read them | `.github/workflows/checks.yml` has no path filter |
