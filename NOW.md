@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/music-watcher
 product: music-watcher (trackcard and Krish's Music Brain)
-as_of: 2026-12-26
+as_of: 2026-12-28
 head: 47a5d5d
 lifecycle: building
 production_url: none (runs on the worker server and on Krish's own machines)
@@ -18,10 +18,11 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 `trackcard` reads a WAV bounce locally and writes a plain-text card: tempo, key, a bar-numbered section map, which stems play in each section, the frequency balance, loudness, and a Splice brief of sounds that would fill measured gaps. `taste/` holds the Music Brain: what Krish likes, with its evidence. See `README.md`.
 
-## Where it is right now (as of 2026-12-26)
+## Where it is right now (as of 2026-12-28)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":null,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured: the production engine has published no STATUS.md and no brief, so there is nothing to time"} --> **North Star number: U4, not measured.** Share of new bounces that get a production brief within a day of the drop: not measured, on the way to 90% by 22 February 2027, nine weeks away. The engine's first published run is what makes the first reading possible.
 
+- The job that files session notes into this page now accepts a note with a title, and one that gives a reason after "holds." on its North Star line. On 7 and 11 December a note was refused only for its title, and the job then failed on every push to main until a later change put that right. The check that this job runs on each note is a byte for byte copy of `scripts/closeout/check.mjs` in ai-harness, the repository that holds the rules these projects share, as repaired on 28 December. A new test runs the job's own filing step on such notes. Nothing about how tracks are read, the records of taste or the engine changed. On the North Star: This repairs how notes are filed, and the number still has no reading. (2026-12-28)
 - The producer made its first songs. Trial T11 ran once on Krish's yes: one track asked for from both bass loops he kept came back as two sketches, 109 and 98 seconds long, both in the loops' key and tempo (G minor, 120 and 121 BPM), for 10 Suno credits and one download credit each. That is the first receipt for what a song costs. The loops survive strongly in both sketches by the chroma measure. The run is recorded as inconclusive until Krish says whether he would keep either sketch. (2026-12-26)
 - The producer can now plan a song grown from takes Krish already kept: a `create_song` request with the kept takes as references goes to Suno's audio-create in its simple mode, with the takes' Suno handles kept in private state and the style fields that mode refuses stopped before any call. Trial T11 measures it (twelve trials now). The first such plan is prepared and unspent: one instrumental track at 120 BPM in G minor that opens on the heavier bass loop and lifts into the uplifting one, in his own description of the two. What a song costs is still unknown, so the plan is blocked until he accepts a run whose price cannot be capped in advance. (2026-12-26)
 - Trial T10 passed a second time, this time for one of Krish's tracks: a chopped vocal loop for Closure, asked at 125 BPM in D minor, for 2 Suno credits and one download credit for each take. He would use take B, the one that came back in D minor at 125 BPM with a voice in it. The other take came back in G minor, and Suno's own tagger hears no voice in it. The takes were checked against Closure's tempo and key from his ear check, not against Closure's audio. (2026-12-26)
@@ -43,6 +44,7 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What changed recently
 
+- 2026-12-28 The job had refused two notes only for having a title, and it would also have refused a note that gives a reason, so it now runs the repaired check and a test holds it to both.
 - 2026-12-26 A song's price was unknown and blocked every song plan; one receipt now exists (10 credits for a call that made two sketches from references), though one receipt is not a price list.
 - 2026-12-26 The trial waited on the maker's ear; he gave it, so the verdict moved from inconclusive to pass.
 - 2026-12-25 The producer had planned requests since 7 December and never sent one; it has now sent one and measured what came back.
@@ -58,13 +60,13 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
+- Next (2026-12-28): in a session Krish starts on the worker, run `trackcard engine setup` and say yes to the timer. Proof: the first `engine/updates` pull request, whose `engine/STATUS.md` gives the North Star its first reading.
 - Waiting on Krish: a yes to trial T10, at most 2 Suno credits, for one loop or one-shot for a track they name. A session runs it through the `studio-brief` skill and records it with `trackcard produce record`.
 - Waiting on Krish: T2 (`docs/producer/BATTLE_TEST.md`) needs an exact yes for one upload of an owned 20 to 60 second idea and one `audio-covers-create` call. T1, a free Splice search, clears itself once the engine writes its first real brief.
 - Waiting on Calvin: accept or reject the three open proposals; the commands are in `taste/calvin/APPROVED.md`.
 - Waiting on Krish: the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. A session can then add the nightly docs steward (audit issue #30).
 - Open: how the content engine calls `trackcard` for audio treatment. Nothing calls it yet; a content-engine session proposes the call.
-- North Star check (2026-12-26): holds.
+- North Star check (2026-12-28): holds.
 
 ## Read next
 
