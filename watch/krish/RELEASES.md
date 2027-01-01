@@ -1,160 +1,132 @@
 # New music for Krish
 
-Releases since 2026-11-10 from the artists in Krish's playlist, newest first. Written by `trackcard watch releases --actor krish` on 2026-12-25; do not edit by hand.
+Releases since 2026-11-17 from the artists in Krish's playlist, newest first. Written by `trackcard watch releases --actor krish` on 2027-01-01; do not edit by hand.
 
 Source: Deezer's public catalogue, read from the release's own page. "In the playlist" counts are measured from the playlist graph. The family is Claude's read of the artist, not a measurement.
 
-- 2026-12-25 **new** · **Nora En Pure** · [In the Palm of My Hand](https://www.deezer.com/album/1154421181) (single) · 5 tracks by Nora En Pure in the playlist, sunny vocal deep
-- 2026-12-25 **new** · **Deepend** · [Close Friends (Twilight Mix)](https://www.deezer.com/album/1164511612) (single) · 2 tracks by Deepend in the playlist, sunny vocal deep
-- 2026-12-25 **new** · **Chris Malinchak** · [With Me Again](https://www.deezer.com/album/1143428571) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
-- 2026-12-25 **new** · **Tep No** · [On A High](https://www.deezer.com/album/1175552071) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
-- 2026-12-25 **new** · **Laurent Simeca** · [No Diggity](https://www.deezer.com/album/1115237752) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-25 **new** · **Laurent Simeca** · [Must Dance](https://www.deezer.com/album/1073886672) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-24 **new** · **Laurent Simeca** · [Funky Syncopation](https://www.deezer.com/album/1159174521) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-18 **new** · **Robin Schulz** · [Eines Tages (feat. Barbara Thalheim)](https://www.deezer.com/album/1161058011) (single) · 4 tracks by Robin Schulz in the playlist, sunny vocal deep
-- 2026-12-18 **new** · **Phonique** · [You, That I'm With](https://www.deezer.com/album/1139432091) (album) · 1 track by Phonique in the playlist, UK soulful club
-- 2026-12-18 **new** · **Nico & Vinz** · [Worship Song (fra P3 Live)](https://www.deezer.com/album/1164626082) (single) · 1 track by Nico & Vinz in the playlist, sunny vocal deep
-- 2026-12-18 **new** · **Boo Seeka** · [San Diego](https://www.deezer.com/album/1150594091) (single) · 1 track by Boo Seeka in the playlist, future bass and indie electronic
-- 2026-12-18 **new** · **Tube & Berger** · [Running On My Own](https://www.deezer.com/album/1159237741) (single) · 1 track by Tube & Berger in the playlist, organic and afro house
-- 2026-12-18 **new** · **Watermät** · [Overdrive](https://www.deezer.com/album/1166538072) (single) · 1 track by Watermät in the playlist, sunny vocal deep
-- 2026-12-18 **new** · **Makebo** · [No Drama Vol. 3 (Part 1)](https://www.deezer.com/album/1160767351) (single) · 1 track by Makebo in the playlist, organic and afro house
-- 2026-12-18 **new** · **deadmau5** · [Move for Me (Whethan Remix)](https://www.deezer.com/album/1169805072) (single) · 1 track by deadmau5 in the playlist, melodic progressive
-- 2026-12-18 **new** · **Stavroz** · [Lilac (DWIG's tasty twisted thank you mood)](https://www.deezer.com/album/1153574111) (single) · 1 track by Stavroz in the playlist, organic and afro house
-- 2026-12-18 **new** · **Funk Cartel** · [I Will Bass You EP](https://www.deezer.com/album/1148938031) (ep) · 1 track by Funk Cartel in the playlist, groove tech house
-- 2026-12-18 **new** · **Jerro** · [EASY TO LOVE](https://www.deezer.com/album/1162011852) (single) · 1 track by Jerro in the playlist, melodic progressive
-- 2026-12-18 **new** · **Laurent Simeca** · [Doctor Pressure](https://www.deezer.com/album/1148386231) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-18 **new** · **Boston Bun** · [Da-da-Dun / Atomic Sunset](https://www.deezer.com/album/1157149911) (single) · 1 track by Boston Bun in the playlist, UK soulful club
-- 2026-12-18 **new** · **Toman** · [Ballo Della Vita EP](https://www.deezer.com/album/1157495511) (ep) · 1 track by Toman in the playlist, groove tech house
-- 2026-12-18 **new** · **Laurent Simeca** · [American Boy](https://www.deezer.com/album/1115237442) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-16 **new** · **Gabin** · [May Day](https://www.deezer.com/album/1167442172) (single) · 1 track by Gabin in the playlist, global downtempo
-- 2026-12-15 **new** · **Dam Swindle** · [On 2 Something (Dam Swindle Remix)](https://www.deezer.com/album/1171006052) (single) · 1 track by Dam Swindle in the playlist, UK soulful club
-- 2026-12-11 **new** · **ZHU** · [INTO THE FIRE](https://www.deezer.com/album/1161747952) (single) · 3 tracks by ZHU in the playlist, UK soulful club
-- 2026-12-11 **new** · **Passenger 10** · [Elvera](https://www.deezer.com/album/1148118051) (single) · 3 tracks by Passenger 10 in the playlist, German melodic deep
-- 2026-12-11 **new** · **Hermitude** · [Club Dubs (Club Dub)](https://www.deezer.com/album/1166590092) (single) · 3 tracks by Hermitude in the playlist, future bass and indie electronic
-- 2026-12-11 **new** · **Joe Goddard** · [Me In Your Head (Joe Goddard Remix)](https://www.deezer.com/album/1157137091) (single) · 2 tracks by Joe Goddard in the playlist, UK soulful club
-- 2026-12-11 **new** · **Sascha Braemer** · [Last Sunrise](https://www.deezer.com/album/1133988491) (single) · 2 tracks by Sascha Braemer in the playlist, German melodic deep
-- 2026-12-11 **new** · **Vandelux** · [Know Some (systrom Remix)](https://www.deezer.com/album/1154393161) (single) · 2 tracks by Vandelux in the playlist, organic and afro house
-- 2026-12-11 **new** · **Jan Blomqvist** · [Her Great Escape (Alternative Version)](https://www.deezer.com/album/1154670961) (single) · 2 tracks by Jan Blomqvist in the playlist, German melodic deep
-- 2026-12-11 **new** · **Marsh** · [Different (Khen Remix)](https://www.deezer.com/album/1159169991) (single) · 2 tracks by Marsh in the playlist, melodic progressive
-- 2026-12-11 **new** · **Jai Wolf** · [starlight (with Lyrah)](https://www.deezer.com/album/1161884992) (single) · 1 track by Jai Wolf in the playlist, future bass and indie electronic
-- 2026-12-11 **new** · **Laurent Simeca** · [When the Beat Drop](https://www.deezer.com/album/1148564751) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-11 **new** · **Tep No** · [The Love On Your Face](https://www.deezer.com/album/1163560092) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
-- 2026-12-11 **new** · **Vintage Culture** · [Peach](https://www.deezer.com/album/1149115451) (single) · 1 track by Vintage Culture in the playlist, melodic progressive
-- 2026-12-11 **new** · **Niconé** · [Neighin' Around](https://www.deezer.com/album/1144371171) (single) · 1 track by Niconé in the playlist, German melodic deep
-- 2026-12-11 **new** · **Levi** · [Love on Me](https://www.deezer.com/album/1151843421) (single) · 1 track by Levi in the playlist, groove tech house
-- 2026-12-11 **new** · **Danism** · [I Would Have Waited](https://www.deezer.com/album/1142278901) (single) · 1 track by Danism in the playlist, German melodic deep
-- 2026-12-11 **new** · **Zerb** · [Do The Dance](https://www.deezer.com/album/1160140601) (single) · 1 track by Zerb in the playlist, organic and afro house
-- 2026-12-11 **new** · **Laurent Simeca** · [Crazy (Stephan M Remix)](https://www.deezer.com/album/1150645311) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-11 **new** · **Chris Malinchak** · [Consequences](https://www.deezer.com/album/1143428521) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
-- 2026-12-10 **new** · **KANT** · [Livrai-Me dos Bons](https://www.deezer.com/album/1161736222) (album) · 2 tracks by KANT in the playlist, German melodic deep
-- 2026-12-10 **new** · **Gabin** · [Everbody's Right (Blossom Commercial)](https://www.deezer.com/album/1167024232) (single) · 1 track by Gabin in the playlist, global downtempo
-- 2026-12-10 **new** · **Luciano** · [BLACK (Remix)](https://www.deezer.com/album/1162050132) (single) · 1 track by Luciano in the playlist, German melodic deep
-- 2026-12-09 **new** · **Makebo** · [Your Voice](https://www.deezer.com/album/1144616661) (single) · 1 track by Makebo in the playlist, organic and afro house
-- 2026-12-04 **new** · **Nora En Pure** · [Eruption](https://www.deezer.com/album/1143353041) (single) · 5 tracks by Nora En Pure in the playlist, sunny vocal deep
-- 2026-12-04 **new** · **GoldFish** · [The 33rd Parallel South](https://www.deezer.com/album/1134731761) (album) · 2 tracks by GoldFish in the playlist, global downtempo
-- 2026-12-04 **new** · **Deepend** · [Hold Back The River](https://www.deezer.com/album/1149034771) (single) · 2 tracks by Deepend in the playlist, sunny vocal deep
-- 2026-12-04 **new** · **Hugo Samba** · [Yurtopia](https://www.deezer.com/album/1122663452) (single) · 1 track by Hugo Samba in the playlist, organic and afro house
-- 2026-12-04 **new** · **Monolink** · [When I'm With You I Fade Away](https://www.deezer.com/album/1139494961) (single) · 1 track by Monolink in the playlist, sunny vocal deep
-- 2026-12-04 **new** · **oskar med k** · [We Shouldn’t Party](https://www.deezer.com/album/1155705551) (ep) · 1 track by oskar med k in the playlist, groove tech house
-- 2026-12-04 **new** · **Laurent Simeca** · [This Generation](https://www.deezer.com/album/1073886962) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-04 **new** · **Tep No** · [Show Me How It Feels With You](https://www.deezer.com/album/1158300821) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
-- 2026-12-04 **new** · **Deep Chills** · [Say What You Want](https://www.deezer.com/album/1144492871) (single) · 1 track by Deep Chills in the playlist, sunny vocal deep
-- 2026-12-04 **new** · **TEED** · [Rekt (pt II)](https://www.deezer.com/album/1138928291) (single) · 1 track by TEED in the playlist, UK soulful club
-- 2026-12-04 **new** · **Laurent Simeca** · [On My Mind (Forever Mix)](https://www.deezer.com/album/1148386191) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-04 **new** · **Laurent Simeca** · [Latch](https://www.deezer.com/album/1142215671) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-04 **new** · **Laurent Simeca** · [Kick Off Your Shoes](https://www.deezer.com/album/1070132652) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-04 **new** · **Laurent Simeca** · [Hit Me Slow](https://www.deezer.com/album/1059541412) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-12-04 **new** · **Eli & Fur** · [Half Light](https://www.deezer.com/album/1151832051) (single) · 1 track by Eli & Fur in the playlist, melodic progressive
-- 2026-12-04 **new** · **Morcheeba** · [Call For Love (Mophono Remix)](https://www.deezer.com/album/1159788011) (single) · 1 track by Morcheeba in the playlist, global downtempo
-- 2026-12-03 **new** · **Oliver Heldens** · [Lost In Music](https://www.deezer.com/album/1155612361) (single) · 1 track by Oliver Heldens in the playlist, UK soulful club
-- 2026-12-03 **new** · **Hugo Samba** · [Diaspora (Musique De Fëte, Vol. 6)](https://www.deezer.com/album/1136695311) (single) · 1 track by Hugo Samba in the playlist, organic and afro house
-- 2026-12-03 **new** · **Luciano** · [Arrive](https://www.deezer.com/album/1160276101) (single) · 1 track by Luciano in the playlist, German melodic deep
-- 2026-12-02 **new** · **Camel Power Club** · [The Passion](https://www.deezer.com/album/1137590071) (single) · 1 track by Camel Power Club in the playlist, future bass and indie electronic
-- 2026-12-02 **new** · **MEUTE** · [Simplon](https://www.deezer.com/album/1143360781) (single) · 1 track by MEUTE in the playlist, German melodic deep
-- 2026-11-30 **new** · **Maverick Sabre** · [Guess That I'm Leaving](https://www.deezer.com/album/1150034981) (single) · 2 tracks by Maverick Sabre in the playlist, German melodic deep
-- 2026-11-27 **new** · **PAWSA** · [WORLDWIDE](https://www.deezer.com/album/1139678771) (single) · 2 tracks by PAWSA in the playlist, groove tech house
-- 2026-11-27 **new** · **Massane** · [Ready to Lose You](https://www.deezer.com/album/1132955731) (single) · 2 tracks by Massane in the playlist, melodic progressive
-- 2026-11-27 **new** · **Talemates** · [Jasione / All Around](https://www.deezer.com/album/1132542921) (single) · 2 tracks by Talemates in the playlist, melodic progressive
-- 2026-11-27 **new** · **Nico & Vinz** · [Worship Song](https://www.deezer.com/album/1142846571) (single) · 1 track by Nico & Vinz in the playlist, sunny vocal deep
-- 2026-11-27 **new** · **Galantis** · [The Devil's Tax Return: Volume 1](https://www.deezer.com/album/1153505141) (ep) · 1 track by Galantis in the playlist, future bass and indie electronic
-- 2026-11-27 **new** · **Tep No** · [Strong](https://www.deezer.com/album/1152453171) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
-- 2026-11-27 **new** · **Imael Angel** · [Slow Motion](https://www.deezer.com/album/1153635811) (single) · 1 track by Imael Angel in the playlist, groove tech house
-- 2026-11-27 **new** · **Laurent Simeca** · [Satisfied](https://www.deezer.com/album/1136944421) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-27 **new** · **Oliver Koletzki** · [Roots + Wings](https://www.deezer.com/album/1138765431) (single) · 1 track by Oliver Koletzki in the playlist, German melodic deep
-- 2026-11-27 **new** · **Booka Shade** · [Movements (20th Anniversary Super Deluxe Edition)](https://www.deezer.com/album/1132611441) (album) · 1 track by Booka Shade in the playlist, German melodic deep
-- 2026-11-27 **new** · **Stavroz** · [Lilac (Isolée Remix)](https://www.deezer.com/album/1153574831) (single) · 1 track by Stavroz in the playlist, organic and afro house
-- 2026-11-27 **new** · **The Rolling Stones** · [Foreign Tongues, Loose Lips](https://www.deezer.com/album/1151227051) (album) · 1 track by The Rolling Stones in the playlist
-- 2026-11-27 **new** · **Laurent Simeca** · [Everybody Get Up](https://www.deezer.com/album/1000449251) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-27 **new** · **Cameo Blush** · [Drip](https://www.deezer.com/album/1132463491) (single) · 1 track by Cameo Blush in the playlist, melodic progressive
-- 2026-11-27 **new** · **Chris Malinchak** · [Do You Like It](https://www.deezer.com/album/1143428251) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
-- 2026-11-27 **new** · **Dusky** · [Bindweed (Limonata Mix)](https://www.deezer.com/album/1139847421) (ep) · 1 track by Dusky in the playlist, melodic progressive
-- 2026-11-27 **new** · **The Temper Trap** · [Air](https://www.deezer.com/album/1142530231) (single) · 1 track by The Temper Trap in the playlist, melodic progressive
-- 2026-11-27 **new** · **Barry Can't Swim** · [5432! (feat. Erick the Architect)](https://www.deezer.com/album/1140690911) (single) · 1 track by Barry Can't Swim in the playlist, UK soulful club
-- 2026-11-26 **new** · **Amonita** · [Desire](https://www.deezer.com/album/1137657441) (single) · 2 tracks by Amonita in the playlist, melodic progressive
-- 2026-11-23 **new** · **Kyodai** · [BASTA](https://www.deezer.com/album/1153220121) (single) · 1 track by Kyodai in the playlist, UK soulful club
-- 2026-11-22 **new** · **Toman** · [Pohřbi To](https://www.deezer.com/album/1139519561) (single) · 1 track by Toman in the playlist, groove tech house
-- 2026-11-20 **new** · **RÜFÜS DU SOL** · [Innerbloom XI](https://www.deezer.com/album/1135229601) (single) · 6 tracks by RÜFÜS DU SOL in the playlist, UK soulful club
-- 2026-11-20 **new** · **anamē** · [Wouldn't Let Me](https://www.deezer.com/album/1129234651) (single) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **anamē** · [True](https://www.deezer.com/album/1129234641) (single) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **anamē** · [Out At Sea](https://www.deezer.com/album/1129234751) (single) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **anamē** · [On My Way](https://www.deezer.com/album/1126473801) (album) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **anamē** · [I Just Want To](https://www.deezer.com/album/1129234681) (single) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **anamē** · [Daydreaming](https://www.deezer.com/album/1129234891) (single) · 3 tracks by anamē in the playlist, melodic progressive
-- 2026-11-20 **new** · **Duke Dumont** · [Back 2 Basics (feat. EV)](https://www.deezer.com/album/1134795901) (single) · 3 tracks by Duke Dumont in the playlist, UK soulful club
-- 2026-11-20 **new** · **Laurent Simeca** · [Zumbae](https://www.deezer.com/album/1000449361) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-20 **new** · **Phonique** · [You, That I'm With (Lovebirds Remixes)](https://www.deezer.com/album/1139381791) (single) · 1 track by Phonique in the playlist, UK soulful club
-- 2026-11-20 **new** · **Laurent Simeca** · [What a Feeling (Poolside Mix)](https://www.deezer.com/album/1122984032) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-20 **new** · **Laurent Simeca** · [True Devotion](https://www.deezer.com/album/1136944401) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-20 **new** · **Matt Simons** · [Santa Get Off My Back!](https://www.deezer.com/album/1137007221) (single) · 1 track by Matt Simons in the playlist, sunny vocal deep
-- 2026-11-20 **new** · **Faul & Wad** · [Riding High](https://www.deezer.com/album/1123332462) (single) · 1 track by Faul & Wad in the playlist, UK soulful club
-- 2026-11-20 **new** · **Tensnake** · [Need Your Lovin (Mike Mago Remix)](https://www.deezer.com/album/1125407642) (single) · 1 track by Tensnake in the playlist, UK soulful club
-- 2026-11-20 **new** · **Booka Shade** · [In White Rooms (Hugo Cantarra x sone. Remix)](https://www.deezer.com/album/1125915022) (single) · 1 track by Booka Shade in the playlist, German melodic deep
-- 2026-11-20 **new** · **Laurent Simeca** · [Funky Situation](https://www.deezer.com/album/1062140722) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-20 **new** · **Boston Bun** · [Da-da-Dun](https://www.deezer.com/album/1127027631) (single) · 1 track by Boston Bun in the playlist, UK soulful club
-- 2026-11-20 **new** · **Dam Swindle** · [DJ-Kicks: Dam Swindle](https://www.deezer.com/album/1080235332) (album) · 1 track by Dam Swindle in the playlist, UK soulful club
-- 2026-11-20 **new** · **Levasseur** · [Before the Storm](https://www.deezer.com/album/1132688221) (single) · 1 track by Levasseur in the playlist, melodic progressive
-- 2026-11-19 **new** · **Lane 8** · [No Captain (Jeremy Olander & OLING Remix)](https://www.deezer.com/album/1134200691) (ep) · 2 tracks by Lane 8 in the playlist, melodic progressive
-- 2026-11-19 **new** · **Hayden James** · [In My Dreams](https://www.deezer.com/album/1128077581) (single) · 2 tracks by Hayden James in the playlist, future bass and indie electronic
-- 2026-11-19 **new** · **Makebo** · [Moonlight / Philosophy](https://www.deezer.com/album/1121281382) (album) · 1 track by Makebo in the playlist, organic and afro house
-- 2026-11-19 **new** · **YOTTO** · [Anjuna Archive: YOTTO](https://www.deezer.com/album/1144161521) (album) · 1 track by YOTTO in the playlist, melodic progressive
-- 2026-11-18 **new** · **John Summit** · [DON'T BELIEVE IT (Remixes)](https://www.deezer.com/album/1145628421) (single) · 1 track by John Summit in the playlist, melodic progressive
-- 2026-11-18 **new** · **Mild Minds** · [BACK 2 U](https://www.deezer.com/album/1144988061) (ep) · 1 track by Mild Minds in the playlist, future bass and indie electronic
-- 2026-11-18 **new** · **Bow Anderson** · [Actions](https://www.deezer.com/album/1135694271) (single) · 1 track by Bow Anderson in the playlist, melodic progressive
-- 2026-11-16 **new** · **Maverick Sabre** · [Slip Away](https://www.deezer.com/album/1133925561) (single) · 2 tracks by Maverick Sabre in the playlist, German melodic deep
-- 2026-11-16 **new** · **49th & Main** · [All About You](https://www.deezer.com/album/1134613231) (ep) · 1 track by 49th & Main in the playlist, future bass and indie electronic
-- 2026-11-13 **new** · **Joachim Pastor** · [L'ombre de moi-même](https://www.deezer.com/album/1130672131) (single) · 4 tracks by Joachim Pastor in the playlist, German melodic deep
-- 2026-11-13 **new** · **Hermitude** · [Seconds (Club Dub)](https://www.deezer.com/album/1137169561) (single) · 3 tracks by Hermitude in the playlist, future bass and indie electronic
-- 2026-11-13 **new** · **ZHU** · [PARTY GOIN'](https://www.deezer.com/album/1128903931) (single) · 3 tracks by ZHU in the playlist, UK soulful club
-- 2026-11-13 **new** · **KANT** · [Tal Capricho](https://www.deezer.com/album/1127608641) (single) · 2 tracks by KANT in the playlist, German melodic deep
-- 2026-11-13 **new** · **GoldFish, Watermät** · [Sand](https://www.deezer.com/album/1128900621) (single) · 2 tracks by GoldFish in the playlist, global downtempo; 1 track by Watermät in the playlist, sunny vocal deep
-- 2026-11-13 **new** · **Gorgon City** · [Aether](https://www.deezer.com/album/1134228691) (album) · 2 tracks by Gorgon City in the playlist, UK soulful club
-- 2026-11-13 **new** · **Tep No** · [Without You](https://www.deezer.com/album/1142159191) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
-- 2026-11-13 **new** · **Laurent Simeca** · [We Are Family](https://www.deezer.com/album/1132911891) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-13 **new** · **Lost Frequencies** · [Wait All Night](https://www.deezer.com/album/1123169922) (single) · 1 track by Lost Frequencies in the playlist, sunny vocal deep
-- 2026-11-13 **new** · **Luciano** · [Special Kind Of Love](https://www.deezer.com/album/1120926482) (single) · 1 track by Luciano in the playlist, German melodic deep
-- 2026-11-13 **new** · **Lipless** · [Some Kind Of Feeling](https://www.deezer.com/album/1121727992) (single) · 1 track by Lipless in the playlist, German melodic deep
-- 2026-11-13 **new** · **Lavern** · [Smoke & Lazers](https://www.deezer.com/album/1133316211) (single) · 1 track by Lavern in the playlist, melodic progressive
-- 2026-11-13 **new** · **Funk Cartel** · [Shout It Out](https://www.deezer.com/album/1136819851) (single) · 1 track by Funk Cartel in the playlist, groove tech house
-- 2026-11-13 **new** · **Ram Dass** · [Rainbow Body](https://www.deezer.com/album/1104890642) (album) · 1 track by Ram Dass in the playlist, global downtempo
-- 2026-11-13 **new** · **Lavern** · [Moments We Hold](https://www.deezer.com/album/1133316151) (ep) · 1 track by Lavern in the playlist, melodic progressive
-- 2026-11-13 **new** · **Hugo Samba** · [Luz (Hugo Samba Remix)](https://www.deezer.com/album/1128291931) (single) · 1 track by Hugo Samba in the playlist, organic and afro house
-- 2026-11-13 **new** · **Asaf Avidan & the Mojos** · [Lost Ballads Part I](https://www.deezer.com/album/1100692412) (ep) · 1 track by Asaf Avidan & the Mojos in the playlist, sunny vocal deep
-- 2026-11-13 **new** · **ATFC** · [Lick Ya (Modegroove Remix 2026)](https://www.deezer.com/album/1123494092) (single) · 1 track by ATFC in the playlist, UK soulful club
-- 2026-11-13 **new** · **andhim** · [Landing Soft (Antdot & Maz Remix)](https://www.deezer.com/album/1126173832) (single) · 1 track by andhim in the playlist, German melodic deep
-- 2026-11-13 **new** · **Laurent Simeca** · [It's My Life (Poolside Mix)](https://www.deezer.com/album/1143086311) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-13 **new** · **Booka Shade** · [In White Rooms (Mha Iri Remix)](https://www.deezer.com/album/1122172682) (single) · 1 track by Booka Shade in the playlist, German melodic deep
-- 2026-11-13 **new** · **West.K** · [I Can't Stop (Cristian Poow Remix)](https://www.deezer.com/album/1124180512) (single) · 1 track by West.K in the playlist, sunny vocal deep
-- 2026-11-13 **new** · **Toman** · [Eyes Wide Open EP](https://www.deezer.com/album/1125312532) (ep) · 1 track by Toman in the playlist, groove tech house
-- 2026-11-13 **new** · **Laurent Simeca** · [Down Again](https://www.deezer.com/album/1000449171) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-13 **new** · **John Summit** · [BbY WOW (John Summit Remix)](https://www.deezer.com/album/1140766181) (single) · 1 track by John Summit in the playlist, melodic progressive
-- 2026-11-13 **new** · **Laurent Simeca** · [Around the World (Solaw Remix)](https://www.deezer.com/album/1061523582) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
-- 2026-11-12 **new** · **SAFIA** · [Sesi En Sona Aç (Bad Times Türkçe versiyon)](https://www.deezer.com/album/1145492931) (single) · 3 tracks by SAFIA in the playlist, future bass and indie electronic
-- 2026-11-12 **new** · **Gorgon City** · [Powerless (feat. Maximillian)](https://www.deezer.com/album/1148952251) (single) · 2 tracks by Gorgon City in the playlist, UK soulful club
-- 2026-11-12 **new** · **nimino** · [I Should Say It More](https://www.deezer.com/album/1142418441) (ep) · 2 tracks by nimino in the playlist, organic and afro house
-- 2026-11-12 **new** · **nimino** · [Corner](https://www.deezer.com/album/1145061781) (ep) · 2 tracks by nimino in the playlist, organic and afro house
-- 2026-11-12 **new** · **Ram Dass** · [Rainbow Body](https://www.deezer.com/album/1109917592) (single) · 1 track by Ram Dass in the playlist, global downtempo
-- 2026-11-12 **new** · **Bonobo** · [Memory Signal / Vakata](https://www.deezer.com/album/1144065081) (single) · 1 track by Bonobo in the playlist, global downtempo
-- 2026-11-12 **new** · **Luciano** · [BLACK](https://www.deezer.com/album/1142479741) (single) · 1 track by Luciano in the playlist, German melodic deep
+- 2027-01-01 **new** · **Tep No** · [Waiting For The Sunshine](https://www.deezer.com/album/1179195351) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-12-31 **new** · **Imael Angel** · [RUNNING OUT OF TIME](https://www.deezer.com/album/1174298982) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-12-31 **new** · **Imael Angel** · [No Way Back](https://www.deezer.com/album/1177071981) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-12-31 **new** · **Imael Angel** · [LOST INSIDE MY HEAD](https://www.deezer.com/album/1174297112) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-12-31 **new** · **Imael Angel** · [Dancing with Ghosts](https://www.deezer.com/album/1177066281) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-12-31 **new** · **Imael Angel** · [BEAUTIFUL DISASTER](https://www.deezer.com/album/1174298922) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-12-29 **new** · **Joe Goddard** · [Random Violence (Joe Goddard Remix)](https://www.deezer.com/album/1172037322) (single) · 2 tracks by Joe Goddard in the playlist, UK soulful club
+- 2026-12-25 · **Nora En Pure** · [In the Palm of My Hand](https://www.deezer.com/album/1154421181) (single) · 5 tracks by Nora En Pure in the playlist, sunny vocal deep
+- 2026-12-25 · **Deepend** · [Close Friends (Twilight Mix)](https://www.deezer.com/album/1164511612) (single) · 2 tracks by Deepend in the playlist, sunny vocal deep
+- 2026-12-25 · **Chris Malinchak** · [With Me Again](https://www.deezer.com/album/1143428571) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
+- 2026-12-25 · **Tep No** · [On A High](https://www.deezer.com/album/1175552071) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-12-25 · **Laurent Simeca** · [No Diggity](https://www.deezer.com/album/1115237752) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-25 · **Laurent Simeca** · [Must Dance](https://www.deezer.com/album/1073886672) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-24 · **Laurent Simeca** · [Funky Syncopation](https://www.deezer.com/album/1159174521) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-18 · **Robin Schulz** · [Eines Tages (feat. Barbara Thalheim)](https://www.deezer.com/album/1161058011) (single) · 4 tracks by Robin Schulz in the playlist, sunny vocal deep
+- 2026-12-18 · **Phonique** · [You, That I'm With](https://www.deezer.com/album/1139432091) (album) · 1 track by Phonique in the playlist, UK soulful club
+- 2026-12-18 · **Nico & Vinz** · [Worship Song (fra P3 Live)](https://www.deezer.com/album/1164626082) (single) · 1 track by Nico & Vinz in the playlist, sunny vocal deep
+- 2026-12-18 · **Boo Seeka** · [San Diego](https://www.deezer.com/album/1150594091) (single) · 1 track by Boo Seeka in the playlist, future bass and indie electronic
+- 2026-12-18 · **Tube & Berger** · [Running On My Own](https://www.deezer.com/album/1159237741) (single) · 1 track by Tube & Berger in the playlist, organic and afro house
+- 2026-12-18 · **Watermät** · [Overdrive](https://www.deezer.com/album/1166538072) (single) · 1 track by Watermät in the playlist, sunny vocal deep
+- 2026-12-18 · **Makebo** · [No Drama Vol. 3 (Part 1)](https://www.deezer.com/album/1160767351) (single) · 1 track by Makebo in the playlist, organic and afro house
+- 2026-12-18 · **deadmau5** · [Move for Me (Whethan Remix)](https://www.deezer.com/album/1169805072) (single) · 1 track by deadmau5 in the playlist, melodic progressive
+- 2026-12-18 · **Stavroz** · [Lilac (DWIG's tasty twisted thank you mood)](https://www.deezer.com/album/1153574111) (single) · 1 track by Stavroz in the playlist, organic and afro house
+- 2026-12-18 · **Funk Cartel** · [I Will Bass You EP](https://www.deezer.com/album/1148938031) (ep) · 1 track by Funk Cartel in the playlist, groove tech house
+- 2026-12-18 · **Jerro** · [EASY TO LOVE](https://www.deezer.com/album/1162011852) (single) · 1 track by Jerro in the playlist, melodic progressive
+- 2026-12-18 · **Laurent Simeca** · [Doctor Pressure](https://www.deezer.com/album/1148386231) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-18 · **Boston Bun** · [Da-da-Dun / Atomic Sunset](https://www.deezer.com/album/1157149911) (single) · 1 track by Boston Bun in the playlist, UK soulful club
+- 2026-12-18 · **Toman** · [Ballo Della Vita EP](https://www.deezer.com/album/1157495511) (ep) · 1 track by Toman in the playlist, groove tech house
+- 2026-12-18 · **Laurent Simeca** · [American Boy](https://www.deezer.com/album/1115237442) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-16 · **Gabin** · [May Day](https://www.deezer.com/album/1167442172) (single) · 1 track by Gabin in the playlist, global downtempo
+- 2026-12-15 · **Dam Swindle** · [On 2 Something (Dam Swindle Remix)](https://www.deezer.com/album/1171006052) (single) · 1 track by Dam Swindle in the playlist, UK soulful club
+- 2026-12-11 · **ZHU** · [INTO THE FIRE](https://www.deezer.com/album/1161747952) (single) · 3 tracks by ZHU in the playlist, UK soulful club
+- 2026-12-11 · **Passenger 10** · [Elvera](https://www.deezer.com/album/1148118051) (single) · 3 tracks by Passenger 10 in the playlist, German melodic deep
+- 2026-12-11 · **Hermitude** · [Club Dubs (Club Dub)](https://www.deezer.com/album/1166590092) (single) · 3 tracks by Hermitude in the playlist, future bass and indie electronic
+- 2026-12-11 · **Joe Goddard** · [Me In Your Head (Joe Goddard Remix)](https://www.deezer.com/album/1157137091) (single) · 2 tracks by Joe Goddard in the playlist, UK soulful club
+- 2026-12-11 · **Sascha Braemer** · [Last Sunrise](https://www.deezer.com/album/1133988491) (single) · 2 tracks by Sascha Braemer in the playlist, German melodic deep
+- 2026-12-11 · **Vandelux** · [Know Some (systrom Remix)](https://www.deezer.com/album/1154393161) (single) · 2 tracks by Vandelux in the playlist, organic and afro house
+- 2026-12-11 · **Jan Blomqvist** · [Her Great Escape (Alternative Version)](https://www.deezer.com/album/1154670961) (single) · 2 tracks by Jan Blomqvist in the playlist, German melodic deep
+- 2026-12-11 · **Marsh** · [Different (Khen Remix)](https://www.deezer.com/album/1159169991) (single) · 2 tracks by Marsh in the playlist, melodic progressive
+- 2026-12-11 · **Jai Wolf** · [starlight (with Lyrah)](https://www.deezer.com/album/1161884992) (single) · 1 track by Jai Wolf in the playlist, future bass and indie electronic
+- 2026-12-11 · **Laurent Simeca** · [When the Beat Drop](https://www.deezer.com/album/1148564751) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-11 · **Tep No** · [The Love On Your Face](https://www.deezer.com/album/1163560092) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-12-11 · **Vintage Culture** · [Peach](https://www.deezer.com/album/1149115451) (single) · 1 track by Vintage Culture in the playlist, melodic progressive
+- 2026-12-11 · **Niconé** · [Neighin' Around](https://www.deezer.com/album/1144371171) (single) · 1 track by Niconé in the playlist, German melodic deep
+- 2026-12-11 · **Levi** · [Love on Me](https://www.deezer.com/album/1151843421) (single) · 1 track by Levi in the playlist, groove tech house
+- 2026-12-11 · **Danism** · [I Would Have Waited](https://www.deezer.com/album/1142278901) (single) · 1 track by Danism in the playlist, German melodic deep
+- 2026-12-11 · **Zerb** · [Do The Dance](https://www.deezer.com/album/1160140601) (single) · 1 track by Zerb in the playlist, organic and afro house
+- 2026-12-11 · **Laurent Simeca** · [Crazy (Stephan M Remix)](https://www.deezer.com/album/1150645311) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-11 · **Chris Malinchak** · [Consequences](https://www.deezer.com/album/1143428521) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
+- 2026-12-10 · **KANT** · [Livrai-Me dos Bons](https://www.deezer.com/album/1161736222) (album) · 2 tracks by KANT in the playlist, German melodic deep
+- 2026-12-10 · **Gabin** · [Everbody's Right (Blossom Commercial)](https://www.deezer.com/album/1167024232) (single) · 1 track by Gabin in the playlist, global downtempo
+- 2026-12-10 · **Luciano** · [BLACK (Remix)](https://www.deezer.com/album/1162050132) (single) · 1 track by Luciano in the playlist, German melodic deep
+- 2026-12-09 · **Makebo** · [Your Voice](https://www.deezer.com/album/1144616661) (single) · 1 track by Makebo in the playlist, organic and afro house
+- 2026-12-04 · **Nora En Pure** · [Eruption](https://www.deezer.com/album/1143353041) (single) · 5 tracks by Nora En Pure in the playlist, sunny vocal deep
+- 2026-12-04 · **GoldFish** · [The 33rd Parallel South](https://www.deezer.com/album/1134731761) (album) · 2 tracks by GoldFish in the playlist, global downtempo
+- 2026-12-04 · **Deepend** · [Hold Back The River](https://www.deezer.com/album/1149034771) (single) · 2 tracks by Deepend in the playlist, sunny vocal deep
+- 2026-12-04 · **Hugo Samba** · [Yurtopia](https://www.deezer.com/album/1122663452) (single) · 1 track by Hugo Samba in the playlist, organic and afro house
+- 2026-12-04 · **Monolink** · [When I'm With You I Fade Away](https://www.deezer.com/album/1139494961) (single) · 1 track by Monolink in the playlist, sunny vocal deep
+- 2026-12-04 · **oskar med k** · [We Shouldn’t Party](https://www.deezer.com/album/1155705551) (ep) · 1 track by oskar med k in the playlist, groove tech house
+- 2026-12-04 · **Laurent Simeca** · [This Generation](https://www.deezer.com/album/1073886962) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-04 · **Tep No** · [Show Me How It Feels With You](https://www.deezer.com/album/1158300821) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-12-04 · **Deep Chills** · [Say What You Want](https://www.deezer.com/album/1144492871) (single) · 1 track by Deep Chills in the playlist, sunny vocal deep
+- 2026-12-04 · **TEED** · [Rekt (pt II)](https://www.deezer.com/album/1138928291) (single) · 1 track by TEED in the playlist, UK soulful club
+- 2026-12-04 · **Laurent Simeca** · [On My Mind (Forever Mix)](https://www.deezer.com/album/1148386191) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-04 · **Laurent Simeca** · [Latch](https://www.deezer.com/album/1142215671) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-04 · **Laurent Simeca** · [Kick Off Your Shoes](https://www.deezer.com/album/1070132652) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-04 · **Laurent Simeca** · [Hit Me Slow](https://www.deezer.com/album/1059541412) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-12-04 · **Eli & Fur** · [Half Light](https://www.deezer.com/album/1151832051) (single) · 1 track by Eli & Fur in the playlist, melodic progressive
+- 2026-12-04 · **Morcheeba** · [Call For Love (Mophono Remix)](https://www.deezer.com/album/1159788011) (single) · 1 track by Morcheeba in the playlist, global downtempo
+- 2026-12-03 · **Oliver Heldens** · [Lost In Music](https://www.deezer.com/album/1155612361) (single) · 1 track by Oliver Heldens in the playlist, UK soulful club
+- 2026-12-03 · **Hugo Samba** · [Diaspora (Musique De Fëte, Vol. 6)](https://www.deezer.com/album/1136695311) (single) · 1 track by Hugo Samba in the playlist, organic and afro house
+- 2026-12-03 · **Luciano** · [Arrive](https://www.deezer.com/album/1160276101) (single) · 1 track by Luciano in the playlist, German melodic deep
+- 2026-12-02 · **Camel Power Club** · [The Passion](https://www.deezer.com/album/1137590071) (single) · 1 track by Camel Power Club in the playlist, future bass and indie electronic
+- 2026-12-02 · **MEUTE** · [Simplon](https://www.deezer.com/album/1143360781) (single) · 1 track by MEUTE in the playlist, German melodic deep
+- 2026-11-30 · **Maverick Sabre** · [Guess That I'm Leaving](https://www.deezer.com/album/1150034981) (single) · 2 tracks by Maverick Sabre in the playlist, German melodic deep
+- 2026-11-27 · **PAWSA** · [WORLDWIDE](https://www.deezer.com/album/1139678771) (single) · 2 tracks by PAWSA in the playlist, groove tech house
+- 2026-11-27 · **Massane** · [Ready to Lose You](https://www.deezer.com/album/1132955731) (single) · 2 tracks by Massane in the playlist, melodic progressive
+- 2026-11-27 · **Talemates** · [Jasione / All Around](https://www.deezer.com/album/1132542921) (single) · 2 tracks by Talemates in the playlist, melodic progressive
+- 2026-11-27 · **Nico & Vinz** · [Worship Song](https://www.deezer.com/album/1142846571) (single) · 1 track by Nico & Vinz in the playlist, sunny vocal deep
+- 2026-11-27 · **Galantis** · [The Devil's Tax Return: Volume 1](https://www.deezer.com/album/1153505141) (ep) · 1 track by Galantis in the playlist, future bass and indie electronic
+- 2026-11-27 · **Tep No** · [Strong](https://www.deezer.com/album/1152453171) (single) · 1 track by Tep No in the playlist, future bass and indie electronic
+- 2026-11-27 · **Imael Angel** · [Slow Motion](https://www.deezer.com/album/1153635811) (single) · 1 track by Imael Angel in the playlist, groove tech house
+- 2026-11-27 · **Laurent Simeca** · [Satisfied](https://www.deezer.com/album/1136944421) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-27 · **Oliver Koletzki** · [Roots + Wings](https://www.deezer.com/album/1138765431) (single) · 1 track by Oliver Koletzki in the playlist, German melodic deep
+- 2026-11-27 · **Booka Shade** · [Movements (20th Anniversary Super Deluxe Edition)](https://www.deezer.com/album/1132611441) (album) · 1 track by Booka Shade in the playlist, German melodic deep
+- 2026-11-27 · **Stavroz** · [Lilac (Isolée Remix)](https://www.deezer.com/album/1153574831) (single) · 1 track by Stavroz in the playlist, organic and afro house
+- 2026-11-27 · **The Rolling Stones** · [Foreign Tongues, Loose Lips](https://www.deezer.com/album/1151227051) (album) · 1 track by The Rolling Stones in the playlist
+- 2026-11-27 · **Laurent Simeca** · [Everybody Get Up](https://www.deezer.com/album/1000449251) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-27 · **Cameo Blush** · [Drip](https://www.deezer.com/album/1132463491) (single) · 1 track by Cameo Blush in the playlist, melodic progressive
+- 2026-11-27 · **Chris Malinchak** · [Do You Like It](https://www.deezer.com/album/1143428251) (single) · 1 track by Chris Malinchak in the playlist, UK soulful club
+- 2026-11-27 · **Dusky** · [Bindweed (Limonata Mix)](https://www.deezer.com/album/1139847421) (ep) · 1 track by Dusky in the playlist, melodic progressive
+- 2026-11-27 · **The Temper Trap** · [Air](https://www.deezer.com/album/1142530231) (single) · 1 track by The Temper Trap in the playlist, melodic progressive
+- 2026-11-27 · **Barry Can't Swim** · [5432! (feat. Erick the Architect)](https://www.deezer.com/album/1140690911) (single) · 1 track by Barry Can't Swim in the playlist, UK soulful club
+- 2026-11-26 · **Amonita** · [Desire](https://www.deezer.com/album/1137657441) (single) · 2 tracks by Amonita in the playlist, melodic progressive
+- 2026-11-23 · **Kyodai** · [BASTA](https://www.deezer.com/album/1153220121) (single) · 1 track by Kyodai in the playlist, UK soulful club
+- 2026-11-22 · **Toman** · [Pohřbi To](https://www.deezer.com/album/1139519561) (single) · 1 track by Toman in the playlist, groove tech house
+- 2026-11-20 · **RÜFÜS DU SOL** · [Innerbloom XI](https://www.deezer.com/album/1135229601) (single) · 6 tracks by RÜFÜS DU SOL in the playlist, UK soulful club
+- 2026-11-20 · **anamē** · [Wouldn't Let Me](https://www.deezer.com/album/1129234651) (single) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **anamē** · [True](https://www.deezer.com/album/1129234641) (single) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **anamē** · [Out At Sea](https://www.deezer.com/album/1129234751) (single) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **anamē** · [On My Way](https://www.deezer.com/album/1126473801) (album) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **anamē** · [I Just Want To](https://www.deezer.com/album/1129234681) (single) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **anamē** · [Daydreaming](https://www.deezer.com/album/1129234891) (single) · 3 tracks by anamē in the playlist, melodic progressive
+- 2026-11-20 · **Duke Dumont** · [Back 2 Basics (feat. EV)](https://www.deezer.com/album/1134795901) (single) · 3 tracks by Duke Dumont in the playlist, UK soulful club
+- 2026-11-20 · **Laurent Simeca** · [Zumbae](https://www.deezer.com/album/1000449361) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-20 · **Phonique** · [You, That I'm With (Lovebirds Remixes)](https://www.deezer.com/album/1139381791) (single) · 1 track by Phonique in the playlist, UK soulful club
+- 2026-11-20 · **Laurent Simeca** · [What a Feeling (Poolside Mix)](https://www.deezer.com/album/1122984032) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-20 · **Laurent Simeca** · [True Devotion](https://www.deezer.com/album/1136944401) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-20 · **Matt Simons** · [Santa Get Off My Back!](https://www.deezer.com/album/1137007221) (single) · 1 track by Matt Simons in the playlist, sunny vocal deep
+- 2026-11-20 · **Faul & Wad** · [Riding High](https://www.deezer.com/album/1123332462) (single) · 1 track by Faul & Wad in the playlist, UK soulful club
+- 2026-11-20 · **Tensnake** · [Need Your Lovin (Mike Mago Remix)](https://www.deezer.com/album/1125407642) (single) · 1 track by Tensnake in the playlist, UK soulful club
+- 2026-11-20 · **Booka Shade** · [In White Rooms (Hugo Cantarra x sone. Remix)](https://www.deezer.com/album/1125915022) (single) · 1 track by Booka Shade in the playlist, German melodic deep
+- 2026-11-20 · **Laurent Simeca** · [Funky Situation](https://www.deezer.com/album/1062140722) (single) · 1 track by Laurent Simeca in the playlist, UK soulful club
+- 2026-11-20 · **Boston Bun** · [Da-da-Dun](https://www.deezer.com/album/1127027631) (single) · 1 track by Boston Bun in the playlist, UK soulful club
+- 2026-11-20 · **Dam Swindle** · [DJ-Kicks: Dam Swindle](https://www.deezer.com/album/1080235332) (album) · 1 track by Dam Swindle in the playlist, UK soulful club
+- 2026-11-20 · **Levasseur** · [Before the Storm](https://www.deezer.com/album/1132688221) (single) · 1 track by Levasseur in the playlist, melodic progressive
+- 2026-11-19 · **Lane 8** · [No Captain (Jeremy Olander & OLING Remix)](https://www.deezer.com/album/1134200691) (ep) · 2 tracks by Lane 8 in the playlist, melodic progressive
+- 2026-11-19 · **Hayden James** · [In My Dreams](https://www.deezer.com/album/1128077581) (single) · 2 tracks by Hayden James in the playlist, future bass and indie electronic
+- 2026-11-19 · **Makebo** · [Moonlight / Philosophy](https://www.deezer.com/album/1121281382) (album) · 1 track by Makebo in the playlist, organic and afro house
+- 2026-11-19 · **YOTTO** · [Anjuna Archive: YOTTO](https://www.deezer.com/album/1144161521) (album) · 1 track by YOTTO in the playlist, melodic progressive
+- 2026-11-18 · **John Summit** · [DON'T BELIEVE IT (Remixes)](https://www.deezer.com/album/1145628421) (single) · 1 track by John Summit in the playlist, melodic progressive
+- 2026-11-18 · **Mild Minds** · [BACK 2 U](https://www.deezer.com/album/1144988061) (ep) · 1 track by Mild Minds in the playlist, future bass and indie electronic
+- 2026-11-18 · **Bow Anderson** · [Actions](https://www.deezer.com/album/1135694271) (single) · 1 track by Bow Anderson in the playlist, melodic progressive
 
 ## Radio shows and DJ mixes
 

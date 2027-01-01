@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2027-01-01",
   "releases": {
     "1000449171": {
       "artists": [
@@ -1674,6 +1674,17 @@
       "title": "On 2 Something (Dam Swindle Remix)",
       "type": "single"
     },
+    "1172037322": {
+      "artists": [
+        "Joe Goddard"
+      ],
+      "date": "2026-12-29",
+      "first_seen": "2027-01-01",
+      "id": 1172037322,
+      "link": "https://www.deezer.com/album/1172037322",
+      "title": "Random Violence (Joe Goddard Remix)",
+      "type": "single"
+    },
     "1172179252": {
       "artists": [
         "Above & Beyond"
@@ -1685,6 +1696,39 @@
       "title": "Group Therapy 708 (DJ Mix)",
       "type": "album"
     },
+    "1174297112": {
+      "artists": [
+        "Imael Angel"
+      ],
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "id": 1174297112,
+      "link": "https://www.deezer.com/album/1174297112",
+      "title": "LOST INSIDE MY HEAD",
+      "type": "single"
+    },
+    "1174298922": {
+      "artists": [
+        "Imael Angel"
+      ],
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "id": 1174298922,
+      "link": "https://www.deezer.com/album/1174298922",
+      "title": "BEAUTIFUL DISASTER",
+      "type": "single"
+    },
+    "1174298982": {
+      "artists": [
+        "Imael Angel"
+      ],
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "id": 1174298982,
+      "link": "https://www.deezer.com/album/1174298982",
+      "title": "RUNNING OUT OF TIME",
+      "type": "single"
+    },
     "1175552071": {
       "artists": [
         "Tep No"
@@ -1694,6 +1738,39 @@
       "id": 1175552071,
       "link": "https://www.deezer.com/album/1175552071",
       "title": "On A High",
+      "type": "single"
+    },
+    "1177066281": {
+      "artists": [
+        "Imael Angel"
+      ],
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "id": 1177066281,
+      "link": "https://www.deezer.com/album/1177066281",
+      "title": "Dancing with Ghosts",
+      "type": "single"
+    },
+    "1177071981": {
+      "artists": [
+        "Imael Angel"
+      ],
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "id": 1177071981,
+      "link": "https://www.deezer.com/album/1177071981",
+      "title": "No Way Back",
+      "type": "single"
+    },
+    "1179195351": {
+      "artists": [
+        "Tep No"
+      ],
+      "date": "2027-01-01",
+      "first_seen": "2027-01-01",
+      "id": 1179195351,
+      "link": "https://www.deezer.com/album/1179195351",
+      "title": "Waiting For The Sunshine",
       "type": "single"
     }
   },
